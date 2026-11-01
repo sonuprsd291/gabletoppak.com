@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
 
 # AI and answer engines are welcome to read and cite this site
 User-agent: GPTBot
@@ -22,3 +24,4 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://gabletoppak.com/sitemap.xml
+Sitemap: https://gabletoppak.com/sitemap_index.xml

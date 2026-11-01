@@ -38,6 +38,7 @@
 
   initForms();
   initMockLinks();
+  initTrackingEvents();
 
   if (!gsap || !ScrollTrigger) { boot3D(); hidePreloader(); return; }
   gsap.registerPlugin(ScrollTrigger);
@@ -91,20 +92,22 @@
     if (!p || !has3D) { hidePreloader(); heroIn(); return; }
     let seen = false;
     try { seen = !!sessionStorage.getItem('gtp-seen'); sessionStorage.setItem('gtp-seen', '1'); } catch (e) {}
-    if (seen) { hidePreloader(); heroIn(); return; }
+    // Ad and campaign clicks go straight to the hero: every one of them is a first visit
+    const fromAd = /[?&](utm_[a-z]+|gclid|gbraid|wbraid|fbclid|msclkid)=/.test(location.search);
+    if (seen || fromAd) { hidePreloader(); heroIn(); return; }
     const fill = $('.preloader__fill', p), pct = $('[data-preload-pct]', p);
     const st = { v: 0 }, set = () => { fill.style.setProperty('--p', st.v + '%'); pct.textContent = Math.round(st.v) + '%'; };
     let done = false;
     const finish = () => {
       if (done) return; done = true;
-      gsap.to(st, { v: 100, duration: 0.5, ease: 'power2.out', onUpdate: set, onComplete: () => {
-        gsap.to(p, { yPercent: -100, duration: 0.8, ease: 'expo.inOut', onComplete: () => p.remove() });
+      gsap.to(st, { v: 100, duration: 0.3, ease: 'power2.out', onUpdate: set, onComplete: () => {
+        gsap.to(p, { yPercent: -100, duration: 0.6, ease: 'expo.inOut', onComplete: () => p.remove() });
         heroIn(0.25);
       } });
     };
     d.addEventListener('gtp:progress', e => gsap.to(st, { v: e.detail * 90, duration: 0.4, overwrite: true, onUpdate: set }));
     d.addEventListener('gtp:ready', finish);
-    setTimeout(finish, 3200);
+    setTimeout(finish, 1000);
   }
   function heroIn(delay = 0) {
     const lines = $$('[data-hero-line]');
@@ -287,6 +290,26 @@
     });
   }
 
+  /* ---------- Click + configurator events for GTM (WhatsApp, phone, email, mock-up) ---------- */
+  function initTrackingEvents() {
+    const push = o => (window.dataLayer = window.dataLayer || []).push(o);
+    d.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      const h = a.getAttribute('href');
+      if (/wa\.me|api\.whatsapp\.com/.test(h)) push({ event: 'whatsapp_click', link_url: h, page: location.pathname });
+      else if (/^tel:/.test(h)) push({ event: 'phone_click', link_url: h, page: location.pathname });
+      else if (/^mailto:/.test(h)) push({ event: 'email_click', link_url: h, page: location.pathname });
+    });
+    const conf = $('[data-configurator]');
+    if (conf) {
+      let used = false;
+      const once = () => { if (used) return; used = true; push({ event: 'configurator_used', page: location.pathname }); };
+      conf.addEventListener('input', once);
+      conf.addEventListener('click', e => { if (e.target.closest('button, input, label')) once(); });
+    }
+  }
+
   /* ---------- Lead form ----------
      Set window.GTP_LEAD_ENDPOINT (see /assets/js/config.js) to POST leads as JSON to your CRM or form service.
      With no endpoint set, the form falls back to a pre-filled email / WhatsApp message so no enquiry is lost. */
@@ -341,7 +364,13 @@
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'].forEach(k => { if (qs.get(k)) data[k] = qs.get(k); });
         const conf = $('[data-configurator]');
         if (conf) { ['color', 'layout'].forEach(k => { if (qs.get(k)) data['mock_' + k] = qs.get(k); }); }
-        (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', lead_product: data.product, lead_service: data.service });
+        // DBS EasyCRM: attribution from crm-track.js (UTMs, click IDs, _fbp/_fbc, first touch, landing page)
+        const T = window.CRMTrack;
+        if (T) Object.assign(data, T.get(), { event_id: T.eventId() });
+        else data.event_id = 'lead_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        data.form_name = 'Quote form: ' + location.pathname;
+        // Same event_id goes to the Meta Pixel (via GTM) and the CRM's Conversions API event, so Meta counts it once
+        (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', event_id: data.event_id, lead_product: data.product, lead_service: data.service, lead_size: data.size, lead_volume: data.volume });
 
         const text = [
           'New enquiry from gabletoppak.com', '',
