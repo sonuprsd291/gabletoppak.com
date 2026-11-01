@@ -18,7 +18,7 @@
     <a href="/free-water-campaign/">Free water ads</a>
     <a href="/sustainability/">Sustainability</a>
     <a href="/faq/">FAQ</a>
-    <a href="https://gabletoppak.com/blog/">Blog</a>
+    <a href="/blog/">Blog</a>
   </nav>
   <a class="btn btn--sm nav__cta" href="/get-a-quote/" data-magnetic><span>Get a quote</span></a>
   <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
@@ -34,7 +34,7 @@
     <a href="/free-water-campaign/">Free water ads</a>
     <a href="/sustainability/">Sustainability</a>
     <a href="/faq/">FAQ</a>
-    <a href="https://gabletoppak.com/blog/">Blog</a>
+    <a href="/blog/">Blog</a>
     <a href="/contact/">Contact</a>
   </nav>
   <a class="btn" href="/get-a-quote/"><span>Get a quote</span></a>
