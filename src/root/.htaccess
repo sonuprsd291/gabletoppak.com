@@ -1,9 +1,10 @@
 # ---------------------------------------------------------------------------
-# Gable Top Pak: new static pages served in front of WordPress (same public_html)
-# MERGE, don't overwrite: paste everything above "# BEGIN WordPress" in the live
-# .htaccess and keep WordPress's own block below it unchanged.
+# Gable Top Pak: new static pages served in front of WordPress (same folder).
 # Real folders (/, /water-in-gabletop-pak/, ...) are served as static files;
-# every other URL (all blog posts) falls through to WordPress as today.
+# every other URL (all blog posts) falls through to WordPress, as today.
+# This file is complete: it carries WordPress's standard rules at the bottom.
+# Before going live, compare it with the live .htaccess and copy over any extra
+# blocks the live one has (LiteSpeed Cache, security plugins).
 # ---------------------------------------------------------------------------
 DirectoryIndex index.html index.php
 
@@ -26,3 +27,15 @@ ErrorDocument 404 /404.html
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/plain application/xml
 </IfModule>
+
+# BEGIN WordPress
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+# END WordPress
