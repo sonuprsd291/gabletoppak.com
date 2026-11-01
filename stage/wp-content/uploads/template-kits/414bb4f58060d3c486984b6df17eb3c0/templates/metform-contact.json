@@ -1,0 +1,661 @@
+{
+    "version": "0.4",
+    "title": "MetForm &#8211; Contact",
+    "type": "page",
+    "metadata": {
+        "template_type": "single-page",
+        "include_in_zip": "1",
+        "elementor_pro_required": null,
+        "wp_page_template": "elementor_canvas"
+    },
+    "content": [
+        {
+            "id": "4852c86e",
+            "settings": {
+                "gap": "no",
+                "box_shadow_box_shadow": {
+                    "horizontal": "30",
+                    "vertical": "30",
+                    "blur": "80",
+                    "spread": "0",
+                    "color": "rgba(0, 0, 0, 0)"
+                },
+                "background_color": "#F8F8F8",
+                "border_radius": {
+                    "unit": "px",
+                    "top": "5",
+                    "right": "5",
+                    "bottom": "5",
+                    "left": "5",
+                    "isLinked": "1"
+                },
+                "box_shadow_box_shadow_type": "yes",
+                "padding": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": "1"
+                },
+                "padding_tablet": {
+                    "unit": "px",
+                    "top": "33",
+                    "right": "15",
+                    "bottom": "35",
+                    "left": "15",
+                    "isLinked": ""
+                },
+                "ekit_all_conditions_list": [
+                    {
+                        "_id": "814d5bb"
+                    }
+                ],
+                "ekit_section_parallax_multi_items": []
+            },
+            "elements": [
+                {
+                    "id": "77fab7e8",
+                    "settings": {
+                        "_column_size": "100",
+                        "ekit_all_conditions_list": [
+                            {
+                                "_id": "2cc89c2"
+                            }
+                        ]
+                    },
+                    "elements": [
+                        {
+                            "id": "6bffe34",
+                            "settings": {
+                                "gap": "no",
+                                "ekit_all_conditions_list": [
+                                    {
+                                        "_id": "3c3c34e"
+                                    }
+                                ],
+                                "ekit_section_parallax_multi_items": [],
+                                "margin": {
+                                    "unit": "px",
+                                    "top": "0",
+                                    "right": "0",
+                                    "bottom": "25",
+                                    "left": "0",
+                                    "isLinked": ""
+                                }
+                            },
+                            "elements": [
+                                {
+                                    "id": "68978bd9",
+                                    "settings": {
+                                        "_column_size": "100",
+                                        "space_between_widgets": "0",
+                                        "ekit_all_conditions_list": [
+                                            {
+                                                "_id": "076d643"
+                                            }
+                                        ]
+                                    },
+                                    "elements": [
+                                        {
+                                            "id": "17f03aa",
+                                            "settings": {
+                                                "mf_input_label": "First Name",
+                                                "mf_input_name": "mf-first-name",
+                                                "mf_input_placeholder": "Your Name",
+                                                "mf_input_label_typography_typography": "custom",
+                                                "mf_input_label_typography_font_family": "Helvetica",
+                                                "mf_input_label_typography_font_size": {
+                                                    "unit": "px",
+                                                    "size": "18",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_label_typography_font_weight": "500",
+                                                "mf_input_label_typography_line_height": {
+                                                    "unit": "px",
+                                                    "size": "21",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_min_length": "1",
+                                                "mf_input_label_color": "#101010",
+                                                "mf_input_label_margin": {
+                                                    "unit": "px",
+                                                    "top": "0",
+                                                    "right": "0",
+                                                    "bottom": "5",
+                                                    "left": "0",
+                                                    "isLinked": ""
+                                                },
+                                                "mf_input_padding": {
+                                                    "unit": "px",
+                                                    "top": "18",
+                                                    "right": "25",
+                                                    "bottom": "18",
+                                                    "left": "25",
+                                                    "isLinked": ""
+                                                },
+                                                "mf_input_border_border": "none",
+                                                "mf_input_border_width": {
+                                                    "unit": "px",
+                                                    "top": "1",
+                                                    "right": "1",
+                                                    "bottom": "1",
+                                                    "left": "1",
+                                                    "isLinked": "1"
+                                                },
+                                                "mf_input_border_color": "#ededed",
+                                                "mf_input_border_radius": {
+                                                    "unit": "px",
+                                                    "size": "10",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_box_shadow_box_shadow": {
+                                                    "horizontal": "0",
+                                                    "vertical": "3",
+                                                    "blur": "5",
+                                                    "spread": "0",
+                                                    "color": "rgba(0,0,0,0.05)"
+                                                },
+                                                "mf_input_help_text_typography_typography": "custom",
+                                                "mf_input_help_text_typography_font_family": "Helvetica",
+                                                "mf_input_help_text_typography_font_size": {
+                                                    "unit": "px",
+                                                    "size": "12",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_help_text_typography_font_weight": "400",
+                                                "mf_input_help_text_typography_font_style": "italic",
+                                                "mf_input_help_text_typography_line_height": {
+                                                    "unit": "px",
+                                                    "size": "14",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_help_text_padding": {
+                                                    "unit": "px",
+                                                    "top": "3",
+                                                    "right": "0",
+                                                    "bottom": "0",
+                                                    "left": "0",
+                                                    "isLinked": ""
+                                                },
+                                                "mf_input_required": "yes",
+                                                "mf_input_validation_warning_message": "This field is required.",
+                                                "mf_input_help_text_color": "#555555",
+                                                "mf_conditional_logic_form_list": [],
+                                                "ekit_all_conditions_list": [
+                                                    {
+                                                        "_id": "b503fc5"
+                                                    }
+                                                ],
+                                                "ekit_adv_tooltip_content": "Tooltip Content.",
+                                                "mf_input_label_status": "",
+                                                "__globals__": {
+                                                    "mf_input_typgraphy_typography": "globals\/typography?id=text",
+                                                    "mf_input_place_holder_typography_typography": "globals\/typography?id=text",
+                                                    "mf_input_required_indicator_color": "globals\/colors?id=accent",
+                                                    "mf_input_warning_text_color": "globals\/colors?id=accent",
+                                                    "mf_input_warning_text_typography_typography": "globals\/typography?id=4a1667c",
+                                                    "mf_input_placeholder_color": "globals\/colors?id=text",
+                                                    "mf_input_color": "globals\/colors?id=primary",
+                                                    "mf_input_color_hover": "globals\/colors?id=primary",
+                                                    "mf_input_color_focus": "globals\/colors?id=primary"
+                                                },
+                                                "mf_input_background_background": "classic",
+                                                "mf_input_background_color": "#FFFFFF",
+                                                "mf_input_background_hover_background": "classic",
+                                                "mf_input_background_hover_color": "#FFFFFF",
+                                                "mf_input_background_focus_background": "classic",
+                                                "mf_input_background_focus_color": "#FFFFFF"
+                                            },
+                                            "elements": [],
+                                            "isInner": false,
+                                            "widgetType": "mf-text",
+                                            "elType": "widget"
+                                        }
+                                    ],
+                                    "isInner": "1",
+                                    "elType": "column"
+                                }
+                            ],
+                            "isInner": "1",
+                            "elType": "section"
+                        },
+                        {
+                            "id": "128e5611",
+                            "settings": {
+                                "gap": "no",
+                                "padding": {
+                                    "unit": "px",
+                                    "top": "0",
+                                    "right": "0",
+                                    "bottom": "0",
+                                    "left": "0",
+                                    "isLinked": ""
+                                },
+                                "ekit_all_conditions_list": [
+                                    {
+                                        "_id": "8fb2a5d"
+                                    }
+                                ],
+                                "ekit_section_parallax_multi_items": [],
+                                "margin": {
+                                    "unit": "px",
+                                    "top": "0",
+                                    "right": "0",
+                                    "bottom": "25",
+                                    "left": "0",
+                                    "isLinked": ""
+                                }
+                            },
+                            "elements": [
+                                {
+                                    "id": "3137e60",
+                                    "settings": {
+                                        "_column_size": "100",
+                                        "space_between_widgets": "0",
+                                        "ekit_all_conditions_list": [
+                                            {
+                                                "_id": "332a1eb"
+                                            }
+                                        ]
+                                    },
+                                    "elements": [
+                                        {
+                                            "id": "702969ac",
+                                            "settings": {
+                                                "mf_input_label": "Email Address",
+                                                "mf_input_name": "mf-email",
+                                                "mf_input_placeholder": "Your Email",
+                                                "mf_input_required": "yes",
+                                                "mf_input_label_color": "#101010",
+                                                "mf_input_label_typography_typography": "custom",
+                                                "mf_input_label_typography_font_family": "Helvetica",
+                                                "mf_input_label_typography_font_size": {
+                                                    "unit": "px",
+                                                    "size": "18",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_label_typography_font_weight": "500",
+                                                "mf_input_label_typography_line_height": {
+                                                    "unit": "px",
+                                                    "size": "21",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_label_margin": {
+                                                    "unit": "px",
+                                                    "top": "0",
+                                                    "right": "0",
+                                                    "bottom": "5",
+                                                    "left": "0",
+                                                    "isLinked": ""
+                                                },
+                                                "mf_input_padding": {
+                                                    "unit": "px",
+                                                    "top": "18",
+                                                    "right": "25",
+                                                    "bottom": "18",
+                                                    "left": "25",
+                                                    "isLinked": ""
+                                                },
+                                                "mf_input_border_border": "none",
+                                                "mf_input_border_width": {
+                                                    "unit": "px",
+                                                    "top": "1",
+                                                    "right": "1",
+                                                    "bottom": "1",
+                                                    "left": "1",
+                                                    "isLinked": "1"
+                                                },
+                                                "mf_input_border_color": "#ededed",
+                                                "mf_input_border_radius": {
+                                                    "unit": "px",
+                                                    "size": "10",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_box_shadow_box_shadow": {
+                                                    "horizontal": "0",
+                                                    "vertical": "3",
+                                                    "blur": "5",
+                                                    "spread": "0",
+                                                    "color": "rgba(0,0,0,0.05)"
+                                                },
+                                                "mf_input_help_text_typography_typography": "custom",
+                                                "mf_input_help_text_typography_font_family": "Helvetica",
+                                                "mf_input_help_text_typography_font_size": {
+                                                    "unit": "px",
+                                                    "size": "12",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_help_text_typography_font_weight": "400",
+                                                "mf_input_help_text_typography_font_style": "italic",
+                                                "mf_input_help_text_typography_line_height": {
+                                                    "unit": "px",
+                                                    "size": "14",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_help_text_padding": {
+                                                    "unit": "px",
+                                                    "top": "3",
+                                                    "right": "0",
+                                                    "bottom": "0",
+                                                    "left": "0",
+                                                    "isLinked": ""
+                                                },
+                                                "mf_input_validation_warning_message": "This field is required.",
+                                                "mf_input_help_text_color": "#555555",
+                                                "mf_conditional_logic_form_list": [],
+                                                "ekit_all_conditions_list": [
+                                                    {
+                                                        "_id": "5059a9c"
+                                                    }
+                                                ],
+                                                "ekit_adv_tooltip_content": "Tooltip Content.",
+                                                "mf_input_label_status": "",
+                                                "mf_input_background_background": "classic",
+                                                "mf_input_background_color": "#FFFFFF",
+                                                "mf_input_background_hover_background": "classic",
+                                                "mf_input_background_hover_color": "#FFFFFF",
+                                                "mf_input_background_focus_background": "classic",
+                                                "mf_input_background_focus_color": "#FFFFFF",
+                                                "__globals__": {
+                                                    "mf_input_typgraphy_typography": "globals\/typography?id=text",
+                                                    "mf_input_place_holder_typography_typography": "globals\/typography?id=text",
+                                                    "mf_input_required_indicator_color": "globals\/colors?id=accent",
+                                                    "mf_input_warning_text_color": "globals\/colors?id=accent",
+                                                    "mf_input_warning_text_typography_typography": "globals\/typography?id=4a1667c",
+                                                    "mf_input_placeholder_color": "globals\/colors?id=text",
+                                                    "mf_input_color": "globals\/colors?id=primary",
+                                                    "mf_input_color_hover": "globals\/colors?id=primary",
+                                                    "mf_input_color_focus": "globals\/colors?id=primary"
+                                                }
+                                            },
+                                            "elements": [],
+                                            "isInner": false,
+                                            "widgetType": "mf-email",
+                                            "elType": "widget"
+                                        }
+                                    ],
+                                    "isInner": "1",
+                                    "elType": "column"
+                                }
+                            ],
+                            "isInner": "1",
+                            "elType": "section"
+                        },
+                        {
+                            "id": "2a02471",
+                            "settings": {
+                                "gap": "no",
+                                "padding": {
+                                    "unit": "px",
+                                    "top": "0",
+                                    "right": "0",
+                                    "bottom": "0",
+                                    "left": "0",
+                                    "isLinked": "1"
+                                },
+                                "ekit_all_conditions_list": [
+                                    {
+                                        "_id": "7711663"
+                                    }
+                                ],
+                                "ekit_section_parallax_multi_items": []
+                            },
+                            "elements": [
+                                {
+                                    "id": "71a0b5f4",
+                                    "settings": {
+                                        "_column_size": "100",
+                                        "space_between_widgets": "0",
+                                        "ekit_all_conditions_list": [
+                                            {
+                                                "_id": "4a4620c"
+                                            }
+                                        ]
+                                    },
+                                    "elements": [
+                                        {
+                                            "id": "652ff578",
+                                            "settings": {
+                                                "mf_input_label": "Comments \/ Questions",
+                                                "mf_input_name": "mf-comment",
+                                                "mf_input_placeholder": "Your Message",
+                                                "mf_input_required": "yes",
+                                                "mf_input_label_color": "#101010",
+                                                "mf_input_label_typography_typography": "custom",
+                                                "mf_input_label_typography_font_family": "Helvetica",
+                                                "mf_input_label_typography_font_size": {
+                                                    "unit": "px",
+                                                    "size": "18",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_label_typography_font_weight": "500",
+                                                "mf_input_label_typography_line_height": {
+                                                    "unit": "px",
+                                                    "size": "21",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_label_margin": {
+                                                    "unit": "px",
+                                                    "top": "0",
+                                                    "right": "0",
+                                                    "bottom": "5",
+                                                    "left": "0",
+                                                    "isLinked": ""
+                                                },
+                                                "mf_input_padding": {
+                                                    "unit": "px",
+                                                    "top": "18",
+                                                    "right": "25",
+                                                    "bottom": "18",
+                                                    "left": "25",
+                                                    "isLinked": ""
+                                                },
+                                                "mf_input_border_border": "none",
+                                                "mf_input_border_width": {
+                                                    "unit": "px",
+                                                    "top": "1",
+                                                    "right": "1",
+                                                    "bottom": "1",
+                                                    "left": "1",
+                                                    "isLinked": "1"
+                                                },
+                                                "mf_input_border_color": "#ededed",
+                                                "mf_input_border_radius": {
+                                                    "unit": "px",
+                                                    "size": "10",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_box_shadow_box_shadow": {
+                                                    "horizontal": "0",
+                                                    "vertical": "3",
+                                                    "blur": "5",
+                                                    "spread": "0",
+                                                    "color": "rgba(0,0,0,0.05)"
+                                                },
+                                                "mf_input_help_text_typography_typography": "custom",
+                                                "mf_input_help_text_typography_font_family": "Helvetica",
+                                                "mf_input_help_text_typography_font_size": {
+                                                    "unit": "px",
+                                                    "size": "12",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_help_text_typography_font_weight": "400",
+                                                "mf_input_help_text_typography_font_style": "italic",
+                                                "mf_input_help_text_typography_line_height": {
+                                                    "unit": "px",
+                                                    "size": "14",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_help_text_padding": {
+                                                    "unit": "px",
+                                                    "top": "3",
+                                                    "right": "0",
+                                                    "bottom": "0",
+                                                    "left": "0",
+                                                    "isLinked": ""
+                                                },
+                                                "mf_textarea_field_height": {
+                                                    "unit": "px",
+                                                    "size": "140",
+                                                    "sizes": []
+                                                },
+                                                "mf_input_validation_warning_message": "This field is required.",
+                                                "mf_input_help_text_color": "#555555",
+                                                "mf_conditional_logic_form_list": [],
+                                                "ekit_all_conditions_list": [
+                                                    {
+                                                        "_id": "0d347db"
+                                                    }
+                                                ],
+                                                "ekit_adv_tooltip_content": "Tooltip Content.",
+                                                "mf_input_label_status": "",
+                                                "mf_input_background_background": "classic",
+                                                "mf_input_background_color": "#FFFFFF",
+                                                "mf_input_background_hover_background": "classic",
+                                                "mf_input_background_hover_color": "#FFFFFF",
+                                                "mf_input_background_focus_background": "classic",
+                                                "mf_input_background_focus_color": "#FFFFFF",
+                                                "__globals__": {
+                                                    "mf_input_typgraphy_typography": "globals\/typography?id=text",
+                                                    "mf_input_place_holder_typography_typography": "globals\/typography?id=text",
+                                                    "mf_input_required_indicator_color": "globals\/colors?id=accent",
+                                                    "mf_input_warning_text_color": "globals\/colors?id=accent",
+                                                    "mf_input_warning_text_typography_typography": "globals\/typography?id=4a1667c",
+                                                    "mf_input_placeholder_color": "globals\/colors?id=text",
+                                                    "mf_input_color": "globals\/colors?id=primary",
+                                                    "mf_input_color_hover": "globals\/colors?id=primary",
+                                                    "mf_input_color_focus": "globals\/colors?id=primary"
+                                                },
+                                                "_margin": {
+                                                    "unit": "px",
+                                                    "top": "0",
+                                                    "right": "0",
+                                                    "bottom": "5",
+                                                    "left": "0",
+                                                    "isLinked": ""
+                                                }
+                                            },
+                                            "elements": [],
+                                            "isInner": false,
+                                            "widgetType": "mf-textarea",
+                                            "elType": "widget"
+                                        },
+                                        {
+                                            "id": "512a46c5",
+                                            "settings": {
+                                                "mf_input_label_status": "",
+                                                "mf_input_label": "GDPR Consent",
+                                                "mf_input_name": "mf-gdpr-consent",
+                                                "mf_gdpr_consent_option_text": "You agree to our friendly <a href='#'>terms and condition<\/a> ",
+                                                "mf_input_validation_warning_message": "This field is required.",
+                                                "__globals__": {
+                                                    "mf_gdpr_consent_typgraphy_typography": "globals\/typography?id=text",
+                                                    "mf_gdpr_consent_typgraphy_text_typography": "globals\/typography?id=4a1667c",
+                                                    "mf_gdpr_consent_option_icon_color_checked": "globals\/colors?id=accent",
+                                                    "mf_gdpr_consent_option_color": "globals\/colors?id=text",
+                                                    "mf_gdpr_consent_option_icon_color": "globals\/colors?id=text"
+                                                }
+                                            },
+                                            "elements": [],
+                                            "isInner": false,
+                                            "widgetType": "mf-gdpr-consent",
+                                            "elType": "widget"
+                                        }
+                                    ],
+                                    "isInner": "1",
+                                    "elType": "column"
+                                }
+                            ],
+                            "isInner": "1",
+                            "elType": "section"
+                        },
+                        {
+                            "id": "225f315b",
+                            "settings": {
+                                "mf_btn_text": "Send Message",
+                                "mf_btn_align": "left",
+                                "mf_btn_text_padding": {
+                                    "unit": "px",
+                                    "top": "16",
+                                    "right": "28",
+                                    "bottom": "16",
+                                    "left": "28",
+                                    "isLinked": ""
+                                },
+                                "mf_btn_bg_color_background": "gradient",
+                                "mf_btn_box_shadow_group_box_shadow_type": "yes",
+                                "mf_btn_box_shadow_group_box_shadow": {
+                                    "horizontal": "0",
+                                    "vertical": "7",
+                                    "blur": "15",
+                                    "spread": "0",
+                                    "color": "rgba(65.99999999999999, 132.9999999999998, 244, 0)"
+                                },
+                                "_margin": {
+                                    "unit": "px",
+                                    "top": "40",
+                                    "right": "0",
+                                    "bottom": "0",
+                                    "left": "0",
+                                    "isLinked": ""
+                                },
+                                "mf_conditional_logic_form_list": [],
+                                "mf_hidden_input": [],
+                                "ekit_all_conditions_list": [
+                                    {
+                                        "_id": "22d257f"
+                                    }
+                                ],
+                                "ekit_adv_tooltip_content": "Tooltip Content.",
+                                "mf_btn_shadow_text_shadow_type": "yes",
+                                "mf_btn_shadow_text_shadow": {
+                                    "horizontal": "0",
+                                    "vertical": "0",
+                                    "blur": "10",
+                                    "color": "rgba(0, 0, 0, 0)"
+                                },
+                                "mf_btn_bg_hover_color_background": "gradient",
+                                "mf_btn_bg_hover_color_color": "#BFDB77",
+                                "mf_btn_border_radius": {
+                                    "unit": "px",
+                                    "top": "8",
+                                    "right": "8",
+                                    "bottom": "8",
+                                    "left": "8",
+                                    "isLinked": "1"
+                                },
+                                "mf_btn_normal_icon_padding_left": {
+                                    "unit": "px",
+                                    "size": "0",
+                                    "sizes": []
+                                },
+                                "_transform_translate_popover_hover": "transform",
+                                "_transform_translateX_effect_hover": {
+                                    "unit": "px",
+                                    "size": "8",
+                                    "sizes": []
+                                },
+                                "__globals__": {
+                                    "mf_btn_bg_color_color": "globals\/colors?id=accent",
+                                    "mf_btn_typography_typography": "globals\/typography?id=c680a38",
+                                    "mf_btn_hover_color": "globals\/colors?id=primary"
+                                },
+                                "mf_btn_bg_color_color_b": "#C43A13",
+                                "mf_btn_bg_hover_color_color_b": "#8FBB56"
+                            },
+                            "elements": [],
+                            "isInner": false,
+                            "widgetType": "mf-button",
+                            "elType": "widget"
+                        }
+                    ],
+                    "isInner": "",
+                    "elType": "column"
+                }
+            ],
+            "isInner": "",
+            "elType": "section"
+        }
+    ]
+}

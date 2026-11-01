@@ -1,0 +1,1053 @@
+{
+    "manifest_version": "1.0.21",
+    "title": "Packpals \u2013 Packaging Company Elementor Template Kit",
+    "page_builder": "elementor",
+    "kit_version": "1.0.0",
+    "templates": [
+        {
+            "name": "Global Kit Styles",
+            "screenshot": "screenshots\/global-kit-styles.jpg",
+            "source": "templates\/global.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com",
+            "type": "section",
+            "category": "page",
+            "metadata": {
+                "template_type": "global-styles",
+                "include_in_zip": "1",
+                "elementor_pro_required": null,
+                "additional_template_information": [
+                    "These are the global theme styles configured through the Elementor Theme Styles area."
+                ]
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "Home",
+            "screenshot": "screenshots\/home.jpg",
+            "source": "templates\/home.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/home\/",
+            "type": "section",
+            "category": "page",
+            "metadata": {
+                "template_type": "single-home",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "About",
+            "screenshot": "screenshots\/about.jpg",
+            "source": "templates\/about.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/about\/",
+            "type": "page",
+            "category": "page",
+            "metadata": {
+                "template_type": "single-page",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "Service",
+            "screenshot": "screenshots\/service.jpg",
+            "source": "templates\/service.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/service\/",
+            "type": "page",
+            "category": "page",
+            "metadata": {
+                "template_type": "single-page",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "Service Detail",
+            "screenshot": "screenshots\/service-detail.jpg",
+            "source": "templates\/service-detail.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/service-detail\/",
+            "type": "page",
+            "category": "page",
+            "metadata": {
+                "template_type": "single-page",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "FAQ",
+            "screenshot": "screenshots\/faq.jpg",
+            "source": "templates\/faq.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/faq\/",
+            "type": "page",
+            "category": "page",
+            "metadata": {
+                "template_type": "single-page",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "Pricing",
+            "screenshot": "screenshots\/pricing.jpg",
+            "source": "templates\/pricing.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/pricing\/",
+            "type": "page",
+            "category": "page",
+            "metadata": {
+                "template_type": "single-page",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "404 Page",
+            "screenshot": "screenshots\/404-page.jpg",
+            "source": "templates\/404-page.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/404-page\/",
+            "type": "page",
+            "category": "page",
+            "metadata": {
+                "template_type": "single-page",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "Blog",
+            "screenshot": "screenshots\/blog.jpg",
+            "source": "templates\/blog.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/blog\/",
+            "type": "page",
+            "category": "page",
+            "metadata": {
+                "template_type": "single-page",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "Single Post",
+            "screenshot": "screenshots\/single-post.jpg",
+            "source": "templates\/single-post.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/single-post\/",
+            "type": "section",
+            "category": "page",
+            "metadata": {
+                "template_type": "single-post",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "MetForm Contact",
+            "screenshot": "screenshots\/metform-contact.jpg",
+            "source": "templates\/metform-contact.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/metform-contact\/",
+            "type": "page",
+            "category": "page",
+            "metadata": {
+                "template_type": "single-page",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "Contact",
+            "screenshot": "screenshots\/contact.jpg",
+            "source": "templates\/contact.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/contac\/",
+            "type": "page",
+            "category": "page",
+            "metadata": {
+                "template_type": "single-page",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "Offcanvas",
+            "screenshot": "screenshots\/offcanvas.jpg",
+            "source": "templates\/offcanvas.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/offcanvas\/",
+            "type": "page",
+            "category": "page",
+            "metadata": {
+                "template_type": "single-page",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "Header",
+            "screenshot": "screenshots\/header.jpg",
+            "source": "templates\/header.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/header\/",
+            "type": "section",
+            "category": "section",
+            "metadata": {
+                "template_type": "section-header",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        },
+        {
+            "name": "Footer",
+            "screenshot": "screenshots\/footer.jpg",
+            "source": "templates\/footer.json",
+            "preview_url": "https:\/\/templatekit.jegtheme.com\/packpals\/template-kit\/footer\/",
+            "type": "section",
+            "category": "section",
+            "metadata": {
+                "template_type": "section-footer",
+                "include_in_zip": "1",
+                "elementor_pro_required": null
+            },
+            "elementor_pro_required": false
+        }
+    ],
+    "required_plugins": [
+        {
+            "name": "MetForm",
+            "version": "2.1.6",
+            "file": "metform\/metform.php",
+            "author": "Wpmet"
+        },
+        {
+            "name": "Elementor",
+            "version": "3.6.5",
+            "file": "elementor\/elementor.php",
+            "author": "Elementor.com"
+        },
+        {
+            "name": "Jeg Elementor Kit",
+            "version": "2.4.3-dev-2",
+            "file": "jeg-elementor-kit\/jeg-elementor-kit.php",
+            "author": "Jegstudio"
+        }
+    ],
+    "images": [
+        {
+            "filename": "assortment-of-various-food-delivery-containers-on-table-e1656316673787.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/assortment-of-various-food-delivery-containers-on-table-800x533.jpg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 203869,
+            "dimensions": [
+                1920,
+                1280
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-WLC83LC"
+        },
+        {
+            "filename": "delivery-containers-for-takeaway-food-on-black-smokey-table-e1656316709612.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/delivery-containers-for-takeaway-food-on-black-smokey-table-800x1200.jpg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                }
+            ],
+            "filesize": 198246,
+            "dimensions": [
+                1280,
+                1920
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-YCCPQGF"
+        },
+        {
+            "filename": "White-bg.png",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/White-bg-800x437.png",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                }
+            ],
+            "filesize": 6197,
+            "dimensions": [
+                1430,
+                781
+            ],
+            "image_source": "self_created",
+            "person_or_place": "no",
+            "image_urls": ""
+        },
+        {
+            "filename": "partner-6.png",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/partner-6.png",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 3965,
+            "dimensions": [
+                333,
+                83
+            ],
+            "image_source": "cc0",
+            "person_or_place": "no",
+            "image_urls": "logoipsum.com"
+        },
+        {
+            "filename": "partner-4.png",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/partner-4.png",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 4479,
+            "dimensions": [
+                336,
+                81
+            ],
+            "image_source": "cc0",
+            "person_or_place": "no",
+            "image_urls": "logoipsum.com"
+        },
+        {
+            "filename": "partner-3.png",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/partner-3.png",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 7875,
+            "dimensions": [
+                338,
+                85
+            ],
+            "image_source": "cc0",
+            "person_or_place": "no",
+            "image_urls": "logoipsum.com"
+        },
+        {
+            "filename": "partner-2.png",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/partner-2.png",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 6919,
+            "dimensions": [
+                336,
+                83
+            ],
+            "image_source": "cc0",
+            "person_or_place": "no",
+            "image_urls": "logoipsum.com"
+        },
+        {
+            "filename": "Logo-partner1.png",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/Logo-partner1.png",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 4567,
+            "dimensions": [
+                336,
+                81
+            ],
+            "image_source": "cc0",
+            "person_or_place": "no",
+            "image_urls": "logoipsum.com"
+        },
+        {
+            "filename": "partner-7.png",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/partner-7.png",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 4298,
+            "dimensions": [
+                334,
+                81
+            ],
+            "image_source": "cc0",
+            "person_or_place": "no",
+            "image_urls": "logoipsum.com"
+        },
+        {
+            "filename": "packaging-industry-equipment-e1656316721308.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/packaging-industry-equipment-800x533.jpg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 240549,
+            "dimensions": [
+                1920,
+                1280
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-2F4W8DX"
+        },
+        {
+            "filename": "the-idea-of-packaging-and-gift-a-box-for-an-autumn-or-winter-gift-with-sweets-and-dried-vegetables--e1656316744480.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/the-idea-of-packaging-and-gift-a-box-for-an-autumn-or-winter-gift-with-sweets-and-dried-vegetables--800x533.jpg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                },
+                {
+                    "source": "templates\/service-detail.json",
+                    "name": "Service Detail"
+                }
+            ],
+            "filesize": 254930,
+            "dimensions": [
+                1920,
+                1280
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-Q5X9WFU"
+        },
+        {
+            "filename": "Asset-1.png",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/Asset-1.png",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 2584,
+            "dimensions": [
+                144,
+                148
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/packaging-outline-icon-ZN2HTWV"
+        },
+        {
+            "filename": "Asset-3.png",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/Asset-3.png",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 4251,
+            "dimensions": [
+                149,
+                176
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/nerd-outline-icon-87HTPMY"
+        },
+        {
+            "filename": "Asset-2.png",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/Asset-2.png",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 2725,
+            "dimensions": [
+                150,
+                120
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/recycling-outline-icon-K3VCLCN"
+        },
+        {
+            "filename": "noodle-box-mockup-07-2.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/noodle-box-mockup-07-2-800x800.jpg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/service.json",
+                    "name": "Service"
+                }
+            ],
+            "filesize": 305129,
+            "dimensions": [
+                1200,
+                1200
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/noodle-box-mockup-set-asian-food-6MPZWMF"
+        },
+        {
+            "filename": "Beef-mince-package-mockup-02.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/Beef-mince-package-mockup-02-800x800.jpg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/service.json",
+                    "name": "Service"
+                }
+            ],
+            "filesize": 173659,
+            "dimensions": [
+                1200,
+                1200
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/beef-mince-package-mockup-set-2U3PVHH"
+        },
+        {
+            "filename": "Coffee-Pouch-Packaging-Mockup-01.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/Coffee-Pouch-Packaging-Mockup-01-800x801.jpg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/service.json",
+                    "name": "Service"
+                }
+            ],
+            "filesize": 199586,
+            "dimensions": [
+                1200,
+                1201
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/coffee-pouch-packaging-mockups-V8XLGG3"
+        },
+        {
+            "filename": "7_View_dark_edition.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/7_View_dark_edition-800x800.jpg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/service.json",
+                    "name": "Service"
+                }
+            ],
+            "filesize": 337252,
+            "dimensions": [
+                1200,
+                1200
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/natural-cosmetic-packaging-mock-ups-vol-2-GXJP6W"
+        },
+        {
+            "filename": "Plastic-bottle-big-label-05-copy.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/Plastic-bottle-big-label-05-copy-800x800.jpg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/service.json",
+                    "name": "Service"
+                }
+            ],
+            "filesize": 249770,
+            "dimensions": [
+                1200,
+                1200
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/plastic-milk-bottle-label-mockup-STDY99V"
+        },
+        {
+            "filename": "delivery-containers-for-takeaway-food-on-dark-wooden-table-e1656316814675.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/delivery-containers-for-takeaway-food-on-dark-wooden-table-800x533.jpg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                },
+                {
+                    "source": "templates\/pricing.json",
+                    "name": "Pricing"
+                }
+            ],
+            "filesize": 167616,
+            "dimensions": [
+                1920,
+                1280
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-ZGB6R69"
+        },
+        {
+            "filename": "bearded-smiling-engineer-with-arms-crossed-on-ches-2021-09-24-02-50-50-utc.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/bearded-smiling-engineer-with-arms-crossed-on-ches-2021-09-24-02-50-50-utc-800x800.jpg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 119215,
+            "dimensions": [
+                1000,
+                1000
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "yes",
+            "image_urls": "https:\/\/elements.envato.com\/image-LF5QXBS"
+        },
+        {
+            "filename": "EWC24GN.jpeg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/EWC24GN.jpeg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 235395,
+            "dimensions": [
+                497,
+                497
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "yes",
+            "image_urls": "https:\/\/elements.envato.com\/image-EWC24GN"
+        },
+        {
+            "filename": "PCXJHSB.jpeg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/PCXJHSB.jpeg",
+            "templates": [
+                {
+                    "source": "templates\/home.json",
+                    "name": "Home"
+                },
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 214773,
+            "dimensions": [
+                497,
+                497
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "yes",
+            "image_urls": "https:\/\/elements.envato.com\/image-PCXJHSB"
+        },
+        {
+            "filename": "minimal-packaging-branding-for-aromatic-brands-with-design-space-e1656316984610.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/minimal-packaging-branding-for-aromatic-brands-with-design-space-800x533.jpg",
+            "templates": [
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                },
+                {
+                    "source": "templates\/faq.json",
+                    "name": "FAQ"
+                },
+                {
+                    "source": "templates\/404-page.json",
+                    "name": "404 Page"
+                },
+                {
+                    "source": "templates\/single-post.json",
+                    "name": "Single Post"
+                },
+                {
+                    "source": "templates\/contact.json",
+                    "name": "Contact"
+                }
+            ],
+            "filesize": 314217,
+            "dimensions": [
+                1920,
+                1280
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-2S49PJT"
+        },
+        {
+            "filename": "self-care-package-seasonal-gift-box-with-plastic-free-organic-cosmetics-products-e1656317025784.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/self-care-package-seasonal-gift-box-with-plastic-free-organic-cosmetics-products-800x1200.jpg",
+            "templates": [
+                {
+                    "source": "templates\/about.json",
+                    "name": "About"
+                }
+            ],
+            "filesize": 345970,
+            "dimensions": [
+                1280,
+                1920
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "yes",
+            "image_urls": "https:\/\/elements.envato.com\/image-FN2XBM5"
+        },
+        {
+            "filename": "delivery-containers-for-takeaway-food-on-white-background-e1656317000975.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/delivery-containers-for-takeaway-food-on-white-background-800x533.jpg",
+            "templates": [
+                {
+                    "source": "templates\/service.json",
+                    "name": "Service"
+                }
+            ],
+            "filesize": 126753,
+            "dimensions": [
+                1920,
+                1280
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-3U9UY6Y"
+        },
+        {
+            "filename": "Transparent-pills-mockup-06-1.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/Transparent-pills-mockup-06-1-800x800.jpg",
+            "templates": [
+                {
+                    "source": "templates\/service.json",
+                    "name": "Service"
+                }
+            ],
+            "filesize": 134635,
+            "dimensions": [
+                1200,
+                1200
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/transparent-pill-bottle-mockup-TC74FGE"
+        },
+        {
+            "filename": "Caja-1.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/Caja-1-800x800.jpg",
+            "templates": [
+                {
+                    "source": "templates\/service.json",
+                    "name": "Service"
+                }
+            ],
+            "filesize": 67723,
+            "dimensions": [
+                1200,
+                1200
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/product-box-mockup-3XVB9V6"
+        },
+        {
+            "filename": "coffee-identity-branding-mockup-set-top-view-flat-lay-e1656317055159.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/coffee-identity-branding-mockup-set-top-view-flat-lay-800x533.jpg",
+            "templates": [
+                {
+                    "source": "templates\/service.json",
+                    "name": "Service"
+                },
+                {
+                    "source": "templates\/service-detail.json",
+                    "name": "Service Detail"
+                },
+                {
+                    "source": "templates\/faq.json",
+                    "name": "FAQ"
+                },
+                {
+                    "source": "templates\/blog.json",
+                    "name": "Blog"
+                }
+            ],
+            "filesize": 293435,
+            "dimensions": [
+                1920,
+                1280
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-M67YMUP"
+        },
+        {
+            "filename": "minimal-corporate-identity-for-beauty-product-packaging-with-design-space-e1656317069317.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/minimal-corporate-identity-for-beauty-product-packaging-with-design-space-e1656294984664-800x1200.jpg",
+            "templates": [
+                {
+                    "source": "templates\/service.json",
+                    "name": "Service"
+                },
+                {
+                    "source": "templates\/faq.json",
+                    "name": "FAQ"
+                },
+                {
+                    "source": "templates\/pricing.json",
+                    "name": "Pricing"
+                }
+            ],
+            "filesize": 317339,
+            "dimensions": [
+                1280,
+                1920
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-7B7HLVV"
+        },
+        {
+            "filename": "paper-bags-with-take-away-food-and-coffee-cups-containers-1-e1656316684658.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/paper-bags-with-take-away-food-and-coffee-cups-containers-1-800x533.jpg",
+            "templates": [
+                {
+                    "source": "templates\/service-detail.json",
+                    "name": "Service Detail"
+                }
+            ],
+            "filesize": 118833,
+            "dimensions": [
+                1920,
+                1280
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-E8USCQ9"
+        },
+        {
+            "filename": "the-idea-of-packaging-and-gift-a-box-for-an-autumn-or-winter-gift-with-sweets-and-dried-vegetables-1-1-e1656317043648.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/the-idea-of-packaging-and-gift-a-box-for-an-autumn-or-winter-gift-with-sweets-and-dried-vegetables-1-1-800x533.jpg",
+            "templates": [
+                {
+                    "source": "templates\/service-detail.json",
+                    "name": "Service Detail"
+                },
+                {
+                    "source": "templates\/single-post.json",
+                    "name": "Single Post"
+                }
+            ],
+            "filesize": 192162,
+            "dimensions": [
+                1920,
+                1280
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-KJJ8W6H"
+        },
+        {
+            "filename": "packages-of-sweet-dried-fruit-e1656317146758.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/packages-of-sweet-dried-fruit-800x533.jpg",
+            "templates": [
+                {
+                    "source": "templates\/service-detail.json",
+                    "name": "Service Detail"
+                }
+            ],
+            "filesize": 336150,
+            "dimensions": [
+                1920,
+                1280
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "yes",
+            "image_urls": "https:\/\/elements.envato.com\/image-NPN85L7"
+        },
+        {
+            "filename": "paper-bags-with-take-away-food-and-coffee-cups-containers-e1656316660998.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/paper-bags-with-take-away-food-and-coffee-cups-containers-800x533.jpg",
+            "templates": [
+                {
+                    "source": "templates\/service-detail.json",
+                    "name": "Service Detail"
+                },
+                {
+                    "source": "templates\/blog.json",
+                    "name": "Blog"
+                },
+                {
+                    "source": "templates\/single-post.json",
+                    "name": "Single Post"
+                }
+            ],
+            "filesize": 151931,
+            "dimensions": [
+                1920,
+                1280
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-FCNSR5Z"
+        },
+        {
+            "filename": "container-for-cosmetics-eco-friendly-packaging-for-care-and-beauty--e1656317125561.jpg",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/container-for-cosmetics-eco-friendly-packaging-for-care-and-beauty--e1656300366776-800x533.jpg",
+            "templates": [
+                {
+                    "source": "templates\/pricing.json",
+                    "name": "Pricing"
+                }
+            ],
+            "filesize": 197474,
+            "dimensions": [
+                1920,
+                1280
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/image-8UXSEV7"
+        },
+        {
+            "filename": "Logo-2.png",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/Logo-2-800x214.png",
+            "templates": [
+                {
+                    "source": "templates\/offcanvas.json",
+                    "name": "Offcanvas"
+                },
+                {
+                    "source": "templates\/footer.json",
+                    "name": "Footer"
+                }
+            ],
+            "filesize": 15972,
+            "dimensions": [
+                1125,
+                301
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/business-box-K9EXRE"
+        },
+        {
+            "filename": "Logo.png",
+            "thumbnail_url": "https:\/\/templatekit.jegtheme.com\/packpals\/wp-content\/uploads\/sites\/297\/2022\/06\/Logo-800x214.png",
+            "templates": [
+                {
+                    "source": "templates\/header.json",
+                    "name": "Header"
+                }
+            ],
+            "filesize": 17067,
+            "dimensions": [
+                1124,
+                301
+            ],
+            "image_source": "envato_elements",
+            "person_or_place": "no",
+            "image_urls": "https:\/\/elements.envato.com\/business-box-K9EXRE"
+        }
+    ]
+}
