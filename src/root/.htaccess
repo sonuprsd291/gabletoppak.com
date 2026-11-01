@@ -8,6 +8,10 @@
 # ---------------------------------------------------------------------------
 DirectoryIndex index.html index.php
 
+# Never serve the deploy tool's git data or the build files
+RedirectMatch 404 (?i)/\.git(/|$)
+RedirectMatch 404 (?i)/(README\.md|build\.py|build_wp\.py|bundle\.py)$
+
 # Keep old URLs alive (for Apache / LiteSpeed hosts)
 Redirect 301 /free-water-campaign-advertise-your-brand/ /free-water-campaign/
 Redirect 301 /white-labeling-lp/ /get-a-quote/
