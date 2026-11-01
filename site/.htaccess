@@ -2,9 +2,8 @@
 # Gable Top Pak: new static pages served in front of WordPress (same folder).
 # Real folders (/, /water-in-gabletop-pak/, ...) are served as static files;
 # every other URL (all blog posts) falls through to WordPress, as today.
-# This file is complete: it carries WordPress's standard rules at the bottom.
-# Before going live, compare it with the live .htaccess and copy over any extra
-# blocks the live one has (LiteSpeed Cache, security plugins).
+# This file is complete: static-site rules, then the server's LiteSpeed Cache blocks
+# (copied from the live/staging .htaccess on 2026-11-01), then WordPress's rules.
 # ---------------------------------------------------------------------------
 DirectoryIndex index.html index.php
 
@@ -32,6 +31,35 @@ ErrorDocument 404 /404.html
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/plain application/xml
 </IfModule>
 
+# BEGIN LSCACHE
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+<IfModule LiteSpeed>
+RewriteEngine on
+CacheLookup on
+RewriteRule .* - [E=Cache-Control:no-autoflush]
+RewriteRule litespeed/debug/.*\.log$ - [F,L]
+RewriteRule \.litespeed_conf\.dat - [F,L]
+
+### marker ASYNC start ###
+RewriteCond %{REQUEST_URI} /wp-admin/admin-ajax\.php
+RewriteCond %{QUERY_STRING} action=async_litespeed
+RewriteRule .* - [E=noabort:1]
+### marker ASYNC end ###
+
+### marker DROPQS start ###
+CacheKeyModify -qs:fbclid
+CacheKeyModify -qs:gclid
+CacheKeyModify -qs:utm*
+CacheKeyModify -qs:_ga
+### marker DROPQS end ###
+
+</IfModule>
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+# END LSCACHE
+# BEGIN NON_LSCACHE
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+## LITESPEED WP CACHE PLUGIN - Do not edit the contents of this block! ##
+# END NON_LSCACHE
 # BEGIN WordPress
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -43,3 +71,12 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.php [L]
 </IfModule>
 # END WordPress
+
+# BEGIN LiteSpeed
+# The directives (lines) between "BEGIN LiteSpeed" and "END LiteSpeed" are
+# dynamically generated, and should only be modified via WordPress filters.
+# Any changes to the directives between these markers will be overwritten.
+<IfModule Litespeed>
+SetEnv noabort 1
+</IfModule>
+# END LiteSpeed
