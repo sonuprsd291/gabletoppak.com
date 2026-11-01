@@ -1,3 +1,12 @@
+# ---------------------------------------------------------------------------
+# Gable Top Pak: new static pages served in front of WordPress (same public_html)
+# MERGE, don't overwrite: paste everything above "# BEGIN WordPress" in the live
+# .htaccess and keep WordPress's own block below it unchanged.
+# Real folders (/, /water-in-gabletop-pak/, ...) are served as static files;
+# every other URL (all blog posts) falls through to WordPress as today.
+# ---------------------------------------------------------------------------
+DirectoryIndex index.html index.php
+
 # Keep old URLs alive (for Apache / LiteSpeed hosts)
 Redirect 301 /free-water-campaign-advertise-your-brand/ /free-water-campaign/
 Redirect 301 /white-labeling-lp/ /get-a-quote/

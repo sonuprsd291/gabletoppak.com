@@ -14,6 +14,17 @@ Python 3 only, no packages.
 - `src/root/`: robots.txt, llms.txt, redirects
 - `site/assets/`: CSS, JS, images and fonts. Edit these directly; they are not generated.
 
+## Before every deploy
+
+    python3 build.py && python3 scripts/check_hooks.py
+
+The check fails if a page loses a `data-` hook the animation, 3D carton, configurator or form depends on. After an approved design change that removes a hook on purpose, run `python3 scripts/check_hooks.py --baseline`.
+
+## Settings (site/assets/js/config.js)
+
+- `GTP_CRM_URL`: DBS EasyCRM address. Loads `crm-track.js` and sends quote requests to `<CRM>/api/form` with UTMs, click IDs, `_fbp`/`_fbc`, first touch and a shared `event_id`.
+- `GTP_GTM_ID`: Google Tag Manager container. The site pushes `generate_lead` (with `event_id`), `whatsapp_click`, `phone_click`, `email_click` and `configurator_used` to the dataLayer.
+
 ## Preview
 
     cd site && python3 -m http.server 8801
@@ -28,10 +39,11 @@ This writes `gable-top-pak-website-preview.html`: the whole site in one file tha
 
 ## Before going live
 
-1. Leads: set `window.GTP_LEAD_ENDPOINT` in `site/assets/js/config.js` to your CRM or form-service URL. While empty, the form opens a pre-filled email or WhatsApp message instead.
+1. Leads: set `window.GTP_CRM_URL` and `window.GTP_GTM_ID` in `site/assets/js/config.js`. While the CRM URL is empty, the form opens a pre-filled email or WhatsApp message instead.
 2. Blog: the ~130 posts are still on WordPress and are not part of this build. Nav and FAQ links point at https://gabletoppak.com/blog/ and existing post URLs. Keep those URLs live when you switch hosting.
 3. Redirects: `.htaccess` (Apache/LiteSpeed) and `_redirects` (Netlify/Cloudflare) are generated. Use whichever fits your host.
-4. Analytics: the form pushes a `generate_lead` event to `window.dataLayer`. No analytics tag is installed yet.
+4. Analytics: add GA4, Meta Pixel (Lead event uses the dataLayer `event_id`), Google Ads and Clarity inside GTM.
+6. Hosting next to WordPress: merge the top of `site/.htaccess` into the live file above `# BEGIN WordPress`; never overwrite it.
 5. Add the sitemap to Google Search Console and Bing Webmaster Tools.
 
 ## How the 3D works
