@@ -174,6 +174,8 @@ def main():
         with open(os.path.join(SRC, "root", name), encoding="utf8") as f:
             open(os.path.join(OUT, name), "w", encoding="utf8").write(f.read())
     print(f"built {len(pages)} pages -> site/")
+    import build_wp
+    build_wp.main()
     for page, _ in pages:
         print(f"  {page['slug']:<42} title {len(page['title']):>3}  desc {len(page['desc']):>3}")
 

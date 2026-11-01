@@ -45,6 +45,12 @@ This writes `gable-top-pak-website-preview.html`: the whole site in one file tha
 4. Analytics: add GA4, Meta Pixel (Lead event uses the dataLayer `event_id`), Google Ads and Clarity inside GTM.
 6. Hosting next to WordPress: `site/.htaccess` is complete (static rules on top, WordPress's standard block at the bottom). Before going live, copy any extra blocks from the live `.htaccess` (LiteSpeed Cache, security plugins) into `src/root/.htaccess`.
 
+## WordPress blog theme
+
+`python3 build.py` also builds `wordpress/gtp-blog/` and `wordpress/gtp-blog.zip` from `src/wordpress/gtp-blog/` plus the site's own header and footer partials. Blog posts, archives and leftover WordPress pages then use the same header, footer, CSS, motion, EasyCRM tracking and Tag Manager as the static pages. Install: WordPress admin > Appearance > Themes > Add New > Upload Theme > `gtp-blog.zip` > Activate. Re-upload the zip after a menu or footer change.
+
+The theme loads `/assets/` from the static site, so the static files must be deployed in the same folder as WordPress.
+
 ## Deploy (Hostinger, from GitHub)
 
 The `deploy` branch holds only the contents of `site/`, which is what the web server serves. After changes on `main`:
