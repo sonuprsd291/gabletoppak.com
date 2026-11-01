@@ -6,7 +6,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-const GTP_BLOG_VER = '1.0.1';
+const GTP_BLOG_VER = '1.0.2';
 
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
@@ -89,3 +89,17 @@ add_filter('get_the_archive_title_prefix', '__return_empty_string');
 /* Shorter excerpts for cards */
 add_filter('excerpt_length', fn() => 26);
 add_filter('excerpt_more', fn() => '…');
+
+/*
+ * Elementor and its add-ons load their frontend scripts on every page, but on a page that
+ * is not built with Elementor they have nothing to run and throw "elementorFrontendConfig
+ * is not defined". Skip them there: fewer requests, no console error.
+ */
+function gtp_is_builder_page() {
+    return is_singular() && get_post_meta(get_queried_object_id(), '_elementor_edit_mode', true) === 'builder';
+}
+add_filter('script_loader_tag', function ($tag, $handle, $src) {
+    if (is_admin() || gtp_is_builder_page()) return $tag;
+    if (preg_match('#/plugins/(elementor|elementor-pro|jeg-elementor-kit|elementskit-lite)/#', $src)) return '';
+    return $tag;
+}, 10, 3);

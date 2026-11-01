@@ -1,0 +1,50 @@
+# Deploys stage/ to the STAGING site (new.gabletoppak.com, public_html/new) over FTP.
+#
+# Safe by design:
+# - Uploads only files that changed since the last deploy (tracked in .ftp-deploy-sync-state.json on the server).
+# - Never deletes anything it did not upload itself: wp-config.php, media added in wp-admin,
+#   caches and plugin updates made on the server are left alone.
+# - The FTP account in the secrets must be limited to public_html/new, so this can never touch the live site.
+#
+# Secrets (GitHub repo > Settings > Secrets and variables > Actions):
+#   STAGING_FTP_HOST      e.g. ftp.gabletoppak.com  (hPanel > Files > FTP Accounts)
+#   STAGING_FTP_USER      the FTP user whose directory is public_html/new
+#   STAGING_FTP_PASSWORD  its password
+name: Deploy staging
+
+on:
+  push:
+    branches: [main]
+    paths: ["stage/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refuse to deploy without WordPress in stage/
+        run: test -f stage/wp-load.php && test -f stage/index.html
+
+      - name: Upload changed files to public_html/new
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.STAGING_FTP_HOST }}
+          username: ${{ secrets.STAGING_FTP_USER }}
+          password: ${{ secrets.STAGING_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./stage/
+          server-dir: ./
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            wp-config.php
+            .ftp-deploy-sync-state.json

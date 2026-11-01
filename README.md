@@ -51,17 +51,12 @@ This writes `gable-top-pak-website-preview.html`: the whole site in one file tha
 
 The theme loads `/assets/` from the static site, so the static files must be deployed in the same folder as WordPress.
 
-## Deploy (Hostinger, from GitHub)
+## Staging site (stage/) and deploys
 
-The `deploy` branch holds only the contents of `site/`, which is what the web server serves. After changes on `main`:
+`stage/` is the complete staging site, exactly as it sits in `public_html/new` on Hostinger: WordPress core, plugins, themes and uploads, plus the static pages and the `gtp-blog` theme, which `python3 build.py` copies in (`sync_stage.py`). Not in git: `wp-config.php` (database password), caches, backups, `.sql` files. The database is never in git; use a local copy for testing only.
 
-    python3 build.py && python3 scripts/check_hooks.py
-    git add -A && git commit -m "..."
-    git branch -f deploy $(git subtree split --prefix=site) && git push origin main deploy
+Deploy: push to `main`. The GitHub Action in `.github/workflows/deploy-staging.yml` uploads only changed files from `stage/` to `public_html/new` over FTP and never deletes anything it did not upload, so `wp-config.php` and media added in wp-admin are safe. Needs three repo secrets: `STAGING_FTP_HOST`, `STAGING_FTP_USER`, `STAGING_FTP_PASSWORD` (an FTP account limited to `public_html/new`). The first run uploads everything once.
 
-The `deploy` branch only ever moves forward, so no force push is needed. Hostinger deploys it to `public_html/new` (new.gabletoppak.com). Test any deploy setup on staging before pointing it at `public_html`: a first deploy into a folder can clear it.
-5. Add the sitemap to Google Search Console and Bing Webmaster Tools.
+Never use Hostinger's "Deploy from GitHub" on a folder that contains WordPress: it replaces the whole folder with the repo and deletes WordPress.
 
-## How the 3D works
-
-`site/assets/js/stage.js` builds a real gable-top mesh and maps each face onto the two visible faces of the existing carton render. To add a carton, add a transparent render made from the same mockup to `assets/img/cartons/` and add a line to `SKUS`.
+Plugin updates: update in `stage/` (or download the updated plugin folder from the server into `stage/`) and commit, so git and the server stay the same.

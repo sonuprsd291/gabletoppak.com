@@ -3,3 +3,17 @@
 gable-top-pak-website-preview.html
 __pycache__/
 *.pyc
+
+# stage/ = full staging WordPress site. Server-only or secret files stay out of git:
+stage/wp-config.php
+stage/.ftp-deploy-sync-state.json
+stage/wp-content/litespeed/
+stage/wp-content/cache/
+stage/wp-content/upgrade/
+stage/wp-content/upgrade-temp-backup/
+stage/wp-content/ai1wm-backups/
+stage/wp-content/uploads/wp-file-manager-pro/
+stage/wp-content/debug.log
+**/error_log
+*.sql
+*.sql.gz

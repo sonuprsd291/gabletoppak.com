@@ -176,6 +176,8 @@ def main():
     print(f"built {len(pages)} pages -> site/")
     import build_wp
     build_wp.main()
+    import sync_stage
+    sync_stage.main()
     for page, _ in pages:
         print(f"  {page['slug']:<42} title {len(page['title']):>3}  desc {len(page['desc']):>3}")
 

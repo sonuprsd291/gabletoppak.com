@@ -3,7 +3,7 @@ Theme Name: Gable Top Pak Blog
 Theme URI: https://gabletoppak.com/blog/
 Author: Digital Branding Studio
 Description: Blog theme in the same design as the static gabletoppak.com pages. Loads CSS, fonts and scripts from the site's /assets/ folder, so the header, footer, motion, EasyCRM tracking and Tag Manager match the rest of the site. Generated header and footer: do not edit parts/head.php, parts/header.php or parts/footer.php here; edit src/partials/ and run build.py.
-Version: 1.0.1
+Version: 1.0.2
 Requires at least: 6.0
 Requires PHP: 7.4
 License: Proprietary
@@ -86,3 +86,11 @@ body a.btn, body .bcta a.btn, body .nav a.btn { color: var(--fg); }
 @media (max-width: 782px) { .admin-bar .nav { top: 46px; } }
 
 .bhero--slim { padding: 96px 0 0; background: var(--paper); }
+
+/* Same menu type as the static pages (Elementor's button and heading styles stay out) */
+body .nav__links { font-size: 15px; font-weight: 550; }
+body .nav__links > a, body .nav__drop > button { font: inherit; letter-spacing: normal; text-transform: none; background: none; border: 0; padding: 8px 0; box-shadow: none; }
+body .bcard .bcard__h, body .wpc.prose h2, body .wpc.prose h3, body .bhero h1 { color: inherit; }
+body .bcta a.btn--ghost { color: var(--ink); --fg: var(--ink); }
+body .bcta a.btn--ghost::before { background: var(--ink); }
+body .bcta a.btn--ghost:hover span { color: var(--lime); }
