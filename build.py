@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Static site generator for gabletoppak.com. Standard library only: `python3 build.py`.
+
+src/pages/*.html      one file per page, with a JSON header in <!--meta ... -->
+src/partials/*.html   shared markup, pulled in with {{> name}}
+src/applications.py   data for the four application pages (one shared template)
+site/                 output. site/assets is hand-maintained; HTML + SEO files are generated.
+"""
+import html, json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
+from applications import APPLICATIONS, render_application
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
+BASE = "https://gabletoppak.com"
+MODIFIED = "2026-10-31"
+OG = BASE + "/assets/img/og-gable-top-pak.jpg"
+LOGO = BASE + "/assets/img/logo/gable-top-pak-logo-white.png"
+
+ORG = {
+    "@type": "Organization", "@id": BASE + "/#org",
+    "name": "Gable Top Pak", "alternateName": ["GableTopPak", "Gable TopPak"],
+    "url": BASE + "/", "logo": LOGO, "image": OG,
+    "slogan": "The Goodness Canvas",
+    "description": "Gable Top Pak manufactures and co-packs paperboard gable top cartons for water, dairy, edible oil and liquid soap, including white-label water for hotels, restaurants, cafés and events.",
+    "email": "sales@gabletoppak.com",
+    "telephone": "+91-93111-05047",
+    "address": [
+        {"@type": "PostalAddress", "streetAddress": "Unit No. 582, Vegas Mall, Sector 14, Dwarka", "addressLocality": "New Delhi", "postalCode": "110078", "addressCountry": "IN"},
+        {"@type": "PostalAddress", "streetAddress": "P O Box 932, Office C1-1F-SF5249", "addressLocality": "Ajman", "addressCountry": "AE"},
+    ],
+    "contactPoint": [
+        {"@type": "ContactPoint", "contactType": "sales", "telephone": "+91-93111-05047", "email": "sales@gabletoppak.com", "areaServed": ["IN", "SG"], "availableLanguage": ["en"]},
+        {"@type": "ContactPoint", "contactType": "sales", "telephone": "+971-52-529-7007", "email": "sales@gabletoppak.com", "areaServed": "AE", "availableLanguage": ["en"]},
+    ],
+    "sameAs": ["https://www.instagram.com/gabletoppak/", "https://www.linkedin.com/company/gabletop-pak/"],
+    "knowsAbout": ["Gable top cartons", "Paperboard packaging", "White-label water", "Private-label water", "Co-packing", "Sustainable packaging", "Non-aseptic dairy cartons"],
+}
+WEBSITE = {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "Gable Top Pak", "publisher": {"@id": BASE + "/#org"}, "inLanguage": "en"}
+
+
+def strip_tags(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+
+def faq_html(items, heading=None):
+    out = ['<div class="faq" data-reveal-group>']
+    for i, (q, a) in enumerate(items):
+        out.append(
+            f'<details class="faq__item"{" open" if i == 0 else ""}><summary><h3>{q}</h3>'
+            f'<span class="faq__icon" aria-hidden="true"></span></summary>'
+            f'<div class="faq__a"><div class="answer">{a}</div></div></details>'
+        )
+    out.append("</div>")
+    return "".join(out)
+
+
+def schema_for(page, url):
+    graph = [ORG, WEBSITE]
+    crumbs = page.get("crumbs") or []
+    webpage = {
+        "@type": page.get("pageType", "WebPage"), "@id": url + "#webpage", "url": url, "name": page["title"],
+        "description": page["desc"], "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#org"},
+        "inLanguage": "en", "dateModified": MODIFIED, "primaryImageOfPage": BASE + page.get("image", "/assets/img/og-gable-top-pak.jpg"),
+        "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer", "h1"]},
+    }
+    if crumbs:
+        trail = [{"name": "Home", "url": BASE + "/"}] + crumbs
+        graph.append({"@type": "BreadcrumbList", "@id": url + "#crumbs", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": c["name"], "item": c["url"] if c["url"].startswith("http") else BASE + c["url"]}
+            for i, c in enumerate(trail)]})
+        webpage["breadcrumb"] = {"@id": url + "#crumbs"}
+    graph.append(webpage)
+    if page.get("faq"):
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+            {"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}}
+            for q, a in page["faq"]]})
+    if page.get("howto"):
+        h = page["howto"]
+        graph.append({"@type": "HowTo", "@id": url + "#howto", "name": h["name"], "description": h.get("desc", ""), "totalTime": h.get("time"),
+                      "step": [{"@type": "HowToStep", "position": i + 1, "name": s[0], "text": s[1]} for i, s in enumerate(h["steps"])]})
+    if page.get("product"):
+        p = page["product"]
+        graph.append({"@type": "Product", "@id": url + "#product", "name": p["name"], "description": p["desc"], "category": p.get("category", "Paperboard packaging"),
+                      "brand": {"@type": "Brand", "name": "Gable Top Pak"}, "manufacturer": {"@id": BASE + "/#org"},
+                      "material": "Paperboard, polyethylene, aluminium foil", "image": BASE + p["image"],
+                      "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in p.get("props", [])]})
+    if page.get("service"):
+        s = page["service"]
+        graph.append({"@type": "Service", "@id": url + "#service", "name": s["name"], "serviceType": s["type"], "description": s["desc"], "provider": {"@id": BASE + "/#org"},
+                      "areaServed": s.get("area", [{"@type": "Country", "name": "India"}, {"@type": "Country", "name": "United Arab Emirates"}, {"@type": "Country", "name": "Singapore"}])})
+    if page.get("items"):
+        graph.append({"@type": "ItemList", "@id": url + "#list", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "url": BASE + u} for i, (n, u) in enumerate(page["items"])]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+
+
+def partial(name):
+    with open(os.path.join(SRC, "partials", name + ".html"), encoding="utf8") as f:
+        return f.read()
+
+
+def expand(body, page):
+    for _ in range(4):  # partials may include partials
+        body = re.sub(r"\{\{> ([\w-]+)\}\}", lambda m: partial(m.group(1)), body)
+    if page.get("faq"):
+        body = body.replace("{{faq}}", faq_html(page["faq"]))
+    return body
+
+
+def crumbs_html(page):
+    crumbs = page.get("crumbs")
+    if not crumbs:
+        return ""
+    bits = ['<a href="/">Home</a>']
+    for c in crumbs[:-1]:
+        bits.append(f'<a href="{c["url"]}">{c["name"]}</a>')
+    bits.append(f'<span aria-current="page">{crumbs[-1]["name"]}</span>')
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + '<i aria-hidden="true">/</i>'.join(bits) + "</nav>"
+
+
+def render(page, body):
+    slug = page["slug"]
+    url = BASE + slug
+    shell = partial("shell")
+    body = expand(body, page).replace("{{crumbs}}", crumbs_html(page))
+    robots = "noindex, follow" if page.get("noindex") else "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    preload = "".join(f'<link rel="preload" as="image" href="{p}">' for p in page.get("preload", []))
+    rep = {
+        "{{title}}": html.escape(page["title"], quote=True), "{{desc}}": html.escape(page["desc"], quote=True), "{{url}}": url, "{{robots}}": robots,
+        "{{og}}": BASE + page["og"] if page.get("og") else OG, "{{schema}}": schema_for(page, url), "{{body_class}}": page.get("bodyClass", ""),
+        "{{preload}}": preload, "{{header}}": partial("header") if not page.get("bare") else partial("header-bare"),
+        "{{footer}}": partial("footer") if not page.get("bare") else partial("footer-bare"), "{{main}}": body, "{{theme}}": page.get("theme", "#0b0d0c"),
+    }
+    for k, v in rep.items():
+        shell = shell.replace(k, v)
+    return shell
+
+
+def write(slug, content):
+    path = os.path.join(OUT, slug.strip("/"), "index.html") if slug != "/404.html" else os.path.join(OUT, "404.html")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf8") as f:
+        f.write(content)
+
+
+def main():
+    pages = []
+    pdir = os.path.join(SRC, "pages")
+    for fn in sorted(os.listdir(pdir)):
+        if not fn.endswith(".html"):
+            continue
+        raw = open(os.path.join(pdir, fn), encoding="utf8").read()
+        m = re.match(r"\s*<!--meta(.*?)-->", raw, re.S)
+        if not m:
+            raise SystemExit("no meta header in " + fn)
+        pages.append((json.loads(m.group(1)), raw[m.end():]))
+    for app in APPLICATIONS:
+        pages.append(render_application(app))
+
+    urls = []
+    for page, body in pages:
+        write(page["slug"], render(page, body))
+        if not page.get("noindex"):
+            urls.append(page["slug"])
+    # sitemap
+    prio = lambda u: "1.0" if u == "/" else ("0.9" if "white-label" in u or "quote" in u else "0.8")
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in urls:
+        sm.append(f"  <url><loc>{BASE}{u}</loc><lastmod>{MODIFIED}</lastmod><priority>{prio(u)}</priority></url>")
+    sm.append("</urlset>")
+    open(os.path.join(OUT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
+    for name in ("robots.txt", "llms.txt", ".htaccess", "_redirects"):
+        with open(os.path.join(SRC, "root", name), encoding="utf8") as f:
+            open(os.path.join(OUT, name), "w", encoding="utf8").write(f.read())
+    print(f"built {len(pages)} pages -> site/")
+    for page, _ in pages:
+        print(f"  {page['slug']:<42} title {len(page['title']):>3}  desc {len(page['desc']):>3}")
+
+
+if __name__ == "__main__":
+    main()

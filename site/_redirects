@@ -1,0 +1,4 @@
+# Keep old URLs alive (for Netlify / Cloudflare Pages)
+/free-water-campaign-advertise-your-brand/  /free-water-campaign/  301
+/white-labeling-lp/                         /get-a-quote/          301
+/thank-you/                                 /get-a-quote/          301

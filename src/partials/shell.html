@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{url}}">
+<meta name="theme-color" content="{{theme}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gable Top Pak">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{desc}}">
+<meta name="twitter:image" content="{{og}}">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-100-900.woff2" crossorigin>
+{{preload}}
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>
+(function(){var d=document.documentElement,c='js';
+var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var g=false;try{var t=document.createElement('canvas');g=!!(window.WebGLRenderingContext&&(t.getContext('webgl2')||t.getContext('webgl')))}catch(e){}
+var q=location.search;if(/[?&]nomotion/.test(q))m=true;if(/[?&]no3d/.test(q))g=false;
+if(!m)c+=' motion';if(!m&&g)c+=' has-3d';d.className=c;
+setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
+</script>
+<script type="application/ld+json">{{schema}}</script>
+</head>
+<body class="{{body_class}}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wipe" aria-hidden="true"></div>
+{{header}}
+<main id="main">
+{{main}}
+</main>
+{{footer}}
+<div class="cursor" aria-hidden="true"><span class="cursor__label">Drag</span></div>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

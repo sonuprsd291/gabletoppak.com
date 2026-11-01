@@ -1,0 +1,19 @@
+# Keep old URLs alive (for Apache / LiteSpeed hosts)
+Redirect 301 /free-water-campaign-advertise-your-brand/ /free-water-campaign/
+Redirect 301 /white-labeling-lp/ /get-a-quote/
+Redirect 301 /thank-you/ /get-a-quote/
+ErrorDocument 404 /404.html
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>

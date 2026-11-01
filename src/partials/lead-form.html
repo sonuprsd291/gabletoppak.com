@@ -1,0 +1,83 @@
+<form class="lead" data-lead action="#" method="post" novalidate>
+  <div class="lead__progress" aria-hidden="true"><i></i></div>
+  <p class="lead__stepno mono" aria-live="polite">Step <b data-stepno>1</b> of 3</p>
+
+  <fieldset class="lead__step is-on" data-step>
+    <legend>What are you packing?</legend>
+    <div class="choice" role="group" aria-label="Product">
+      <label><input type="radio" name="product" value="water" checked><span>Water</span></label>
+      <label><input type="radio" name="product" value="milk"><span>Dairy</span></label>
+      <label><input type="radio" name="product" value="oil"><span>Edible oil</span></label>
+      <label><input type="radio" name="product" value="soap"><span>Liquid soap</span></label>
+      <label><input type="radio" name="product" value="other"><span>Something else</span></label>
+    </div>
+    <p class="field__label">Carton size</p>
+    <div class="choice choice--sm" role="group" aria-label="Carton size">
+      <label><input type="radio" name="size" value="250"><span>250 ml</span></label>
+      <label><input type="radio" name="size" value="330"><span>330 ml</span></label>
+      <label><input type="radio" name="size" value="500" checked><span>500 ml</span></label>
+      <label><input type="radio" name="size" value="750"><span>750 ml</span></label>
+      <label><input type="radio" name="size" value="1000"><span>1 L</span></label>
+    </div>
+    <label class="field"><span class="field__label">Expected monthly volume</span>
+      <select name="volume">
+        <option value="">Choose a range</option>
+        <option>Under 10,000 cartons</option>
+        <option>10,000 to 50,000 cartons</option>
+        <option>50,000 to 2,00,000 cartons</option>
+        <option>Over 2,00,000 cartons</option>
+        <option>Not sure yet</option>
+      </select>
+    </label>
+  </fieldset>
+
+  <fieldset class="lead__step" data-step>
+    <legend>Whose name goes on it?</legend>
+    <label class="field"><span class="field__label">Brand name</span>
+      <input type="text" name="brand" autocomplete="organization" placeholder="Your brand" maxlength="40">
+    </label>
+    <p class="field__label">What do you need from us?</p>
+    <div class="choice choice--stack" role="group" aria-label="Service">
+      <label><input type="radio" name="service" value="White label: you fill, print and deliver under my brand" checked><span>White label <small>You source, fill, print and deliver under my brand</small></span></label>
+      <label><input type="radio" name="service" value="Co-packing: I supply the product, you fill it"><span>Co-packing <small>I supply the product, you fill it in cartons</small></span></label>
+      <label><input type="radio" name="service" value="Cartons only: I have my own filling line"><span>Cartons only <small>I have my own filling line</small></span></label>
+      <label><input type="radio" name="service" value="Free water advertising campaign"><span>Free water campaign <small>Distribute free water carrying my ad</small></span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="lead__step" data-step>
+    <legend>Where should we send pricing?</legend>
+    <div class="fields2">
+      <label class="field"><span class="field__label">Your name *</span>
+        <input type="text" name="name" autocomplete="name" required>
+        <em class="field__err">Please tell us your name</em></label>
+      <label class="field"><span class="field__label">Company</span>
+        <input type="text" name="company" autocomplete="organization"></label>
+      <label class="field"><span class="field__label">Work email *</span>
+        <input type="email" name="email" autocomplete="email" required inputmode="email">
+        <em class="field__err">Please enter a valid email</em></label>
+      <label class="field"><span class="field__label">Phone / WhatsApp *</span>
+        <input type="tel" name="phone" autocomplete="tel" required inputmode="tel" pattern="[\d+ \(\)\-]{8,}">
+        <em class="field__err">Please enter a number we can reach you on</em></label>
+    </div>
+    <label class="field"><span class="field__label">Anything else?</span>
+      <textarea name="message" rows="3" placeholder="City, launch date, artwork status..."></textarea></label>
+    <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="lead__legal">We use these details only to reply to your enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+  </fieldset>
+
+  <div class="lead__nav">
+    <button class="btn btn--ghost" type="button" data-back hidden><span>Back</span></button>
+    <button class="btn" type="button" data-next><span>Continue</span></button>
+    <button class="btn" type="submit" data-submit hidden><span>Send my enquiry</span></button>
+  </div>
+
+  <div class="lead__done" data-done hidden tabindex="-1">
+    <p class="lead__doneh">Your enquiry is ready.</p>
+    <p data-done-msg>Our team will get back to you with pricing and design samples.</p>
+    <div class="lead__donebtns" data-done-fallback hidden>
+      <a class="btn" data-mailto href="#"><span>Send by email</span></a>
+      <a class="btn btn--ghost" data-whatsapp href="#" rel="noopener"><span>Send on WhatsApp</span></a>
+    </div>
+  </div>
+</form>
