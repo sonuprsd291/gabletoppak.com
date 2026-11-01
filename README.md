@@ -57,9 +57,9 @@ The `deploy` branch holds only the contents of `site/`, which is what the web se
 
     python3 build.py && python3 scripts/check_hooks.py
     git add -A && git commit -m "..."
-    git subtree split --prefix=site -b deploy && git push origin main deploy --force
+    git branch -f deploy $(git subtree split --prefix=site) && git push origin main deploy
 
-Hostinger deploys the `deploy` branch: staging to `public_html/new` (new.gabletoppak.com), later production to `public_html`.
+The `deploy` branch only ever moves forward, so no force push is needed. Hostinger deploys it to `public_html/new` (new.gabletoppak.com). Test any deploy setup on staging before pointing it at `public_html`: a first deploy into a folder can clear it.
 5. Add the sitemap to Google Search Console and Bing Webmaster Tools.
 
 ## How the 3D works
