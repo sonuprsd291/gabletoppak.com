@@ -1,0 +1,11 @@
+{
+  "src/js/main.js": {
+    "file": "assets/main-BAMkQhzp.js",
+    "name": "main",
+    "src": "src/js/main.js",
+    "isEntry": true,
+    "css": [
+      "assets/main-BfQXqxSv.css"
+    ]
+  }
+}
