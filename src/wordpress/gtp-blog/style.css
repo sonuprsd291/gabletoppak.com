@@ -3,7 +3,7 @@ Theme Name: Gable Top Pak Blog
 Theme URI: https://gabletoppak.com/blog/
 Author: Digital Branding Studio
 Description: Blog theme in the same design as the static gabletoppak.com pages. Loads CSS, fonts and scripts from the site's /assets/ folder, so the header, footer, motion, EasyCRM tracking and Tag Manager match the rest of the site. Generated header and footer: do not edit parts/head.php, parts/header.php or parts/footer.php here; edit src/partials/ and run build.py.
-Version: 1.0.0
+Version: 1.0.1
 Requires at least: 6.0
 Requires PHP: 7.4
 License: Proprietary
@@ -68,3 +68,21 @@ Text Domain: gtp-blog
 
 @media (max-width: 900px) { .bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .bgrid { grid-template-columns: 1fr; } }
+
+/* Elementor's global kit styles (link colours, heading fonts) must not restyle the site chrome.
+   body + class beats Elementor's .elementor-kit-N selectors. */
+body .nav a, body .nav button, body .menu a, body .foot a, body .crumbs a, body .bcard a, body .bpager a, body .bcta a { color: inherit; }
+body .nav { color: #fff; }
+body.body-light .nav:not(.is-solid) { color: var(--ink); }
+body .bhero h1, body .bcta h2, body .brel__h, body .wpc.prose h2 { font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; letter-spacing: -.005em; color: inherit; }
+body .bhero h1 { line-height: .92; }
+body .wpc.prose, body .bcard__h, body .bcard__x, body .lede { font-family: "Archivo", system-ui, sans-serif; }
+body .wpc.prose h3, body .wpc.prose h4 { font-family: "Archivo", system-ui, sans-serif; color: inherit; }
+body .wpc.prose a { color: inherit; }
+body a.btn, body .bcta a.btn, body .nav a.btn { color: var(--fg); }
+
+/* WordPress admin bar (logged-in editors only) */
+.admin-bar .nav { top: 32px; }
+@media (max-width: 782px) { .admin-bar .nav { top: 46px; } }
+
+.bhero--slim { padding: 96px 0 0; background: var(--paper); }
