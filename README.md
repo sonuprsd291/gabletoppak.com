@@ -43,7 +43,17 @@ This writes `gable-top-pak-website-preview.html`: the whole site in one file tha
 2. Blog: the ~130 posts are still on WordPress and are not part of this build. Nav and FAQ links point at https://gabletoppak.com/blog/ and existing post URLs. Keep those URLs live when you switch hosting.
 3. Redirects: `.htaccess` (Apache/LiteSpeed) and `_redirects` (Netlify/Cloudflare) are generated. Use whichever fits your host.
 4. Analytics: add GA4, Meta Pixel (Lead event uses the dataLayer `event_id`), Google Ads and Clarity inside GTM.
-6. Hosting next to WordPress: merge the top of `site/.htaccess` into the live file above `# BEGIN WordPress`; never overwrite it.
+6. Hosting next to WordPress: `site/.htaccess` is complete (static rules on top, WordPress's standard block at the bottom). Before going live, copy any extra blocks from the live `.htaccess` (LiteSpeed Cache, security plugins) into `src/root/.htaccess`.
+
+## Deploy (Hostinger, from GitHub)
+
+The `deploy` branch holds only the contents of `site/`, which is what the web server serves. After changes on `main`:
+
+    python3 build.py && python3 scripts/check_hooks.py
+    git add -A && git commit -m "..."
+    git subtree split --prefix=site -b deploy && git push origin main deploy --force
+
+Hostinger deploys the `deploy` branch: staging to `public_html/new` (new.gabletoppak.com), later production to `public_html`.
 5. Add the sitemap to Google Search Console and Bing Webmaster Tools.
 
 ## How the 3D works
