@@ -1,0 +1,658 @@
+// 3D carton engine. Each carton is a real gable-top mesh whose faces are UV-mapped
+// straight onto the two visible faces of the 2D renders, so all print stays authentic.
+import * as THREE from '../vendor/three.module.min.js';
+
+const IMG = new URL('../img/cartons/', import.meta.url).href;
+const { gsap, ScrollTrigger } = window;
+
+/* ---------- SKUs: measured from the alpha silhouette of each render ---------- */
+const SKUS = {
+  aqua:     { file: 'aqua-veda-packaged-drinking-water-carton.webp', W: 734, H: 1536, x0: 51, y0: 25, top: '#1fc7f0', name: 'Aqua Veda', kind: 'Packaged drinking water' },
+  nice:     { file: 'nice-water-natural-mineral-water-carton.webp', W: 708, H: 1557, x0: 38, y0: 38, top: '#59b1df', name: 'Nice Water', kind: 'Natural mineral water' },
+  klyn:     { file: 'klyn-naturally-alkaline-water-carton.webp', W: 717, H: 1550, x0: 42, y0: 33, top: '#443e49', name: 'Klyn', kind: 'Naturally alkaline water' },
+  orange:   { file: 'orange-flavoured-water-carton.webp', W: 713, H: 1536, x0: 42, y0: 25, top: '#f1f1f1', name: 'Orange', kind: 'Flavoured water' },
+  milk:     { file: 'milk-gable-top-carton.webp', W: 704, H: 1553, x0: 38, y0: 33, top: '#2082f0', name: 'Milk', kind: 'Fresh dairy' },
+  morning:  { file: 'morning-cafe-iced-coffee-carton.webp', W: 708, H: 1545, x0: 29, y0: 33, top: '#3a675d', name: 'The Morning Café', kind: 'Iced coffee' },
+  mustard:  { file: 'mustard-oil-gable-top-carton.webp', W: 738, H: 1557, x0: 46, y0: 38, top: '#f2c61f', name: 'Mustard Oil', kind: 'Edible oil' },
+  sesame:   { file: 'sesamoir-sesame-oil-carton.webp', W: 725, H: 1545, x0: 55, y0: 29, top: '#f1f1f1', name: 'Sesamoir', kind: 'Sesame oil' },
+  lemon:    { file: 'lemongrass-oil-carton.webp', W: 725, H: 1532, x0: 55, y0: 25, top: '#427842', name: 'Lemongrass Oil', kind: 'Natural oil' },
+  frosh:    { file: 'frosh-liquid-soap-carton.webp', W: 704, H: 1536, x0: 42, y0: 21, top: '#ec65bc', name: 'Frosh', kind: 'Liquid soap' },
+  savora:   { file: 'savora-shampoo-carton.webp', W: 730, H: 1557, x0: 51, y0: 42, top: '#f1f1f1', name: 'Savora', kind: 'Shampoo' },
+};
+// Face corners relative to (x0,y0). Every render comes from one mockup, so these hold for all SKUs.
+const C = { LT: [3, 264], MT: [235, 245], RT: [624, 257], LB: [3, 1453], MB: [235, 1491], RB: [624, 1465] };
+
+/* ---------- Carton dimensions (w = 1) ---------- */
+const BODY_H = 2.7, ROOF = 0.36, FIN = 0.19;
+const Y0 = -(BODY_H + ROOF + FIN) / 2, Y1 = Y0 + BODY_H, YR = Y1 + ROOF;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+
+function bodyGeometry(uvFront, uvSide) {
+  const pos = [], uv = [], idx = [];
+  const face = (P, Q) => {
+    const nx = 6, ny = 12, base = pos.length / 3;
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+      const s = i / nx, t = j / ny;
+      for (let k = 0; k < 3; k++) pos.push(lerp(lerp(P[0][k], P[1][k], s), lerp(P[3][k], P[2][k], s), t));
+      for (let k = 0; k < 2; k++) uv.push(lerp(lerp(Q[0][k], Q[1][k], s), lerp(Q[3][k], Q[2][k], s), t));
+    }
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const a = base + j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+  };
+  const h = 0.5;
+  face([[-h, Y1, h], [h, Y1, h], [h, Y0, h], [-h, Y0, h]], uvFront);       // front
+  face([[h, Y1, -h], [-h, Y1, -h], [-h, Y0, -h], [h, Y0, -h]], uvFront);   // back
+  face([[-h, Y1, -h], [-h, Y1, h], [-h, Y0, h], [-h, Y0, -h]], uvSide);    // left
+  face([[h, Y1, h], [h, Y1, -h], [h, Y0, -h], [h, Y0, h]], uvSide);        // right
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+let ROOF_GEO, FIN_GEO, CAP_GEO, RING_GEO, BASE_GEO;
+function sharedGeometry() {
+  if (ROOF_GEO) return;
+  const h = 0.5, A = [-h, Y1, h], A2 = [h, Y1, h], B = [-h, Y1, -h], B2 = [h, Y1, -h], R = [-h, YR, 0], R2 = [h, YR, 0];
+  const V = [-h + 0.26, Y1 + ROOF * 0.42, 0], V2 = [h - 0.26, Y1 + ROOF * 0.42, 0];
+  const tris = [A, A2, R2, A, R2, R, B2, B, R, B2, R, R2, A, V, B, A, R, V, B, V, R, A2, B2, V2, A2, V2, R2, B2, R2, V2];
+  ROOF_GEO = new THREE.BufferGeometry();
+  ROOF_GEO.setAttribute('position', new THREE.Float32BufferAttribute(tris.flat(), 3));
+  ROOF_GEO.computeVertexNormals();
+
+  const s = new THREE.Shape(), r = 0.05;
+  s.moveTo(-h, 0); s.lineTo(h, 0); s.lineTo(h, FIN - r); s.quadraticCurveTo(h, FIN, h - r, FIN);
+  s.lineTo(-h + r, FIN); s.quadraticCurveTo(-h, FIN, -h, FIN - r); s.closePath();
+  FIN_GEO = new THREE.ExtrudeGeometry(s, { depth: 0.022, bevelEnabled: false });
+  FIN_GEO.translate(0, YR - 0.002, -0.011);
+
+  const teeth = 72, R0 = 0.165, gear = new THREE.Shape();
+  for (let i = 0; i <= teeth; i++) {
+    const a = (i / teeth) * Math.PI * 2, rad = R0 + (i % 2 ? 0.0035 : 0);
+    i ? gear.lineTo(Math.cos(a) * rad, Math.sin(a) * rad) : gear.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+  }
+  CAP_GEO = new THREE.ExtrudeGeometry(gear, { depth: 0.1, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 3, curveSegments: 4 });
+  CAP_GEO.rotateX(-Math.PI / 2);
+  RING_GEO = new THREE.CylinderGeometry(0.19, 0.2, 0.018, 48);
+  BASE_GEO = new THREE.PlaneGeometry(1, 1); BASE_GEO.rotateX(Math.PI / 2); BASE_GEO.translate(0, Y0, 0);
+}
+const CAP_MAT = () => new THREE.MeshStandardMaterial({ color: 0xe9e9e6, roughness: 0.42 });
+
+function makeCarton(tex, top, uvFront, uvSide) {
+  sharedGeometry();
+  const g = new THREE.Group();
+  const bodyMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.62 });
+  const topMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(top), roughness: 0.62, flatShading: true, side: THREE.DoubleSide });
+  const body = new THREE.Mesh(bodyGeometry(uvFront, uvSide), bodyMat);
+  const roof = new THREE.Mesh(ROOF_GEO, topMat);
+  const fin = new THREE.Mesh(FIN_GEO, topMat);
+  const base = new THREE.Mesh(BASE_GEO, topMat);
+  const capMat = CAP_MAT();
+  const cap = new THREE.Group();
+  cap.add(new THREE.Mesh(CAP_GEO, capMat), new THREE.Mesh(RING_GEO, capMat));
+  const s = 0.56; // along the front slope
+  cap.position.set(0.07, Y1 + ROOF * s, 0.5 * (1 - s));
+  cap.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0.5, ROOF).normalize());
+  g.add(body, roof, fin, base, cap);
+  g.traverse(o => { if (o.isMesh) o.userData.carton = g; });
+  g.userData.mats = [bodyMat, topMat, capMat];
+  g.userData.setDim = v => { bodyMat.color.setScalar(v * 1.08); topMat.color.set(top).multiplyScalar(v); capMat.color.setHex(0xe9e9e6).multiplyScalar(v); };
+  g.userData.setTop = c => { top = c; topMat.color.set(c); };
+  return g;
+}
+
+function skuCarton(key, tex) {
+  const k = SKUS[key];
+  const uv = ([x, y]) => [(k.x0 + x) / k.W, 1 - (k.y0 + y) / k.H];
+  const g = makeCarton(tex, k.top, [C.MT, C.RT, C.RB, C.MB].map(uv), [C.LT, C.MT, C.MB, C.LB].map(uv));
+  g.userData.key = key;
+  return g;
+}
+
+/* ---------- Stage: renderer + camera + loop ---------- */
+class Stage {
+  constructor(canvas, { dist = 13, fov = 28 } = {}) {
+    this.canvas = canvas;
+    this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, innerWidth < 800 ? 1.5 : 1.75));
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 80);
+    this.camera.position.z = dist;
+    this.dist = dist;
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b4ac, 2.35));
+    const key = new THREE.DirectionalLight(0xffffff, 1.05); key.position.set(3, 4, 7); this.scene.add(key);
+    this.sheen = new THREE.DirectionalLight(0xffffff, 0.5); this.sheen.position.set(-6, 2, 4); this.scene.add(this.sheen);
+    this.ticks = [];
+    this.running = false;
+    this.visible = true;
+    this.clock = new THREE.Clock();
+    this.resize = this.resize.bind(this);
+    this.loop = this.loop.bind(this);
+    addEventListener('resize', this.resize);
+    this.resize();
+    if (window.ResizeObserver) new ResizeObserver(this.resize).observe(canvas);
+  }
+  resize() {
+    const r = this.canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.w = w; this.h = h;
+    this.viewH = 2 * this.dist * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    this.viewW = this.viewH * this.camera.aspect;
+  }
+  loop() {
+    if (!this.running) return;
+    requestAnimationFrame(this.loop);
+    if (!this.visible || document.hidden) return;
+    const t = this.clock.getElapsedTime();
+    this.sheen.position.x = Math.sin(t * 0.5) * 7;
+    for (const f of this.ticks) f(t);
+    this.renderer.render(this.scene, this.camera);
+    if (!this.painted) { this.painted = true; performance.mark('gtp-first-3d-frame'); }
+  }
+  start() { if (!this.running) { this.running = true; this.loop(); } }
+  observe(el) {
+    new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; }, { rootMargin: '100px' }).observe(el);
+  }
+}
+
+function loadTextures(stage, keys, onEach) {
+  const loader = new THREE.TextureLoader();
+  const aniso = stage.renderer.capabilities.getMaxAnisotropy();
+  return Promise.all(keys.map(k => new Promise(res => {
+    loader.load(IMG + SKUS[k].file, t => {
+      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; t.generateMipmaps = true;
+      onEach && onEach(); res([k, t]);
+    }, undefined, () => { onEach && onEach(); res([k, null]); });
+  }))).then(pairs => Object.fromEntries(pairs));
+}
+
+/* ---------- Home: the ring, the flood, the anatomy ---------- */
+async function initHome(canvas) {
+  const stage = new Stage(canvas);
+  const order = ['klyn', 'mustard', 'milk', 'aqua', 'frosh', 'nice', 'sesame', 'morning', 'lemon', 'orange', 'savora'];
+  let loaded = 0;
+  const texs = await loadTextures(stage, order, () => {
+    loaded++; document.dispatchEvent(new CustomEvent('gtp:progress', { detail: loaded / order.length }));
+  });
+  const cartons = order.filter(k => texs[k]).map(k => { const c = skuCarton(k, texs[k]); stage.scene.add(c); return c; });
+  const byKey = Object.fromEntries(cartons.map(c => [c.userData.key, c]));
+
+  const heroEl = document.querySelector('#hero');
+  const appsEl = document.querySelector('#apps');
+  const anatEl = document.querySelector('#anatomy');
+  const floods = [...document.querySelectorAll('[data-flood]')];
+  const panels = [...document.querySelectorAll('[data-panel]')];
+  const dots = [...document.querySelectorAll('[data-app-dot]')];
+  const backHero = document.querySelector('.stage-back__hero');
+  const heroFront = document.querySelector('#hero .hero__ui');
+  const nameEl = document.querySelector('[data-ring-name]');
+  const kindEl = document.querySelector('[data-ring-kind]');
+
+  // app index -> lead carton + two satellites
+  const APPS = [
+    { lead: 'aqua', sat: ['nice', 'klyn'] },
+    { lead: 'milk', sat: ['morning', 'orange'] },
+    { lead: 'mustard', sat: ['sesame', 'lemon'] },
+    { lead: 'frosh', sat: ['savora'] },
+  ];
+  const role = {};
+  APPS.forEach((a, i) => { role[a.lead] = { app: i, lead: true }; a.sat.forEach((s, n) => { role[s] = { app: i, n }; }); });
+
+  /* Anatomy sheets */
+  const sheets = new THREE.Group();
+  stage.scene.add(sheets);
+  const sheetGeo = (() => {
+    const w = 1, h = BODY_H + ROOF + FIN, r = 0.035, s = new THREE.Shape();
+    s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
+    s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2);
+    s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+    const g = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false });
+    g.translate(0, 0, -0.006);
+    return g;
+  })();
+  const paintCanvas = (w, h, fn) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  };
+  const uvFix = (geo) => { // extrude uvs are in world units: normalise to 0..1
+    const uv = geo.attributes.uv, h = BODY_H + ROOF + FIN;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + 0.5, uv.getY(i) / h + 0.5);
+    return geo;
+  };
+  uvFix(sheetGeo);
+  const printTex = paintCanvas(512, 1626, (x, w, h) => {
+    const img = texs.aqua && texs.aqua.image, k = SKUS.aqua;
+    x.fillStyle = k.top; x.fillRect(0, 0, w, h);
+    if (img) x.drawImage(img, k.x0 + C.MT[0], k.y0 + C.MT[1] + 8, C.RT[0] - C.MT[0], C.RB[1] - C.RT[1] - 8, 0, h * ((ROOF + FIN) / (BODY_H + ROOF + FIN)), w, h * (BODY_H / (BODY_H + ROOF + FIN)));
+  });
+  const foilTex = paintCanvas(256, 812, (x, w, h) => {
+    const g = x.createLinearGradient(0, 0, w, h);
+    ['#8f9499', '#eef1f3', '#a6abb0', '#fbfcfd', '#90959a', '#dfe3e6', '#9aa0a5'].forEach((c, i, a) => g.addColorStop(i / (a.length - 1), c));
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+  });
+  const boardTex = paintCanvas(256, 812, (x, w, h) => {
+    x.fillStyle = '#c8a877'; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) {
+      x.strokeStyle = `rgba(${Math.random() > 0.5 ? '90,62,30' : '245,225,190'},${Math.random() * 0.16})`;
+      const px = Math.random() * w, py = Math.random() * h, a = Math.random() * 6.28, l = 3 + Math.random() * 12;
+      x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke();
+    }
+  });
+  const film = () => new THREE.MeshStandardMaterial({ color: 0xbfe4f2, transparent: true, opacity: 0.5, roughness: 0.12, depthWrite: false });
+  const LAYERS = [
+    film(),
+    new THREE.MeshStandardMaterial({ map: printTex, roughness: 0.5 }),
+    film(),
+    new THREE.MeshStandardMaterial({ map: foilTex, roughness: 0.22, metalness: 0.12 }),
+    film(),
+  ];
+  // Board backing behind the printed face so the fibre is visible from the back of the stack
+  const sheetMeshes = LAYERS.map((m, i) => {
+    const mesh = new THREE.Mesh(sheetGeo, m);
+    mesh.renderOrder = 10 - i;
+    sheets.add(mesh);
+    return mesh;
+  });
+  const boardBack = new THREE.Mesh(sheetGeo, new THREE.MeshStandardMaterial({ map: boardTex, roughness: 0.9 }));
+  sheets.add(boardBack);
+  sheets.visible = false;
+
+  /* Scroll state */
+  const S = { intro: 0, ring: 0, active: 0, app: -0.55, anat: 0, rot: 0, drag: 0, mx: 0, my: 0 };
+  const T = { hero: null, apps: null, anat: null };
+  T.hero = ScrollTrigger.create({ trigger: heroEl, start: 'top top', end: 'bottom top' });
+  T.apps = ScrollTrigger.create({ trigger: appsEl, start: 'top top', endTrigger: anatEl, end: 'top top' });
+  T.anat = ScrollTrigger.create({ trigger: anatEl, start: 'top top', end: 'bottom bottom' });
+  ScrollTrigger.create({
+    trigger: '.stage-zone', start: 'top bottom', end: 'bottom top',
+    onToggle: self => { stage.visible = self.isActive; },
+  });
+  gsap.to(S, { intro: 1, duration: 2.1, ease: 'power3.out', delay: 0.25 });
+
+  /* Pointer */
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(9, 9);
+  let hovered = null, downX = null;
+  addEventListener('pointermove', e => {
+    S.mx = (e.clientX / innerWidth) * 2 - 1; S.my = (e.clientY / innerHeight) * 2 - 1;
+    ptr.set(S.mx, -S.my);
+    if (downX !== null) { S.drag += (e.clientX - downX) * 0.0045; downX = e.clientX; }
+  }, { passive: true });
+  addEventListener('pointerdown', e => {
+    if (T.hero.progress < 0.3 && !e.target.closest('a,button,input,label')) downX = e.clientX;
+  }, { passive: true });
+  addEventListener('pointerup', () => { downX = null; }, { passive: true });
+  addEventListener('click', e => {
+    if (!hovered || e.target.closest('a,button,input,label,header,nav') || T.hero.progress > 0.3) return;
+    const r = role[hovered.userData.key];
+    if (r && window.GTP && window.GTP.scrollTo) {
+      const start = T.apps.start, span = T.apps.end - T.apps.start;
+      window.GTP.scrollTo(start + span * ((r.app + 0.55) / 4.55));
+    }
+  });
+
+  const tmpQ = new THREE.Quaternion();
+  let last = '';
+  stage.ticks.push(t => {
+    const mobile = stage.camera.aspect < 0.95;
+    S.ring += (T.hero.progress - S.ring) * 0.12;
+    const targetApp = -0.55 + T.apps.progress * 4.55;
+    S.app += (targetApp - S.app) * 0.12;
+    S.anat += (T.anat.progress - S.anat) * 0.12;
+    S.active += (sstep(0.15, 0.85, T.hero.progress) - S.active) * 0.12;
+    S.rot += 0.0016 * (1 - S.ring);
+    const ringAngle = S.rot + S.drag + S.mx * 0.14;
+
+    /* hit test (hero only) */
+    hovered = null;
+    if (T.hero.progress < 0.3 && !mobile) {
+      ray.setFromCamera(ptr, stage.camera);
+      const hit = ray.intersectObjects(cartons, true)[0];
+      hovered = hit ? hit.object.userData.carton : null;
+    }
+    document.documentElement.classList.toggle('ring-hover', !!hovered);
+
+    /* ring + app poses */
+    const R = mobile ? Math.min(stage.viewW * 0.62, 3.4) : Math.min(stage.viewW * 0.43, 5.2);
+    const ringScale = mobile ? 0.56 : Math.min(0.8, stage.viewH / 8.2);
+    let front = null, frontZ = -Infinity;
+    cartons.forEach((c, i) => {
+      const th = (i / cartons.length) * Math.PI * 2 + ringAngle + Math.PI * 0.65;
+      const cs = Math.cos(th), sn = Math.sin(th);
+      const intro = sstep(i * 0.035, 0.55 + i * 0.035, S.intro);
+      const rx = sn * R * (1 + S.ring * 0.9);
+      const rz = cs * R - R + 1.2 - S.ring * 1.2;
+      const ry = (mobile ? 0.1 : 0.22) + Math.sin(t * 0.55 + i * 1.7) * 0.12 - (1 - intro) * 7 + (S.my * -0.08);
+      let px = rx, py = ry, pz = rz, sc = ringScale * (hovered === c ? 1.1 : 1);
+      let rotY = th * 0.5 - 0.52 + Math.sin(t * 0.35 + i) * 0.2 + (1 - intro) * 3;
+      let rotX = Math.sin(t * 0.3 + i * 2.1) * 0.05 + 0.06, rotZ = Math.sin(t * 0.42 + i * 1.3) * 0.09;
+      let dim = lerp(0.32, 1, sstep(-0.5, 0.75, cs));
+      if (hovered === c) dim = 1;
+      if (cs > frontZ && !mobile || (mobile && cs > frontZ)) { frontZ = cs; front = c; }
+
+      // app choreography
+      const r = role[c.userData.key];
+      let vis = 1 - sstep(0.55, 0.98, S.ring);
+      if (r) {
+        const e = S.app - r.app;
+        const hold = 0.34;
+        const out = Math.abs(e) > hold ? Math.pow((Math.abs(e) - hold) / (1 - hold), 2) : 0;
+        const dir = e < 0 ? -1 : 1;
+        const firstIn = r.app === 0 && e < 0; // first app rises straight out of the ring
+        const leadScale = mobile ? 0.72 : Math.min(1.34, stage.viewH / 4.5);
+        const cx = mobile ? 0 : stage.viewW * 0.17;
+        const cy = mobile ? stage.viewH * 0.19 : -0.02;
+        let ax, ay, az, as, aRy;
+        if (r.lead) {
+          ax = cx + Math.sin(t * 0.5) * 0.04;
+          ay = cy + Math.sin(t * 0.8) * 0.05 + (firstIn ? 0 : dir * out * 7.4);
+          az = 0.6 + (S.my * -0.06);
+          as = leadScale * (1 - Math.abs(e) * 0.06);
+          aRy = -0.5 + e * 3.6 + S.mx * 0.32 + t * 0.06;
+        } else {
+          const side = r.n ? 1 : -1;
+          ax = cx + side * (mobile ? 1.55 : 1.8) + Math.sin(t * 0.4 + r.n) * 0.08;
+          ay = cy - (r.n ? 0.5 : -0.65) * (mobile ? 0.6 : 1) + (firstIn ? 0 : dir * out * 9.5) + Math.sin(t * 0.6 + r.n * 2) * 0.1;
+          az = -3 - r.n * 0.6;
+          as = (mobile ? 0.42 : 0.72) * Math.min(1, stage.viewH / 5.2);
+          aRy = 0.4 * side + e * 2.2 + t * 0.12;
+        }
+        const k = S.active;
+        px = lerp(px, ax, k); py = lerp(py, ay, k); pz = lerp(pz, az, k); sc = lerp(sc, as, k);
+        rotY = lerp(rotY, aRy, k);
+        rotX = lerp(rotX, r.lead ? 0.1 + S.my * 0.05 : 0.14, k);
+        rotZ = lerp(rotZ, r.lead ? Math.sin(t * 0.5) * 0.04 + e * 0.32 : 0.14 * (r.n ? -1 : 1), k);
+        dim = lerp(dim, r.lead ? 1 : 0.92, k);
+        const appVis = (Math.abs(e) < 1.05 || (r.app === 0 && e < 0)) ? 1 : 0;
+        vis = lerp(vis > 0 ? 1 : 0, appVis, k > 0.02 ? 1 : 0);
+      }
+      c.visible = vis > 0.01 && S.intro > 0.001 && S.app < 4.2;
+      c.position.set(px, py, pz);
+      const scale = sc * (r ? 1 : Math.max(0.0001, 1 - sstep(0.5, 1, S.ring)));
+      c.scale.setScalar(Math.max(0.0001, scale * lerp(0.6, 1, intro)));
+      c.rotation.set(rotX, rotY, rotZ);
+      c.userData.setDim(dim);
+    });
+
+    /* ring caption */
+    const lab = hovered || front;
+    if (lab && nameEl && lab.userData.key !== last && S.ring < 0.5) {
+      last = lab.userData.key;
+      nameEl.textContent = SKUS[last].name; kindEl.textContent = SKUS[last].kind;
+    }
+
+    /* hero DOM */
+    if (backHero) {
+      const p = S.ring;
+      backHero.style.transform = `translate3d(0,${-p * 18}vh,0) scale(${1 + p * 0.12})`;
+      backHero.style.opacity = 1 - sstep(0.25, 0.8, p);
+    }
+    if (heroFront) heroFront.style.opacity = 1 - sstep(0, 0.45, S.ring);
+
+    /* flood circles: 4 apps + paper */
+    floods.forEach((f, i) => {
+      const e = S.app - i;
+      const rad = sstep(-0.5, -0.06, e) * 150;
+      const x = mobile ? 50 : 63, y = mobile ? 30 : 50;
+      f.style.clipPath = `circle(${rad.toFixed(2)}vmax at ${x}% ${y}%)`;
+      f.style.visibility = rad > 0 ? 'visible' : 'hidden';
+      const word = f.firstElementChild;
+      if (word) word.style.transform = `translate3d(0,${(-e * 22).toFixed(2)}vh,0)`;
+    });
+
+    /* panels */
+    panels.forEach((pn, i) => {
+      const e = S.app - i, a = 1 - sstep(0.26, 0.42, Math.abs(e));
+      pn.style.opacity = a;
+      pn.style.transform = `translate3d(0,${(-e * 90).toFixed(1)}px,0)`;
+      const on = a > 0.5;
+      if (pn.dataset.on !== String(on)) { pn.dataset.on = on; pn.style.visibility = a > 0.01 ? 'visible' : 'hidden'; pn.inert = !on; }
+      else if (a <= 0.01) pn.style.visibility = 'hidden'; else pn.style.visibility = 'visible';
+    });
+    const curApp = Math.round(clamp(S.app, 0, 3));
+    dots.forEach((d, i) => d.classList.toggle('is-on', i === curApp));
+
+    /* anatomy sheets */
+    const e4 = S.app - 4;
+    const entry = sstep(-0.42, 0, e4);
+    sheets.visible = entry > 0.001;
+    if (sheets.visible) {
+      const fan = sstep(0.02, 0.5, S.anat);
+      const sc = mobile ? 0.6 : Math.min(1.08, stage.viewH / 5.4);
+      sheets.position.set(mobile ? 0 : stage.viewW * 0.17, (1 - entry) * -7.5 + (mobile ? stage.viewH * 0.2 : -0.05), 0);
+      sheets.rotation.set(0.14 + S.my * 0.03, -0.3 - fan * 0.5 + S.mx * 0.08, 0.04 - fan * 0.03);
+      sheets.scale.setScalar(sc);
+      sheetMeshes.forEach((m, i) => {
+        m.position.z = (2 - i) * (0.012 + fan * (mobile ? 0.55 : 0.78));
+        const hi = sstep(0.42 + i * 0.1, 0.5 + i * 0.1, S.anat) * (1 - sstep(0.5 + i * 0.1, 0.58 + i * 0.1, S.anat));
+        m.position.x = hi * 0.14;
+      });
+      boardBack.position.copy(sheetMeshes[1].position); boardBack.position.z -= 0.014;
+    }
+    document.documentElement.style.setProperty('--anat', S.anat.toFixed(3));
+  });
+  tmpQ.identity();
+  stage.start();
+  document.dispatchEvent(new CustomEvent('gtp:ready'));
+  ScrollTrigger.refresh();
+}
+
+/* ---------- Page hero: one lead carton + satellites, scroll spin ---------- */
+async function initSpinner(canvas) {
+  const keys = canvas.dataset.cartons.split(',');
+  const stage = new Stage(canvas, { dist: 11 });
+  stage.observe(canvas);
+  const texs = await loadTextures(stage, keys);
+  const cs = keys.filter(k => texs[k]).map(k => { const c = skuCarton(k, texs[k]); stage.scene.add(c); return c; });
+  const S = { in: 0, mx: 0, my: 0, sp: 0 };
+  gsap.to(S, { in: 1, duration: 1.8, ease: 'expo.out', delay: 0.15 });
+  addEventListener('pointermove', e => { S.mx = (e.clientX / innerWidth) * 2 - 1; S.my = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+  const st = ScrollTrigger.create({ trigger: canvas.closest('section') || canvas, start: 'top top', end: 'bottom top' });
+  stage.ticks.push(t => {
+    S.sp += (st.progress - S.sp) * 0.1;
+    const mobile = stage.camera.aspect < 0.9;
+    cs.forEach((c, i) => {
+      if (i === 0) {
+        const fit = Math.min(1.3, stage.viewH / 4.1, stage.viewW / 2.1);
+        c.position.set(Math.sin(t * 0.5) * 0.04, -0.04 + Math.sin(t * 0.8) * 0.05 + (1 - S.in) * -7 + S.sp * 1.1, 0.4);
+        c.scale.setScalar(fit);
+        c.rotation.set(0.1 + S.my * 0.05, -0.5 + (1 - S.in) * 5 + S.sp * 3.6 + S.mx * 0.3 + t * 0.06, Math.sin(t * 0.5) * 0.04);
+      } else {
+        const side = i % 2 ? -1 : 1;
+        const spread = Math.min(stage.viewW * 0.36, 2.4);
+        c.position.set(side * spread + Math.sin(t * 0.4 + i) * 0.08, (i % 2 ? 0.5 : -0.6) + Math.sin(t * 0.7 + i) * 0.1 + (1 - S.in) * -9 + S.sp * (1.8 + i * 0.5), -3 - i * 0.3);
+        c.scale.setScalar(Math.min(0.74, stage.viewH / 6.6));
+        c.rotation.set(0.14, 0.42 * side + t * 0.12 + S.sp * 2, -0.14 * side);
+      }
+    });
+  });
+  stage.start();
+}
+
+/* ---------- Configurator: type a brand, see it printed ---------- */
+const ART = 1024;
+function ink(hex) {
+  const n = parseInt(hex.slice(1), 16), L = (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+  return L > 0.6 ? '#101311' : '#ffffff';
+}
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16), c = s => Math.max(0, Math.min(255, Math.round((n >> s & 255) * f)));
+  return `rgb(${c(16)},${c(8)},${c(0)})`;
+}
+function fitText(x, text, maxW, maxH, weight = 900) {
+  let sz = 400;
+  x.font = `${weight} ${sz}px Archivo, "Arial Narrow", sans-serif`;
+  const m = x.measureText(text);
+  return { sz, sx: Math.min(maxW / Math.max(1, m.width), 40), sy: maxH / (sz * 0.72) };
+}
+function drawFace(x, s, side) {
+  const W = ART, H = ART * 2, c = s.color, fg = ink(c), name = (s.brand || 'YOUR BRAND').slice(0, 22);
+  const product = { water: 'Packaged drinking water', milk: 'Fresh milk', oil: 'Edible oil', soap: 'Liquid soap', other: 'Your product' }[s.product] || 'Packaged drinking water';
+  x.save();
+  x.fillStyle = c; x.fillRect(0, 0, W, H);
+  if (s.layout === 'poster') {
+    // giant name running up the face, like the FROSH sample
+    x.save();
+    x.translate(side ? W * 0.68 : W * 0.88, H * 0.97);
+    x.rotate(-Math.PI / 2);
+    const f = fitText(x, name.toUpperCase(), H * 0.94, W * (side ? 0.46 : 0.6));
+    x.scale(Math.min(f.sx, f.sy * 0.9) , f.sy);
+    x.fillStyle = s.color === '#f4f043' ? '#101311' : (fg === '#ffffff' ? '#fff27a' : '#101311');
+    x.textBaseline = 'alphabetic';
+    x.fillText(name.toUpperCase(), 0, 0);
+    x.restore();
+    x.fillStyle = fg; x.font = '500 54px Fraunces, serif'; x.textAlign = 'left';
+    if (!side) {
+      x.save(); x.translate(W * 0.13, H * 0.88); x.rotate(-Math.PI / 2); x.font = 'italic 300 74px Fraunces, serif'; x.fillText(product, 0, 0); x.restore();
+    }
+  } else if (s.layout === 'scenic') {
+    const sky = x.createLinearGradient(0, 0, 0, H * 0.6);
+    sky.addColorStop(0, c); sky.addColorStop(1, shade(c, 1.35));
+    x.fillStyle = sky; x.fillRect(0, 0, W, H);
+    const range = (y, amp, col, ph) => {
+      x.fillStyle = col; x.beginPath(); x.moveTo(0, H);
+      for (let i = 0; i <= 24; i++) {
+        const px = (i / 24) * W;
+        x.lineTo(px, y + Math.sin(i * 0.9 + ph) * amp + Math.sin(i * 0.37 + ph * 2) * amp * 0.8);
+      }
+      x.lineTo(W, H); x.closePath(); x.fill();
+    };
+    range(H * 0.5, 62, shade(c, 0.86), side ? 1 : 0);
+    range(H * 0.57, 54, shade(c, 0.68), side ? 2.4 : 1.2);
+    range(H * 0.66, 40, shade(c, 0.5), side ? 3.8 : 2.6);
+    x.fillStyle = 'rgba(255,255,255,.14)';
+    for (let i = 0; i < 7; i++) x.fillRect(W * 0.08 * i, H * (0.72 + i * 0.012), W * 0.5, 5);
+    range(H * 0.8, 26, shade(c, 0.34), side ? 5 : 4);
+    x.fillStyle = ink(shade(c, 1.1).replace(/rgb\((\d+),(\d+),(\d+)\)/, (_, r, g, b) => '#' + [r, g, b].map(v => (+v).toString(16).padStart(2, '0')).join('')));
+    x.textAlign = 'center';
+    const f = fitText(x, name, W * 0.82, 170);
+    x.save(); x.translate(W / 2, H * (s.logo ? 0.31 : 0.2)); x.scale(Math.min(f.sx, 0.72), Math.min(f.sx, 0.72)); x.fillStyle = '#fff'; x.fillText(name, 0, 0); x.restore();
+    x.fillStyle = '#fff'; x.font = 'italic 300 76px Fraunces, serif'; x.fillText(side ? 'pure & simple' : product, W / 2, H * 0.93);
+  } else { // badge
+    x.fillStyle = '#ffffff'; x.fillRect(0, H * 0.28, W, H * 0.72);
+    x.fillStyle = c; x.fillRect(0, 0, W, H * 0.28);
+    x.fillStyle = fg; x.textAlign = 'left'; x.font = 'italic 300 66px Fraunces, serif';
+    product.split(' ').forEach((w, i) => x.fillText(w, W * 0.1, H * 0.1 + i * 76));
+    x.fillStyle = c; x.beginPath();
+    const cx = W / 2, cy = H * 0.56, r = W * 0.34;
+    x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.moveTo(cx - r * 0.72, cy - r * 0.7); x.quadraticCurveTo(cx, cy - r * 1.9, cx, cy - r * 1.9); x.quadraticCurveTo(cx, cy - r * 1.9, cx + r * 0.72, cy - r * 0.7); x.fill();
+    x.textAlign = 'center';
+    x.fillStyle = fg;
+    if (!s.logo) {
+      const f = fitText(x, name, r * 1.7, 150);
+      x.save(); x.translate(cx, cy + 40); const sc = Math.min(f.sx, 0.55); x.scale(sc, sc); x.fillText(name, 0, 0); x.restore();
+    }
+    x.fillStyle = '#101311'; x.font = '800 150px Archivo, sans-serif'; x.textAlign = 'left';
+    x.font = '500 50px "DM Mono", monospace'; x.fillText('74% PAPERBOARD', W * 0.1, H * 0.93);
+  }
+  if (s.logo) {
+    const im = s.logo, box = W * 0.5, k = Math.min(box / im.width, box / im.height), w = im.width * k, h = im.height * k;
+    const ly = s.layout === 'badge' ? H * 0.56 - h / 2 : s.layout === 'scenic' ? H * 0.2 - h / 2 : H * 0.07;
+    const lx = s.layout === 'poster' ? W * 0.06 : W / 2 - w / 2;
+    x.drawImage(im, lx, ly, w, h);
+  }
+  x.restore();
+}
+
+async function initConfigurator(root) {
+  const canvas = root.querySelector('canvas');
+  const stage = new Stage(canvas, { dist: 11 });
+  stage.observe(canvas);
+  const art = document.createElement('canvas'); art.width = ART * 2; art.height = ART * 2;
+  const ctx = art.getContext('2d');
+  const tex = new THREE.CanvasTexture(art);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = stage.renderer.capabilities.getMaxAnisotropy();
+  const carton = makeCarton(tex, '#1fa8e0',
+    [[0, 1], [0.5, 1], [0.5, 0], [0, 0]],
+    [[0.5, 1], [1, 1], [1, 0], [0.5, 0]]);
+  stage.scene.add(carton);
+
+  const qs = new URLSearchParams(location.search);
+  const state = {
+    brand: qs.get('brand') || root.dataset.brand || '',
+    color: qs.get('color') || root.dataset.color || '#0e9fd8',
+    layout: qs.get('layout') || 'poster',
+    product: qs.get('product') || root.dataset.product || 'water',
+    size: qs.get('size') || '500',
+    logo: null,
+  };
+  const SCALE = { 250: 0.7, 300: 0.74, 330: 0.76, 500: 0.84, 750: 0.93, 1000: 1 };
+  const paint = () => {
+    ctx.save(); drawFace(ctx, state, false); ctx.restore();
+    ctx.save(); ctx.translate(ART, 0); ctx.beginPath(); ctx.rect(0, 0, ART, ART * 2); ctx.clip(); drawFace(ctx, state, true); ctx.restore();
+    tex.needsUpdate = true;
+    carton.userData.setTop(state.layout === 'badge' ? state.color : state.color);
+    root.dispatchEvent(new CustomEvent('gtp:mock', { bubbles: true, detail: { ...state, logo: undefined } }));
+  };
+  if (document.fonts && document.fonts.load) {
+    await Promise.all(['900 40px Archivo', 'italic 300 40px Fraunces', '500 40px "DM Mono"'].map(f => document.fonts.load(f).catch(() => 0)));
+  }
+  paint();
+
+  /* controls: any [name] inside root binds to state */
+  const input = root.querySelector('[name=brand]');
+  if (input) { if (state.brand) input.value = state.brand; input.addEventListener('input', () => { state.brand = input.value; paint(); }); }
+  root.querySelectorAll('[data-set]').forEach(btn => {
+    const key = btn.dataset.set, val = btn.dataset.value;
+    const sync = () => btn.setAttribute('aria-pressed', String(state[key] === val));
+    sync();
+    btn.addEventListener('click', () => {
+      state[key] = val;
+      root.querySelectorAll(`[data-set="${key}"]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === val)));
+      paint();
+      if (key === 'size') gsap.to(S, { scale: SCALE[val] || 1, duration: 0.7, ease: 'back.out(1.8)' });
+      if (key !== 'size') gsap.fromTo(S, { pop: 1 }, { pop: 0, duration: 0.8, ease: 'power3.out' });
+    });
+  });
+  const colorInput = root.querySelector('[name=color]');
+  if (colorInput) colorInput.addEventListener('input', () => {
+    state.color = colorInput.value; root.querySelectorAll('[data-set="color"]').forEach(b => b.setAttribute('aria-pressed', 'false')); paint();
+  });
+  const file = root.querySelector('[name=logo]');
+  if (file) file.addEventListener('change', () => {
+    const f = file.files && file.files[0]; if (!f) return;
+    const img = new Image();
+    img.onload = () => { state.logo = img; paint(); };
+    img.src = URL.createObjectURL(f); // stays in the browser; nothing is uploaded
+  });
+  // External form fields can drive the mock (lead page)
+  document.addEventListener('gtp:mock-set', e => {
+    Object.assign(state, e.detail); paint();
+    if (e.detail.size) gsap.to(S, { scale: SCALE[e.detail.size] || 1, duration: 0.7, ease: 'back.out(1.8)' });
+  });
+
+  const S = { in: 0, drag: 0, vel: 0, mx: 0, my: 0, scale: SCALE[state.size] || 0.84, pop: 0 };
+  gsap.to(S, { in: 1, duration: 1.8, ease: 'expo.out' });
+  let down = null;
+  canvas.style.touchAction = 'pan-y';
+  canvas.addEventListener('pointerdown', e => { down = e.clientX; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (down !== null) { S.vel = (e.clientX - down) * 0.012; S.drag += S.vel; down = e.clientX; } });
+  canvas.addEventListener('pointerup', () => { down = null; });
+  addEventListener('pointermove', e => { S.mx = (e.clientX / innerWidth) * 2 - 1; S.my = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+  stage.ticks.push(t => {
+    if (down === null) { S.vel *= 0.94; S.drag += S.vel + 0.0035; }
+    const fit = Math.min(1.25, stage.viewH / 3.75, stage.viewW / 1.7);
+    carton.scale.setScalar(fit * S.scale * (1 + S.pop * 0.08) * Math.max(0.001, S.in));
+    carton.position.y = Math.sin(t * 0.8) * 0.04 + (1 - S.in) * -3 - (1 - S.scale) * 0.9;
+    carton.rotation.set(0.08 + S.my * 0.04, -0.5 + S.drag + (1 - S.in) * 4 + S.pop * 6.283, Math.sin(t * 0.5) * 0.025);
+  });
+  stage.start();
+}
+
+export function boot() {
+  const jobs = [];
+  const home = document.querySelector('canvas[data-stage="home"]');
+  if (home) jobs.push(initHome(home));
+  document.querySelectorAll('canvas[data-stage="spinner"]').forEach(c => jobs.push(initSpinner(c)));
+  document.querySelectorAll('[data-configurator]').forEach(r => jobs.push(initConfigurator(r)));
+  return Promise.all(jobs);
+}
