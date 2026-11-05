@@ -42,7 +42,7 @@ This writes `gable-top-pak-website-preview.html`: the whole site in one file tha
 1. Leads: set `window.GTP_CRM_URL` and `window.GTP_GTM_ID` in `site/assets/js/config.js`. While the CRM URL is empty, the form opens a pre-filled email or WhatsApp message instead.
 2. Blog: the ~130 posts are still on WordPress and are not part of this build. Nav and FAQ links point at https://gabletoppak.com/blog/ and existing post URLs. Keep those URLs live when you switch hosting.
 3. Redirects: `.htaccess` (Apache/LiteSpeed) and `_redirects` (Netlify/Cloudflare) are generated. Use whichever fits your host.
-4. Analytics: add GA4, Meta Pixel (Lead event uses the dataLayer `event_id`), Google Ads and Clarity inside GTM.
+4. Analytics: `config.js` loads the live GTM container (Meta Pixel, Google Ads) and the live GA4 property, on the live domain only. Add further tags, such as Clarity, inside GTM. If GA4 is ever added in GTM, clear `GTP_GA4_ID` or page views count twice.
 6. Hosting next to WordPress: `site/.htaccess` is complete (static rules on top, WordPress's standard block at the bottom). Before going live, copy any extra blocks from the live `.htaccess` (LiteSpeed Cache, security plugins) into `src/root/.htaccess`.
 
 ## WordPress blog theme

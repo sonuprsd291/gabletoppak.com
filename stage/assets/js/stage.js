@@ -117,8 +117,9 @@ function skuCarton(key, tex) {
 
 /* ---------- Stage: renderer + camera + loop ---------- */
 class Stage {
-  constructor(canvas, { dist = 13, fov = 28 } = {}) {
+  constructor(canvas, { dist = 13, fov = 28, fallback = null } = {}) {
     this.canvas = canvas;
+    this.fallback = fallback; // static image shown until the first 3D frame is drawn
     this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, innerWidth < 800 ? 1.5 : 1.75));
     this.scene = new THREE.Scene();
@@ -156,7 +157,10 @@ class Stage {
     this.sheen.position.x = Math.sin(t * 0.5) * 7;
     for (const f of this.ticks) f(t);
     this.renderer.render(this.scene, this.camera);
-    if (!this.painted) { this.painted = true; performance.mark('gtp-first-3d-frame'); }
+    if (!this.painted) {
+      this.painted = true; performance.mark('gtp-first-3d-frame');
+      if (this.fallback) this.fallback.classList.add('is-gone');
+    }
   }
   start() { if (!this.running) { this.running = true; this.loop(); } }
   observe(el) {
@@ -177,7 +181,7 @@ function loadTextures(stage, keys, onEach) {
 
 /* ---------- Home: the ring, the flood, the anatomy ---------- */
 async function initHome(canvas) {
-  const stage = new Stage(canvas);
+  const stage = new Stage(canvas, { fallback: document.querySelector('#hero .hero__fallback') });
   const order = ['klyn', 'mustard', 'milk', 'aqua', 'frosh', 'nice', 'sesame', 'morning', 'lemon', 'orange', 'savora'];
   let loaded = 0;
   const texs = await loadTextures(stage, order, () => {
@@ -210,15 +214,18 @@ async function initHome(canvas) {
   /* Anatomy sheets */
   const sheets = new THREE.Group();
   stage.scene.add(sheets);
-  const sheetGeo = (() => {
-    const w = 1, h = BODY_H + ROOF + FIN, r = 0.035, s = new THREE.Shape();
+  const SHEET_H = BODY_H + ROOF + FIN;
+  const makeSheet = (depth) => {
+    const w = 1, h = SHEET_H, r = 0.035, s = new THREE.Shape();
     s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
     s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2);
     s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
-    const g = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false });
-    g.translate(0, 0, -0.006);
+    const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false });
+    g.translate(0, 0, -depth / 2);
     return g;
-  })();
+  };
+  const sheetGeo = makeSheet(0.012);
+  const boardGeo = makeSheet(0.075); // the paperboard is the thick structural layer, so it reads as a slab
   const paintCanvas = (w, h, fn) => {
     const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
@@ -228,7 +235,7 @@ async function initHome(canvas) {
     for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + 0.5, uv.getY(i) / h + 0.5);
     return geo;
   };
-  uvFix(sheetGeo);
+  uvFix(sheetGeo); uvFix(boardGeo);
   const printTex = paintCanvas(512, 1626, (x, w, h) => {
     const img = texs.aqua && texs.aqua.image, k = SKUS.aqua;
     x.fillStyle = k.top; x.fillRect(0, 0, w, h);
@@ -247,24 +254,38 @@ async function initHome(canvas) {
       x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke();
     }
   });
-  const film = () => new THREE.MeshStandardMaterial({ color: 0xbfe4f2, transparent: true, opacity: 0.5, roughness: 0.12, depthWrite: false });
+  // PE films are frosted with a crisp outline so they still read as sheets on the cream background
+  const film = () => new THREE.MeshStandardMaterial({ color: 0xd4ecf5, transparent: true, opacity: 0.62, roughness: 0.12, depthWrite: false });
+  const kraft = new THREE.MeshStandardMaterial({ map: boardTex, roughness: 0.9, transparent: true });
   const LAYERS = [
-    film(),
-    new THREE.MeshStandardMaterial({ map: printTex, roughness: 0.5 }),
-    film(),
-    new THREE.MeshStandardMaterial({ map: foilTex, roughness: 0.22, metalness: 0.12 }),
-    film(),
+    { geo: sheetGeo, mat: film(), edge: 0x5f9db8 },
+    { geo: boardGeo, mat: [new THREE.MeshStandardMaterial({ map: printTex, roughness: 0.5, transparent: true }), kraft] }, // print face + kraft edge
+    { geo: sheetGeo, mat: film(), edge: 0x5f9db8 },
+    { geo: sheetGeo, mat: new THREE.MeshStandardMaterial({ map: foilTex, roughness: 0.22, metalness: 0.12, transparent: true }), edge: 0x8b9095 },
+    { geo: sheetGeo, mat: film(), edge: 0x5f9db8 },
   ];
-  // Board backing behind the printed face so the fibre is visible from the back of the stack
-  const sheetMeshes = LAYERS.map((m, i) => {
-    const mesh = new THREE.Mesh(sheetGeo, m);
+  const sheetMeshes = LAYERS.map((L, i) => {
+    const mesh = new THREE.Mesh(L.geo, L.mat);
     mesh.renderOrder = 10 - i;
+    const mats = [].concat(L.mat);
+    mesh.userData.mats = mats.map(m => ({ m, base: m.opacity }));
+    if (L.edge) {
+      const line = new THREE.LineSegments(new THREE.EdgesGeometry(L.geo, 30), new THREE.LineBasicMaterial({ color: L.edge, transparent: true }));
+      mesh.add(line);
+      mesh.userData.mats.push({ m: line.material, base: 1 });
+    }
     sheets.add(mesh);
     return mesh;
   });
-  const boardBack = new THREE.Mesh(sheetGeo, new THREE.MeshStandardMaterial({ map: boardTex, roughness: 0.9 }));
+  // Fibre side of the board, visible from behind the stack
+  const boardBack = new THREE.Mesh(sheetGeo, kraft);
   sheets.add(boardBack);
   sheets.visible = false;
+  const callouts = document.querySelector('[data-anat-callouts]');
+  const tags = [...document.querySelectorAll('[data-anat-tag]')];
+  const leaders = callouts ? [...callouts.querySelectorAll('line')] : [];
+  const dotsEl = callouts ? [...callouts.querySelectorAll('circle')] : [];
+  const tagPt = new THREE.Vector3();
 
   /* Scroll state */
   const S = { intro: 0, ring: 0, active: 0, app: -0.55, anat: 0, rot: 0, drag: 0, mx: 0, my: 0 };
@@ -299,6 +320,39 @@ async function initHome(canvas) {
     }
   });
 
+  // Phones stack the copy under the carton: fit the lead carton into the space between the
+  // header and the tallest panel so it never covers the text.
+  const anatCopy = anatEl.querySelector('.anat__copy');
+  const appsSticky = appsEl.querySelector('.apps__sticky');
+  const anatSticky = anatEl.querySelector('.anat__sticky');
+  const mBox = { cy: 0, scale: 0.72 }, aBox = { cy: 0, scale: 0.6 }, hBox = { cy: 0.22, scale: 0.8 };
+  // fit a carton (about `h` units tall at scale 1) into the band between two screen y's
+  const fitBox = (box, top, bottom, maxScale, h = 3.6) => {
+    const u = stage.viewH / stage.h;
+    box.cy = (stage.h / 2 - (top + bottom) / 2) * u;
+    box.scale = Math.min(maxScale, ((bottom - top) * u) / h);
+  };
+  const fitAbove = (box, copyTop, maxScale) => fitBox(box, 64, Math.max(copyTop - 14, stage.h * 0.4), maxScale);
+  // Desktop hero: the ring sits in the clear band between the headline and the copy below
+  const giant = document.querySelector('.hero__giant');
+  const heroCopy = heroFront && heroFront.querySelector('.hero__copy');
+  const heroCap = heroFront && heroFront.querySelector('.hero__caption');
+  const measure = () => {
+    fitAbove(mBox, Math.min(...panels.map(p => p.offsetTop)), 0.72);
+    if (anatCopy) fitAbove(aBox, anatCopy.offsetTop, 0.6);
+    if (giant && heroCopy) {
+      const fs = parseFloat(getComputedStyle(giant).fontSize);
+      const top = giant.offsetTop + giant.offsetHeight + fs * 0.12;
+      const capTop = heroCap && heroCap.offsetParent ? heroCap.offsetTop : Infinity;
+      const bottom = Math.max(Math.min(heroCopy.offsetTop, capTop) - 24, top + stage.h * 0.3);
+      fitBox(hBox, top, bottom, 0.72, 4.3); // 4.3: the nearest cartons render larger and lower than the ring centre
+    }
+  };
+  measure();
+  addEventListener('resize', measure);
+  ScrollTrigger.addEventListener('refresh', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+
   const tmpQ = new THREE.Quaternion();
   let last = '';
   stage.ticks.push(t => {
@@ -310,6 +364,8 @@ async function initHome(canvas) {
     S.active += (sstep(0.15, 0.85, T.hero.progress) - S.active) * 0.12;
     S.rot += 0.0016 * (1 - S.ring);
     const ringAngle = S.rot + S.drag + S.mx * 0.14;
+    // phones: when the last panel scrolls away, carry the cartons up with it instead of letting the copy slide through them
+    const lift = mobile ? Math.max(0, -appsSticky.getBoundingClientRect().top) * stage.viewH / stage.h : 0;
 
     /* hit test (hero only) */
     hovered = null;
@@ -322,7 +378,7 @@ async function initHome(canvas) {
 
     /* ring + app poses */
     const R = mobile ? Math.min(stage.viewW * 0.62, 3.4) : Math.min(stage.viewW * 0.43, 5.2);
-    const ringScale = mobile ? 0.56 : Math.min(0.8, stage.viewH / 8.2);
+    const ringScale = mobile ? 0.56 : hBox.scale;
     let front = null, frontZ = -Infinity;
     cartons.forEach((c, i) => {
       const th = (i / cartons.length) * Math.PI * 2 + ringAngle + Math.PI * 0.65;
@@ -330,13 +386,13 @@ async function initHome(canvas) {
       const intro = sstep(i * 0.035, 0.55 + i * 0.035, S.intro);
       const rx = sn * R * (1 + S.ring * 0.9);
       const rz = cs * R - R + 1.2 - S.ring * 1.2;
-      const ry = (mobile ? 0.1 : 0.22) + Math.sin(t * 0.55 + i * 1.7) * 0.12 - (1 - intro) * 7 + (S.my * -0.08);
+      const ry = (mobile ? 0.1 : hBox.cy) + Math.sin(t * 0.55 + i * 1.7) * 0.12 - (1 - intro) * 7 + (S.my * -0.08);
       let px = rx, py = ry, pz = rz, sc = ringScale * (hovered === c ? 1.1 : 1);
       let rotY = th * 0.5 - 0.52 + Math.sin(t * 0.35 + i) * 0.2 + (1 - intro) * 3;
       let rotX = Math.sin(t * 0.3 + i * 2.1) * 0.05 + 0.06, rotZ = Math.sin(t * 0.42 + i * 1.3) * 0.09;
       let dim = lerp(0.32, 1, sstep(-0.5, 0.75, cs));
       if (hovered === c) dim = 1;
-      if (cs > frontZ && !mobile || (mobile && cs > frontZ)) { frontZ = cs; front = c; }
+      if (cs > frontZ) { frontZ = cs; front = c; }
 
       // app choreography
       const r = role[c.userData.key];
@@ -344,25 +400,29 @@ async function initHome(canvas) {
       if (r) {
         const e = S.app - r.app;
         const hold = 0.34;
-        const out = Math.abs(e) > hold ? Math.pow((Math.abs(e) - hold) / (1 - hold), 2) : 0;
+        // fully off-screen by |e| = 0.7, so the next app's cartons stay out of view while this panel is read
+        const out = sstep(hold, 0.7, Math.abs(e));
         const dir = e < 0 ? -1 : 1;
         const firstIn = r.app === 0 && e < 0; // first app rises straight out of the ring
-        const leadScale = mobile ? 0.72 : Math.min(1.34, stage.viewH / 4.5);
+        const leadScale = mobile ? mBox.scale : Math.min(1.34, stage.viewH / 4.5);
         const cx = mobile ? 0 : stage.viewW * 0.17;
-        const cy = mobile ? stage.viewH * 0.19 : -0.02;
+        const cy = mobile ? mBox.cy + lift : -0.02;
+        // desktop cartons travel vertically; on phones they slide sideways so they never cross the copy below
+        const slide = (dist) => (firstIn ? 0 : dir * out * dist);
+        const offX = mobile && !firstIn ? -dir * sstep(hold, 0.8, Math.abs(e)) * (stage.viewW * 0.5 + 2) : 0;
         let ax, ay, az, as, aRy;
         if (r.lead) {
-          ax = cx + Math.sin(t * 0.5) * 0.04;
-          ay = cy + Math.sin(t * 0.8) * 0.05 + (firstIn ? 0 : dir * out * 7.4);
+          ax = cx + Math.sin(t * 0.5) * 0.04 + offX;
+          ay = cy + Math.sin(t * 0.8) * 0.05 + (mobile ? 0 : slide(7.4));
           az = 0.6 + (S.my * -0.06);
           as = leadScale * (1 - Math.abs(e) * 0.06);
           aRy = -0.5 + e * 3.6 + S.mx * 0.32 + t * 0.06;
         } else {
           const side = r.n ? 1 : -1;
-          ax = cx + side * (mobile ? 1.55 : 1.8) + Math.sin(t * 0.4 + r.n) * 0.08;
-          ay = cy - (r.n ? 0.5 : -0.65) * (mobile ? 0.6 : 1) + (firstIn ? 0 : dir * out * 9.5) + Math.sin(t * 0.6 + r.n * 2) * 0.1;
+          ax = cx + side * (mobile ? 1.55 : 1.8) + Math.sin(t * 0.4 + r.n) * 0.08 + offX;
+          ay = cy - (r.n ? 0.5 : -0.65) * (mobile ? 0.6 : 1) + (mobile ? 0 : slide(9.5)) + Math.sin(t * 0.6 + r.n * 2) * 0.1;
           az = -3 - r.n * 0.6;
-          as = (mobile ? 0.42 : 0.72) * Math.min(1, stage.viewH / 5.2);
+          as = (mobile ? 0.42 * mBox.scale / 0.72 : 0.72) * Math.min(1, stage.viewH / 5.2);
           aRy = 0.4 * side + e * 2.2 + t * 0.12;
         }
         const k = S.active;
@@ -426,17 +486,47 @@ async function initHome(canvas) {
     sheets.visible = entry > 0.001;
     if (sheets.visible) {
       const fan = sstep(0.02, 0.5, S.anat);
-      const sc = mobile ? 0.6 : Math.min(1.08, stage.viewH / 5.4);
-      sheets.position.set(mobile ? 0 : stage.viewW * 0.17, (1 - entry) * -7.5 + (mobile ? stage.viewH * 0.2 : -0.05), 0);
-      sheets.rotation.set(0.14 + S.my * 0.03, -0.3 - fan * 0.5 + S.mx * 0.08, 0.04 - fan * 0.03);
+      const sc = mobile ? aBox.scale : Math.min(0.98, stage.viewH / 5.8);
+      // phones: slide in from the right, above the copy; desktop: rise from below beside it
+      // when the section scrolls away, carry the stack up with its copy instead of leaving it pinned under the next section
+      const outLift = Math.max(0, -anatSticky.getBoundingClientRect().top) * stage.viewH / stage.h;
+      if (mobile) sheets.position.set((1 - entry) * (stage.viewW * 0.5 + 2), aBox.cy + outLift, 0);
+      else sheets.position.set(stage.viewW * 0.2, (1 - entry) * -7.5 - 0.15 + outLift, 0);
+      // turn side-on as it fans out, so the stack reads as an exploded technical view
+      sheets.rotation.set(0.16 + S.my * 0.03, -0.3 - fan * (mobile ? 0.55 : 0.72) + S.mx * 0.06, 0.03 - fan * 0.03);
       sheets.scale.setScalar(sc);
+      // the layer named in the list lifts out of the stack while the others fade back
+      const his = sheetMeshes.map((m, i) => sstep(0.42 + i * 0.1, 0.48 + i * 0.1, S.anat) * (1 - sstep(0.52 + i * 0.1, 0.58 + i * 0.1, S.anat)));
+      const anyHi = Math.max(...his);
       sheetMeshes.forEach((m, i) => {
-        m.position.z = (2 - i) * (0.012 + fan * (mobile ? 0.55 : 0.78));
-        const hi = sstep(0.42 + i * 0.1, 0.5 + i * 0.1, S.anat) * (1 - sstep(0.5 + i * 0.1, 0.58 + i * 0.1, S.anat));
-        m.position.x = hi * 0.14;
+        m.position.z = (2 - i) * (0.02 + fan * (mobile ? 0.6 : 0.88));
+        m.position.y = his[i] * 0.55;
+        const f = 1 - anyHi * (1 - his[i]) * 0.65;
+        m.userData.mats.forEach(o => { o.m.opacity = o.base * f; });
       });
-      boardBack.position.copy(sheetMeshes[1].position); boardBack.position.z -= 0.014;
+      boardBack.position.copy(sheetMeshes[1].position); boardBack.position.z -= 0.04;
+      // desktop callouts: a dot near each sheet's top edge, a leader line, and an ordered label column to the right
+      if (!mobile && callouts) {
+        sheets.updateMatrixWorld();
+        // anchors step down the right edges (front sheet highest), matching the label order so leaders don't cross
+        const pts = sheetMeshes.map((m, i) => {
+          m.localToWorld(tagPt.set(0.46, (SHEET_H / 2) * (0.5 - i * 0.2), 0.04)).project(stage.camera);
+          return [(tagPt.x + 1) / 2 * stage.w, (1 - tagPt.y) / 2 * stage.h];
+        });
+        const colX = Math.min(Math.max(...pts.map(p => p[0])) + 80, stage.w - 230);
+        const midY = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+        tags.forEach((tag, i) => {
+          const ly = midY + (i - 2) * 50;
+          tag.style.transform = `translate3d(${colX.toFixed(1)}px,${ly.toFixed(1)}px,0)`;
+          tag.classList.toggle('is-on', his[i] > 0.5);
+          const [ax, ay] = pts[i], ln = leaders[i], dot = dotsEl[i];
+          if (ln) { ln.setAttribute('x1', ax.toFixed(1)); ln.setAttribute('y1', ay.toFixed(1)); ln.setAttribute('x2', colX.toFixed(1)); ln.setAttribute('y2', ly.toFixed(1)); }
+          if (dot) { dot.setAttribute('cx', ax.toFixed(1)); dot.setAttribute('cy', ay.toFixed(1)); }
+        });
+        callouts.style.opacity = sstep(0.6, 1, fan) * entry;
+      }
     }
+    if (callouts && (mobile || !sheets.visible)) callouts.style.opacity = 0;
     document.documentElement.style.setProperty('--anat', S.anat.toFixed(3));
   });
   tmpQ.identity();
@@ -448,7 +538,7 @@ async function initHome(canvas) {
 /* ---------- Page hero: one lead carton + satellites, scroll spin ---------- */
 async function initSpinner(canvas) {
   const keys = canvas.dataset.cartons.split(',');
-  const stage = new Stage(canvas, { dist: 11 });
+  const stage = new Stage(canvas, { dist: 11, fallback: canvas.parentElement.querySelector('.ahero__fallback') });
   stage.observe(canvas);
   const texs = await loadTextures(stage, keys);
   const cs = keys.filter(k => texs[k]).map(k => { const c = skuCarton(k, texs[k]); stage.scene.add(c); return c; });

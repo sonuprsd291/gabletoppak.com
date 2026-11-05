@@ -28,8 +28,8 @@
   let lastY = 0;
   const onScrollNav = y => {
     if (!nav) return;
-    const hero = $('.page-home .after, .ahero + .after');
-    nav.classList.toggle('is-solid', y > (hero ? hero.offsetTop - 90 : 60));
+    // white nav text needs its dark backing as soon as we leave the top: the 3D section passes over cream and yellow
+    nav.classList.toggle('is-solid', y > 60);
     if (y > lastY + 6 && y > 200 && !(drop && drop.matches(':hover'))) nav.classList.add('is-hidden');
     else if (y < lastY - 6) nav.classList.remove('is-hidden');
     lastY = y;
@@ -191,7 +191,8 @@
     cards.forEach((c, i) => {
       const img = $('img', c);
       gsap.from(img, { y: 70, rotate: i % 2 ? 7 : -7, scale: 0.9, ease: 'none', scrollTrigger: { trigger: c, start: 'top 95%', end: 'top 25%', scrub: true } });
-      if (i < cards.length - 1) gsap.to(c, { scale: 0.93, filter: 'brightness(.88)', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 90%', end: 'top 90px', scrub: true } });
+      // explicit start value: tweening from the default `filter: none` makes GSAP start at brightness(0), turning the card black
+      if (i < cards.length - 1) gsap.fromTo(c, { scale: 1, filter: 'brightness(1)' }, { scale: 0.93, filter: 'brightness(.88)', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 90%', end: 'top 90px', scrub: true } });
     });
 
     /* horizontal shelf */
@@ -256,7 +257,7 @@
     const layers = $$('[data-layer]');
     if (layers.length && has3D) gsap.ticker.add(() => {
       const a = parseFloat(getComputedStyle(root).getPropertyValue('--anat')) || 0;
-      layers.forEach((l, i) => l.classList.toggle('is-on', a > 0.42 + i * 0.1 && a <= 0.52 + i * 0.1));
+      layers.forEach((l, i) => l.classList.toggle('is-on', a > 0.45 + i * 0.1 && a <= 0.55 + i * 0.1)); // matches the lift windows in stage.js
     });
 
     /* page wipe on internal navigation */
