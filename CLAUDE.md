@@ -56,6 +56,8 @@ Add `[skip ci]` to a commit message to push without deploying.
 
 8. Owner's decision, 5 Nov 2026: SMTP, cache, WhatsApp button and editor plugins get set up again on staging later, before going live. Do not launch to the main domain without page caching (blog speed), working email and any tracking they replace.
 
+9. The FTP workflow deploys only static pages, assets, gtp-blog and `.htaccess`. A full `stage/` upload is not possible: Hostinger closes the FTP session after about 60 minutes (run 42019538632 spent all of it creating folders). Never deploy `stage/robots.txt` to staging: it allows crawling, and staging's own file blocks Google.
+
 ## Not in git (on purpose)
 
 `wp-config.php` (DB password), `*.sql` databases (local testing only, contain user/lead data), caches, `ai1wm-backups`, `wp-file-manager-pro` backups, LiteSpeed cache. Repo is PRIVATE (contains paid plugins: Elementor Pro, Gravity Forms, MetForm Pro, Rank Math Pro, WP Mail SMTP Pro).

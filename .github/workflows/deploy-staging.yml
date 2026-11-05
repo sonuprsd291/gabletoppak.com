@@ -1,4 +1,5 @@
-# Deploys stage/ to the STAGING site (new.gabletoppak.com, public_html/new) over FTP.
+# Deploys the static pages, assets, blog theme and .htaccess from stage/ to the STAGING site
+# (new.gabletoppak.com, public_html/new) over FTP. WordPress core, plugins and uploads stay as they are on the server.
 #
 # Safe by design:
 # - Uploads only files that changed since the last deploy (tracked in .ftp-deploy-sync-state.json on the server).
@@ -48,3 +49,22 @@ jobs:
             **/.git*/**
             wp-config.php
             .ftp-deploy-sync-state.json
+            # robots.txt in the repo allows crawling; staging's own file on the server blocks Google and must stay.
+            robots.txt
+            # Already on the server, and far too many folders for one FTP session (the server closes it after about
+            # 60 minutes). Only the static pages, assets, blog theme and .htaccess are deployed.
+            wp-admin/**
+            wp-includes/**
+            wp-content/plugins/**
+            wp-content/uploads/**
+            wp-content/mu-plugins/**
+            wp-content/themes/hello-elementor/**
+            wp-content/themes/twentytwentyfive/**
+            wp-content/index.php
+            wp-content/themes/index.php
+            wp-*.php
+            index.php
+            xmlrpc.php
+            license.txt
+            readme.html
+            default.php
