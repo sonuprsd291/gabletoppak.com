@@ -29,7 +29,7 @@ One domain, two engines, same folder on Hostinger shared hosting (LiteSpeed):
 - `src/root/` — `.htaccess` (static rules + LiteSpeed Cache blocks + WordPress block + redirects), `robots.txt`, `llms.txt`, `_redirects`
 - `src/wordpress/gtp-blog/` — blog theme source; `build_wp.py` adds generated header/footer → `wordpress/gtp-blog/` + `gtp-blog.zip`
 - `site/` — built static site (generated; edit `src/` instead; `site/assets/` is hand-maintained)
-- `stage/` — COMPLETE staging site = exactly `public_html/new` on Hostinger: WordPress core, 40 plugins, themes, uploads + static pages + gtp-blog (copied in by `sync_stage.py`)
+- `stage/` — staging site for `public_html/new` on Hostinger: WordPress core, the plugins the hybrid site still uses, themes, uploads + static pages + gtp-blog (copied in by `sync_stage.py`). Elementor and its add-ons, MetForm, WP File Manager, Real-Time Find and Replace, SMTP (WP Mail SMTP Pro, GoSMTP), WP Mail Logging, Form to Chat, LiteSpeed Cache and its object-cache drop-in, Classic Editor, Joinchat (WhatsApp button), the Gravity Forms Sheets add-on and inactive plugins were removed from the repo on 5 Nov 2026 at the owner's request (they remain in git history); the deploy never deletes them from the server
 - `scripts/check_hooks.py` — animation safety check (data-* hooks used by main.js/stage.js must stay on every page)
 - `ops/db-cleanup-revisions.sql` — tested SQL removing 4,911 post revisions (wp_postmeta 458 MB → 7 MB)
 - `.github/workflows/deploy-staging.yml` — FTP deploy of `stage/` to staging
@@ -51,6 +51,10 @@ Add `[skip ci]` to a commit message to push without deploying.
 4. Production (`public_html`) is not wired up. Launch is a planned step with a full backup first.
 5. Do not use the Hostinger MCP connector (owner's instruction).
 6. Zip uploads: build zips with 755 dirs / 644 files (an earlier zip carried 700/600 and the server returned 403 on assets).
+
+7. Before Elementor is switched off on any site, set Settings > Reading > Posts page to the Blog page and activate `gtp-blog`. `/blog/` is an Elementor page: without this it shows no posts. Tested on a local copy, 5 Nov 2026. Export MetForm entries and Elementor submissions first.
+
+8. Owner's decision, 5 Nov 2026: SMTP, cache, WhatsApp button and editor plugins get set up again on staging later, before going live. Do not launch to the main domain without page caching (blog speed), working email and any tracking they replace.
 
 ## Not in git (on purpose)
 
