@@ -3,7 +3,7 @@
 APPLICATIONS = [
     {
         "slug": "/water-in-gabletop-pak/",
-        "title": "Water in Paper Cartons: Gable Top Water Packaging | Gable Top Pak",
+        "title": "Paper Water Bottle Cartons - Eco-Friendly Packaging for Water | Gable Top Pak",
         "desc": "Natural mineral, packaged drinking and alkaline water in 250 to 750 ml gable top paper cartons, sourced, filled, printed and delivered by Gable Top Pak.",
         "name": "Water", "crumb": "Water in Gable Top Pak",
         "flood": "#0e9fd8", "flood2": "#0a7eb0", "ink": "#ffffff", "cartons": "aqua,nice,klyn",
@@ -39,7 +39,7 @@ APPLICATIONS = [
     },
     {
         "slug": "/dairy-in-gabletop-pak/",
-        "title": "Dairy Packaging in Gable Top Cartons: Milk & Cream | Gable Top Pak",
+        "title": "Dairy Packaging Solutions in Gable Top Pak | Innovative & Eco-Friendly Packaging",
         "desc": "Non-aseptic gable top cartons for fresh milk, cream, flavoured milk and yogurt drinks. Up to 14 days' shelf life below 4°C. Sizes from 300 ml to 1 litre.",
         "name": "Dairy", "crumb": "Dairy in Gable Top Pak",
         "flood": "#1b62e4", "flood2": "#124bbb", "ink": "#ffffff", "cartons": "milk,morning,orange",
@@ -74,7 +74,7 @@ APPLICATIONS = [
     },
     {
         "slug": "/edible-oil-in-gabletop-pak/",
-        "title": "Edible Oil Cartons: Sustainable Oil Packaging | Gable Top Pak",
+        "title": "Sustainable Edible Oil Packaging | Custom & Eco-Friendly Solutions | Gable Top Pak",
         "desc": "Opaque, lightweight gable top cartons that protect edible oil from light and air. For mustard, sunflower, sesame, coconut and more, up to 1 litre.",
         "name": "Edible oil", "crumb": "Edible oil in Gable Top Pak",
         "flood": "#f2c11d", "flood2": "#dca607", "ink": "#141109", "cartons": "mustard,sesame,lemon",
@@ -110,7 +110,7 @@ APPLICATIONS = [
     },
     {
         "slug": "/liquid-soap-packaging-solutions/",
-        "title": "Liquid Soap Cartons: Eco-Friendly Packaging | Gable Top Pak",
+        "title": "Liquid Soap Packaging Solutions | Custom, Eco-Friendly & Flexible Packaging",
         "desc": "Renewable, recyclable gable top cartons for liquid soap, detergent, shampoo and dishwash, with co-packing for home and personal care in Haryana.",
         "name": "Liquid soap", "crumb": "Liquid soap in Gable Top Pak",
         "flood": "#e8359b", "flood2": "#c81f80", "ink": "#ffffff", "cartons": "frosh,savora",
@@ -249,7 +249,7 @@ def render_application(a):
 </div>
 """
     page = {
-        "slug": a["slug"], "title": a["title"], "desc": a["desc"], "bodyClass": "page-app", "theme": a["flood"], "image": a["image"],
+        "slug": a["slug"], "title": a["title"], "desc": a["desc"], "bodyClass": "page-app" + (" body-light" if a["ink"] != "#ffffff" else ""), "theme": a["flood"], "image": a["image"],
         "crumbs": [{"name": a["crumb"], "url": a["slug"]}], "faq": [list(x) for x in a["faq"]],
         "product": {
             "name": f"{a['name']} gable top carton", "desc": a["answer"], "image": a["image"], "category": "Paperboard liquid packaging",
