@@ -78,6 +78,8 @@
   "whatsapp"
  ],
  "index.html": [
+  "anat-callouts",
+  "anat-tag",
   "app-dot",
   "cap",
   "circle-reveal",
@@ -95,8 +97,6 @@
   "mock-link",
   "nav",
   "panel",
-  "preload-pct",
-  "preloader",
   "reveal",
   "reveal-group",
   "ring-kind",

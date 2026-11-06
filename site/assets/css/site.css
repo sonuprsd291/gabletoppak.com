@@ -103,12 +103,8 @@ cite { font-style: normal; font-family: var(--mono); font-size: .78em; display: 
   .nav__logo img { width: 132px; }
 }
 
-/* ---------- Wipe + preloader + cursor ---------- */
+/* ---------- Wipe + cursor ---------- */
 .wipe { position: fixed; inset: 0; z-index: 90; background: var(--lime); transform: translateY(101%); pointer-events: none; }
-.preloader { position: fixed; inset: 0; z-index: 80; background: var(--ink); display: none; place-content: center; text-align: center; gap: 14px; color: var(--paper); }
-.has-3d .preloader { display: grid; }
-.preloader__word { position: relative; font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(46px, 9vw, 150px); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(243, 239, 230, .34); padding: 0 16px; }
-.preloader__fill { position: absolute; inset: 0; padding: 0 16px; color: var(--lime); -webkit-text-stroke: 0; clip-path: inset(calc(100% - var(--p, 0%)) 0 0 0); }
 .cursor { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--lime); color: var(--ink); display: none; place-items: center; text-align: center; font-size: 13px; line-height: 1.05; font-weight: 700; transform: scale(0); }
 .cursor__label { padding: 8px; }
 @media (hover: hover) and (pointer: fine) { .motion .cursor { display: grid; } }
@@ -124,6 +120,8 @@ html:not(.has-3d) .hero { padding-top: 24px; }
 .hero__kicker { display: block; font-family: var(--mono); font-size: 14px; font-weight: 400; text-transform: none; font-stretch: 100%; letter-spacing: .04em; margin-bottom: 18px; color: var(--lime); }
 .hero__giant { display: block; }
 .hero__giant [data-hero-line] { display: block; }
+/* Hidden only until main.js animates them in; the head script's 4 s safety net removes .motion if it never runs. */
+.motion:not(.hero-in) [data-hero-line], .motion:not(.hero-in) .hero__ui > * { visibility: hidden; }
 .hero__lede { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.32; max-width: 25em; font-stretch: 96%; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .hero__caption { display: none; }

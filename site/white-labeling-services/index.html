@@ -25,13 +25,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-100-900.woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/fonts.css?v=c16e1e9e2e">
-<link rel="stylesheet" href="/assets/css/site.css?v=c16e1e9e2e">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=0bea8cf0bb">
+<link rel="stylesheet" href="/assets/css/site.css?v=0bea8cf0bb">
 <script>
 (function(){var d=document.documentElement,c='js';
 var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var g=false;try{var t=document.createElement('canvas');g=!!(window.WebGLRenderingContext&&(t.getContext('webgl2')||t.getContext('webgl')))}catch(e){}
-var q=location.search;if(/[?&]nomotion/.test(q))m=true;if(/[?&]no3d/.test(q))g=false;
+var q=location.search,n=navigator;if(/[?&]nomotion/.test(q))m=true;if(/[?&]no3d/.test(q)||(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2))g=false;
 if(!m)c+=' motion';if(!m&&g)c+=' has-3d';d.className=c;
 setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 </script>
@@ -48,11 +48,11 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
     <div class="nav__drop">
       <button type="button" aria-expanded="false" aria-controls="mega">Applications <i aria-hidden="true"></i></button>
       <div class="mega" id="mega">
-        <a href="/water-in-gabletop-pak/" style="--c:#0e9fd8"><img src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" alt="" loading="lazy" width="734" height="1536"><b>Water</b><span>Mineral, drinking, alkaline</span></a>
-        <a href="/dairy-in-gabletop-pak/" style="--c:#1b62e4"><img src="/assets/img/cartons/milk-gable-top-carton.webp" alt="" loading="lazy" width="704" height="1553"><b>Dairy</b><span>Fresh milk, cream, drinks</span></a>
-        <a href="/edible-oil-in-gabletop-pak/" style="--c:#efb90f"><img src="/assets/img/cartons/mustard-oil-gable-top-carton.webp" alt="" loading="lazy" width="738" height="1557"><b>Edible oil</b><span>Light and oxygen protection</span></a>
-        <a href="/liquid-soap-packaging-solutions/" style="--c:#e8359b"><img src="/assets/img/cartons/frosh-liquid-soap-carton.webp" alt="" loading="lazy" width="704" height="1536"><b>Liquid soap</b><span>Home and personal care</span></a>
-        <a href="/other-possibilities/" style="--c:#28594d"><img src="/assets/img/cartons/morning-cafe-iced-coffee-carton.webp" alt="" loading="lazy" width="708" height="1545"><b>Other products</b><span>Honey, cereal, coffee, more</span></a>
+        <a href="/water-in-gabletop-pak/" style="--c:#0e9fd8"><img src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" srcset="/assets/img/cartons/m/aqua-veda-packaged-drinking-water-carton.webp 480w, /assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp 734w" sizes="(max-width: 800px) 40vw, 400px" alt="" loading="lazy" width="734" height="1536"><b>Water</b><span>Mineral, drinking, alkaline</span></a>
+        <a href="/dairy-in-gabletop-pak/" style="--c:#1b62e4"><img src="/assets/img/cartons/milk-gable-top-carton.webp" srcset="/assets/img/cartons/m/milk-gable-top-carton.webp 480w, /assets/img/cartons/milk-gable-top-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" alt="" loading="lazy" width="704" height="1553"><b>Dairy</b><span>Fresh milk, cream, drinks</span></a>
+        <a href="/edible-oil-in-gabletop-pak/" style="--c:#efb90f"><img src="/assets/img/cartons/mustard-oil-gable-top-carton.webp" srcset="/assets/img/cartons/m/mustard-oil-gable-top-carton.webp 480w, /assets/img/cartons/mustard-oil-gable-top-carton.webp 738w" sizes="(max-width: 800px) 40vw, 400px" alt="" loading="lazy" width="738" height="1557"><b>Edible oil</b><span>Light and oxygen protection</span></a>
+        <a href="/liquid-soap-packaging-solutions/" style="--c:#e8359b"><img src="/assets/img/cartons/frosh-liquid-soap-carton.webp" srcset="/assets/img/cartons/m/frosh-liquid-soap-carton.webp 480w, /assets/img/cartons/frosh-liquid-soap-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" alt="" loading="lazy" width="704" height="1536"><b>Liquid soap</b><span>Home and personal care</span></a>
+        <a href="/other-possibilities/" style="--c:#28594d"><img src="/assets/img/cartons/morning-cafe-iced-coffee-carton.webp" srcset="/assets/img/cartons/m/morning-cafe-iced-coffee-carton.webp 480w, /assets/img/cartons/morning-cafe-iced-coffee-carton.webp 708w" sizes="(max-width: 800px) 40vw, 400px" alt="" loading="lazy" width="708" height="1545"><b>Other products</b><span>Honey, cereal, coffee, more</span></a>
       </div>
     </div>
     <a href="/white-labeling-services/">White label</a>
@@ -167,7 +167,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
         <h2 id="why-title" data-split>A billboard in hand</h2>
         <p class="lede">Your logo, colours, QR codes and messaging on all four sides. Menu links drive upsells. Social handles encourage sharing. Loyalty QR codes bring people back.</p>
       </div>
-      <img src="/assets/img/brand/unleash-your-brand-carton.webp" width="1336" height="754" alt="White carton standing in the word Brand's, with Unleash your brand's potential in large type" loading="lazy" data-reveal>
+      <img src="/assets/img/brand/unleash-your-brand-carton.webp" srcset="/assets/img/brand/unleash-your-brand-carton.webp 480w, /assets/img/brand/unleash-your-brand-carton.webp 1336w" sizes="(max-width: 800px) 40vw, 400px" width="1336" height="754" alt="White carton standing in the word Brand's, with Unleash your brand's potential in large type" loading="lazy" data-reveal>
     </div>
     <ul class="wlgrid" style="margin-top:44px" data-reveal-group>
       <li><span class="mono">01</span><h3>Build brand visibility</h3><p>Prominent exposure for your logo and branding at every point of use.</p></li>
@@ -191,9 +191,9 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
   <section class="sizes" aria-labelledby="sizes-title">
     <header><p class="eyebrow">Versatile options</p><h2 id="sizes-title" data-split>Three sizes. Three waters.</h2></header>
     <div class="sizes__row" data-sizes style="max-width:900px;margin-inline:auto">
-      <figure><img src="/assets/img/sizes/carton-330ml.webp" alt="330 ml white-label water carton" loading="lazy" width="510" height="933"><figcaption class="mono">330 ml</figcaption></figure>
-      <figure><img src="/assets/img/sizes/carton-500ml.webp" alt="500 ml white-label water carton" loading="lazy" width="640" height="1357"><figcaption class="mono">500 ml</figcaption></figure>
-      <figure><img src="/assets/img/sizes/carton-750ml.webp" alt="750 ml white-label water carton" loading="lazy" width="523" height="1320"><figcaption class="mono">750 ml</figcaption></figure>
+      <figure><img src="/assets/img/sizes/carton-330ml.webp" srcset="/assets/img/sizes/carton-330ml.webp 480w, /assets/img/sizes/carton-330ml.webp 510w" sizes="(max-width: 800px) 40vw, 400px" alt="330 ml white-label water carton" loading="lazy" width="510" height="933"><figcaption class="mono">330 ml</figcaption></figure>
+      <figure><img src="/assets/img/sizes/carton-500ml.webp" srcset="/assets/img/sizes/carton-500ml.webp 480w, /assets/img/sizes/carton-500ml.webp 640w" sizes="(max-width: 800px) 40vw, 400px" alt="500 ml white-label water carton" loading="lazy" width="640" height="1357"><figcaption class="mono">500 ml</figcaption></figure>
+      <figure><img src="/assets/img/sizes/carton-750ml.webp" srcset="/assets/img/sizes/carton-750ml.webp 480w, /assets/img/sizes/carton-750ml.webp 523w" sizes="(max-width: 800px) 40vw, 400px" alt="750 ml white-label water carton" loading="lazy" width="523" height="1320"><figcaption class="mono">750 ml</figcaption></figure>
     </div>
     <ul class="wlgrid" style="margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))" data-reveal-group>
       <li><h3 style="margin-top:0">Natural mountain mineral water</h3><p>From natural sources, with its minerals intact.</p></li>
@@ -212,7 +212,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
         </ul>
         <p style="margin-top:18px">Don't see your industry? We can create a custom solution for you.</p>
       </div>
-      <img src="/assets/img/brand/brand-ambassador-figures-carton.webp" width="1708" height="1322" alt="A white branded carton on a block surrounded by wooden figures" loading="lazy" data-reveal>
+      <img src="/assets/img/brand/brand-ambassador-figures-carton.webp" srcset="/assets/img/brand/brand-ambassador-figures-carton-800.webp 800w, /assets/img/brand/brand-ambassador-figures-carton-1200.webp 1200w, /assets/img/brand/brand-ambassador-figures-carton.webp 1708w" sizes="(max-width: 800px) 100vw, 50vw" width="1708" height="1322" alt="A white branded carton on a block surrounded by wooden figures" loading="lazy" data-reveal>
     </div>
   </section>
 
@@ -228,7 +228,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
       </ul>
     </div>
     <div class="net__map" data-map data-reveal>
-      <img src="/assets/img/map/india-co-packing-map-alt.webp" width="1536" height="1536" alt="Map of India highlighting Himachal Pradesh, Haryana, Gujarat and Maharashtra" loading="lazy">
+      <img src="/assets/img/map/india-co-packing-map-alt.webp" srcset="/assets/img/map/india-co-packing-map-alt.webp 480w, /assets/img/map/india-co-packing-map-alt.webp 1536w" sizes="(max-width: 800px) 40vw, 400px" width="1536" height="1536" alt="Map of India highlighting Himachal Pradesh, Haryana, Gujarat and Maharashtra" loading="lazy">
       <i style="left:44.6%;top:27.7%"></i><i style="left:42.3%;top:34.5%"></i><i style="left:29.3%;top:47.5%"></i><i style="left:39%;top:56.6%"></i>
     </div>
   </section>
@@ -311,7 +311,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/js/config.js?v=c16e1e9e2e" defer></script>
-<script src="/assets/js/main.js?v=c16e1e9e2e" defer></script>
+<script src="/assets/js/config.js?v=0bea8cf0bb" defer></script>
+<script src="/assets/js/main.js?v=0bea8cf0bb" defer></script>
 </body>
 </html>

@@ -84,6 +84,16 @@ WordPress runs from `stage/` with PHP 8 + MariaDB and a router that mimics the .
 - Website plan: https://claude.ai/artifact/RHtBqmedqtkLV92CLjLymf
 - Master Growth Plan 2026 (aligned with the website plan): https://claude.ai/artifact/MZjwCyYJDBBe5LFwpGzvtb
 
+## Owner's growth plan decisions (6 Nov 2026)
+
+- No Google Business Profiles: there are no real locations in the target cities, so city coverage comes from website pages only.
+- City pages use Service schema with areaServed. LocalBusiness only where the address is real: it would not lift rankings, and it risks a penalty that could cost the review snippets.
+- Skip the disavow file and the Search Console country target.
+- FAQ content stays even though Google may not show it as a rich result.
+- "Only manufacturer" and "India's first" may be used: the owner confirms they can be backed up.
+- Delhi, Kerala and Bengaluru articles become city pages at their existing URLs, keeping their existing content.
+- Target stays +80% clicks in 3 months. Speed work comes before launch, not week 8.
+
 ## Status on 2 Nov 2026
 
 Done: pre-launch fixes (preloader ≤1 s and skipped for ad clicks, titles, EasyCRM + GTM hooks in `config.js`, click events, WebP, hook check), blog theme 1.0.2, LiteSpeed rules merged, 4 redirects, staging site in git, FTP deploy workflow + secrets. First full staging deploy started (run 41338831902).

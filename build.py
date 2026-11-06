@@ -129,6 +129,35 @@ def crumbs_html(page):
     return '<nav class="crumbs" aria-label="Breadcrumb">' + '<i aria-hidden="true">/</i>'.join(bits) + "</nav>"
 
 
+def responsive(html_text):
+    """Adds srcset to images that have smaller versions on disk: name-800.webp, name-1200.webp, or cartons/m/name.webp."""
+    def fix(m):
+        tag = m.group(0)
+        if "srcset=" in tag:
+            return tag
+        src = re.search(r'src="(/assets/img/[^"]+\.webp)"', tag)
+        width = re.search(r'width="(\d+)"', tag)
+        if not src or not width:
+            return tag
+        path = src.group(1)
+        stem = path[:-5]
+        sets = [(f"{stem}-{w}.webp", w) for w in (800, 1200) if os.path.exists(OUT + f"{stem}-{w}.webp")]
+        small = path.replace("/img/cartons/", "/img/cartons/m/")
+        if not sets and "loading=\"lazy\"" in tag and os.path.exists(OUT + small):
+            sets, sizes = [(small, 480)], "(max-width: 800px) 40vw, 400px"
+        elif not sets:
+            return tag
+        elif "hero__fallback" in tag:
+            sizes = "(max-width: 800px) 100vw, 60vw"
+        elif "data-parallax-img" in tag:
+            sizes = "100vw"
+        else:
+            sizes = "(max-width: 800px) 100vw, 50vw"
+        srcset = ", ".join(f"{u} {w}w" for u, w in sets + [(path, int(width.group(1)))])
+        return tag.replace(src.group(0), f'{src.group(0)} srcset="{srcset}" sizes="{sizes}"')
+    return re.sub(r"<img\b[^>]*>", fix, html_text)
+
+
 def render(page, body):
     slug = page["slug"]
     url = BASE + slug
@@ -170,7 +199,7 @@ def main():
 
     urls = []
     for page, body in pages:
-        write(page["slug"], render(page, body))
+        write(page["slug"], responsive(render(page, body)))
         if not page.get("noindex"):
             urls.append(page["slug"])
     # sitemap

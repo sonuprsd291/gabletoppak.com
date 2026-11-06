@@ -2,7 +2,8 @@
 // straight onto the two visible faces of the 2D renders, so all print stays authentic.
 import * as THREE from '../vendor/three.module.min.js';
 
-const IMG = new URL('../img/cartons/', import.meta.url).href;
+// Phones get 480px-wide prints instead of 720px ones: about half the download.
+const IMG = new URL(innerWidth < 800 ? '../img/cartons/m/' : '../img/cartons/', import.meta.url).href;
 const { gsap, ScrollTrigger } = window;
 
 /* ---------- SKUs: measured from the alpha silhouette of each render ---------- */
@@ -121,7 +122,8 @@ class Stage {
     this.canvas = canvas;
     this.fallback = fallback; // static image shown until the first 3D frame is drawn
     this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, innerWidth < 800 ? 1.5 : 1.75));
+    this.pixelRatio = Math.min(window.devicePixelRatio, 1.5);
+    this.renderer.setPixelRatio(this.pixelRatio);
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 80);
     this.camera.position.z = dist;
@@ -153,6 +155,7 @@ class Stage {
     if (!this.running) return;
     requestAnimationFrame(this.loop);
     if (!this.visible || document.hidden) return;
+    this.adapt();
     const t = this.clock.getElapsedTime();
     this.sheen.position.x = Math.sin(t * 0.5) * 7;
     for (const f of this.ticks) f(t);
@@ -160,6 +163,21 @@ class Stage {
     if (!this.painted) {
       this.painted = true; performance.mark('gtp-first-3d-frame');
       if (this.fallback) this.fallback.classList.add('is-gone');
+    }
+  }
+  // If the device can't keep up, draw fewer pixels rather than stutter. Only ever steps down.
+  adapt() {
+    const now = performance.now(), dt = now - (this.lastFrame || now);
+    this.lastFrame = now;
+    if (!dt || dt > 250) return; // tab was hidden or the page was busy loading, not a drawing problem
+    this.frames = (this.frames || 0) + 1; this.spent = (this.spent || 0) + dt;
+    if (this.frames < 45) return;
+    const avg = this.spent / this.frames;
+    this.frames = 0; this.spent = 0;
+    if (avg > 26 && this.pixelRatio > 1) {
+      this.pixelRatio = Math.max(1, this.pixelRatio - 0.25);
+      this.renderer.setPixelRatio(this.pixelRatio);
+      this.resize();
     }
   }
   start() { if (!this.running) { this.running = true; this.loop(); } }
@@ -170,10 +188,11 @@ class Stage {
 
 function loadTextures(stage, keys, onEach) {
   const loader = new THREE.TextureLoader();
-  const aniso = stage.renderer.capabilities.getMaxAnisotropy();
+  const aniso = Math.min(4, stage.renderer.capabilities.getMaxAnisotropy());
   return Promise.all(keys.map(k => new Promise(res => {
     loader.load(IMG + SKUS[k].file, t => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; t.generateMipmaps = true;
+      stage.renderer.initTexture(t); // upload as each arrives, not all in one long freeze at the first frame
       onEach && onEach(); res([k, t]);
     }, undefined, () => { onEach && onEach(); res([k, null]); });
   }))).then(pairs => Object.fromEntries(pairs));
@@ -239,7 +258,8 @@ async function initHome(canvas) {
   const printTex = paintCanvas(512, 1626, (x, w, h) => {
     const img = texs.aqua && texs.aqua.image, k = SKUS.aqua;
     x.fillStyle = k.top; x.fillRect(0, 0, w, h);
-    if (img) x.drawImage(img, k.x0 + C.MT[0], k.y0 + C.MT[1] + 8, C.RT[0] - C.MT[0], C.RB[1] - C.RT[1] - 8, 0, h * ((ROOF + FIN) / (BODY_H + ROOF + FIN)), w, h * (BODY_H / (BODY_H + ROOF + FIN)));
+    const s = img ? img.width / k.W : 1; // the print may be the smaller phone size
+    if (img) x.drawImage(img, (k.x0 + C.MT[0]) * s, (k.y0 + C.MT[1] + 8) * s, (C.RT[0] - C.MT[0]) * s, (C.RB[1] - C.RT[1] - 8) * s, 0, h * ((ROOF + FIN) / (BODY_H + ROOF + FIN)), w, h * (BODY_H / (BODY_H + ROOF + FIN)));
   });
   const foilTex = paintCanvas(256, 812, (x, w, h) => {
     const g = x.createLinearGradient(0, 0, w, h);
