@@ -16,7 +16,7 @@ One domain, two engines, same folder on Hostinger shared hosting (LiteSpeed):
 | --- | --- | --- |
 | 13 conversion pages (home, 5 applications, white label, free water, sustainability, FAQ, contact, get a quote, privacy) | Static HTML built by `build.py` from `src/` into `site/` | GSAP + ScrollTrigger + Lenis, Three.js 3D carton, live brand configurator. Built by the client's developer; we maintain it |
 | Blog (~122 posts at ROOT URLs like `/white-label-water-bottles-in-delhi-build-your-own-brand-easily/`), `/blog/` list, categories | WordPress | Theme `gtp-blog` (ours) renders posts in the static site's design |
-| Leads | DBS EasyCRM (owner's CRM, repo `sonuprsd291/smb-crm`) | Not hosted yet. Form posts to `<CRM>/api/form`; `crm-track.js` adds attribution; CRM sends Meta CAPI + Google Ads per pipeline stage |
+| Leads | Static quote form -> `/wp-json/gtp/v1/lead` (gtp-blog `inc/lead-endpoint.php`) -> Gravity Forms form "Quote Request" (`ops/gravity-forms-quote-request.json`) -> CRM Lead Sync plugin -> DBS EasyCRM (`crm.gabletoppak.com`, repo `sonuprsd291/smb-crm`) | Owner's decision, 6 Nov 2026. Do not rename the form or change its field IDs. `crm-track.js` adds attribution; CRM sends Meta CAPI + Google Ads per pipeline stage. Live needs the gtp-blog theme, the plugin, the imported form and its feed before launch |
 | Tracking | Google Tag Manager | ID not provided yet |
 
 `.htaccess`: `DirectoryIndex index.html index.php`; real folders are served as static files, everything else falls through to WordPress. Posts keep their URLs.
@@ -57,6 +57,8 @@ Add `[skip ci]` to a commit message to push without deploying.
 8. Owner's decision, 5 Nov 2026: SMTP, cache, WhatsApp button and editor plugins get set up again on staging later, before going live. Do not launch to the main domain without page caching (blog speed), working email and any tracking they replace.
 
 9. The FTP workflow deploys only static pages, assets, gtp-blog and `.htaccess`. A full `stage/` upload is not possible: Hostinger closes the FTP session after about 60 minutes (run 42019538632 spent all of it creating folders). Never deploy `stage/robots.txt` to staging: it allows crawling, and staging's own file blocks Google.
+
+10. CSS and JS links carry `?v=<hash>` from `build.py`, so browsers fetch changed files at once. Never hand-edit the version.
 
 ## Not in git (on purpose)
 
