@@ -3,7 +3,7 @@ Theme Name: Gable Top Pak Blog
 Theme URI: https://gabletoppak.com/blog/
 Author: Digital Branding Studio
 Description: Blog theme in the same design as the static gabletoppak.com pages. Loads CSS, fonts and scripts from the site's /assets/ folder, so the header, footer, motion, EasyCRM tracking and Tag Manager match the rest of the site. Generated header and footer: do not edit parts/head.php, parts/header.php or parts/footer.php here; edit src/partials/ and run build.py.
-Version: 1.0.3
+Version: 1.0.4
 Requires at least: 6.0
 Requires PHP: 7.4
 License: Proprietary
@@ -94,3 +94,8 @@ body .bcard .bcard__h, body .wpc.prose h2, body .wpc.prose h3, body .bhero h1 { 
 body .bcta a.btn--ghost { color: var(--ink); --fg: var(--ink); }
 body .bcta a.btn--ghost::before { background: var(--ink); }
 body .bcta a.btn--ghost:hover span { color: var(--lime); }
+
+/* City section after the Delhi, Kerala and Bengaluru articles */
+.citybox { margin-top: 48px; padding: clamp(20px, 3vw, 36px); border: 1px solid currentColor; border-radius: 16px; }
+.citybox h2 { margin-top: 0; }
+.citybox ul { padding-left: 1.2em; }

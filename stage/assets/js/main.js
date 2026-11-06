@@ -306,7 +306,7 @@
       let cur = 0;
       const qs = new URLSearchParams(location.search);
       ['product', 'size'].forEach(k => { const v = qs.get(k); if (v) { const r = form.querySelector(`[name="${k}"][value="${CSS.escape(v)}"]`); if (r) r.checked = true; } });
-      if (qs.get('brand')) form.elements.brand.value = qs.get('brand');
+      if (qs.get('brand') && form.elements.brand) form.elements.brand.value = qs.get('brand');
       if (qs.get('service') === 'campaign') { const r = form.querySelector('[name=service][value^="Free water"]'); if (r) r.checked = true; }
 
       const show = i => {
@@ -322,7 +322,7 @@
       };
       const valid = () => {
         let ok = true, first = null;
-        $$('input[required]', steps[cur]).forEach(i => {
+        $$('input[required], select[required]', steps[cur]).forEach(i => {
           const bad = !i.checkValidity();
           i.closest('.field').classList.toggle('has-err', bad);
           i.setAttribute('aria-invalid', bad);
@@ -336,7 +336,7 @@
       form.addEventListener('change', e => {
         if (['product', 'size'].includes(e.target.name)) d.dispatchEvent(new CustomEvent('gtp:mock-set', { detail: { [e.target.name]: e.target.value } }));
       });
-      form.elements.brand.addEventListener('input', e => d.dispatchEvent(new CustomEvent('gtp:mock-set', { detail: { brand: e.target.value } })));
+      if (form.elements.brand) form.elements.brand.addEventListener('input', e => d.dispatchEvent(new CustomEvent('gtp:mock-set', { detail: { brand: e.target.value } })));
       form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && cur < steps.length - 1) { e.preventDefault(); next.click(); } });
 
       form.addEventListener('submit', async e => {
@@ -361,7 +361,7 @@
         const text = [
           'New enquiry from gabletoppak.com', '',
           `Name: ${data.name}`, `Company: ${data.company || '-'}`, `Email: ${data.email}`, `Phone: ${data.phone}`,
-          `Product: ${data.product}`, `Size: ${data.size} ml`, `Monthly volume: ${data.volume || '-'}`, `Brand: ${data.brand || '-'}`, `Service: ${data.service}`, `Notes: ${data.message || '-'}`,
+          `Product: ${data.product}`, `Size: ${String(data.size).replace(/\s*ml$/, '')} ml`, `Monthly volume: ${data.volume || '-'}`, `Brand: ${data.brand || '-'}`, `Service: ${data.service}`, `Notes: ${data.message || '-'}`,, ...[['Quantity', data.quantity], ['Printing', data.printing], ['Location', data.location], ['Date', data.date]].filter(x => x[1]).map(x => x.join(': '))
         ].join('\n');
         const finish = sent => {
           $$('.lead__step, .lead__nav, .lead__progress, .lead__stepno', form).forEach(x => { x.style.display = 'none'; });

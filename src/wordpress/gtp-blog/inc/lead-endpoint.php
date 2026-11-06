@@ -36,7 +36,11 @@ function gtp_lead_form($key) {
  */
 function gtp_lead_input($form, $values) {
     $input = [];
-    $labels = ['company name' => 'Company', 'carton size' => 'Size', 'monthly volume' => 'Volume', 'brand name' => 'Brand'];
+    $labels = [
+        'company name' => 'Company', 'carton size' => 'Size', 'monthly volume' => 'Volume', 'brand name' => 'Brand',
+        'which size are you interested in?' => 'Size', 'approximate quantity required?' => 'Quantity',
+        'do you need custom printing with your wedding design?' => 'Printing', 'delivery location' => 'Location', 'when is the wedding?' => 'Date',
+    ];
     $used = [];
     $message_field = 0;
     foreach ($form['fields'] as $field) {
@@ -51,7 +55,7 @@ function gtp_lead_input($form, $values) {
             $input['input_' . $field->id] = $field->type === 'email' ? $values['Email'] : $values['Phone'];
             continue;
         }
-        if ($label === 'message') {
+        if ($label === 'message' || $label === 'any special requirements?') {
             $message_field = $field->id;
             continue;
         }
@@ -63,8 +67,10 @@ function gtp_lead_input($form, $values) {
     }
     if ($message_field) {
         $lines = [];
-        foreach (['Company', 'Product', 'Size', 'Volume', 'Brand', 'Service'] as $key) {
-            if (empty($used[$key]) && $values[$key] !== '') $lines[] = $key . ': ' . $values[$key];
+        // The wedding form asks its own questions, so the page's fixed product and service add nothing there.
+        $skip = empty($used['Location']) ? [] : ['Product', 'Service'];
+        foreach (array_diff(['Company', 'Product', 'Size', 'Quantity', 'Printing', 'Location', 'Date', 'Volume', 'Brand', 'Service'], $skip) as $key) {
+            if (empty($used[$key]) && ($values[$key] ?? '') !== '') $lines[] = $key . ': ' . $values[$key];
         }
         if ($values['Message'] !== '') $lines[] = $values['Message'];
         $input['input_' . $message_field] = implode(' | ', $lines);
@@ -111,11 +117,15 @@ function gtp_lead_submit(WP_REST_Request $request) {
         'Email'   => $text('email'),
         'Phone'   => $text('phone'),
         'Product' => $text('product'),
-        'Size'    => $size !== '' ? $size . ' ml' : '',
+        'Size'    => $size !== '' && !preg_match('/ml$/i', $size) ? $size . ' ml' : $size,
         'Volume'  => $text('volume'),
         'Brand'   => $text('brand'),
         'Service' => $text('service'),
         'Message' => $text('message'),
+        'Quantity' => $text('quantity'),
+        'Printing' => $text('printing'),
+        'Location' => $text('location'),
+        'Date'    => $text('date'),
         'Page'    => $page,
     ]);
 

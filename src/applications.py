@@ -201,7 +201,7 @@ def render_application(a):
     <h1 data-split>{a['h1']}</h1>
     <p class="lede">{a['lede']}</p>
     <div class="hero__cta">
-      <a class="btn btn--on" href="/get-a-quote/" data-magnetic><span>Get a quote</span></a>
+      <a class="btn btn--on" href="{'#order' if a.get('form') else '/get-a-quote/'}" data-magnetic><span>Get a quote</span></a>
       <a class="btn btn--ghost" href="/white-labeling-services/"><span>White label</span></a>
     </div>
   </div>
@@ -231,7 +231,7 @@ def render_application(a):
     <header><p class="eyebrow">Sizes</p><h2 id="sizes-title" data-split>Available carton sizes</h2></header>
     <div class="sizes__row" data-sizes>{sizes_html}</div>
   </section>
-  {EXTRAS[a['extra']]}
+  {a.get('extra_html') or EXTRAS[a['extra']]}
   <section class="impact" aria-label="Plastic impact">
     <p class="impact__n" data-reveal>{n}</p>
     <p class="impact__t" data-reveal>{txt} <cite><a href="{href}" rel="noopener">{src}</a></cite></p>
@@ -239,7 +239,7 @@ def render_application(a):
 
   <section class="closing" style="--c:{a['flood']};--t:{a['ink']}">
     <h2 data-split>{a['closing']}</h2>
-    <a class="btn btn--on" href="/get-a-quote/" data-magnetic><span>Talk to our team</span></a>
+    <a class="btn btn--on" href="{'#order' if a.get('form') else '/get-a-quote/'}" data-magnetic><span>Talk to our team</span></a>
   </section>
 
   <section class="ask" aria-labelledby="faq-title">
