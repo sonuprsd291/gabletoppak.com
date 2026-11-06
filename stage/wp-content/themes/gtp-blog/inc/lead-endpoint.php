@@ -8,7 +8,8 @@
  */
 if (!defined('ABSPATH')) exit;
 
-const GTP_LEAD_FORM_TITLE = 'Quote Request';
+// Forms a page may send to, by the key in its data-gf attribute. Default: white-label.
+const GTP_LEAD_FORMS = ['white-label' => 'White Labelling Lead Form', 'wedding' => 'Wedding Water Cartons LF'];
 const GTP_LEAD_LIMIT_PER_HOUR = 20;
 
 add_action('rest_api_init', function () {
@@ -19,12 +20,56 @@ add_action('rest_api_init', function () {
     ]);
 });
 
-function gtp_lead_form_id() {
-    if (!class_exists('GFAPI')) return 0;
+function gtp_lead_form($key) {
+    if (!class_exists('GFAPI')) return null;
+    $title = GTP_LEAD_FORMS[$key] ?? GTP_LEAD_FORMS['white-label'];
     foreach (GFAPI::get_forms(true) as $form) {
-        if ($form['title'] === GTP_LEAD_FORM_TITLE) return (int) $form['id'];
+        if ($form['title'] === $title) return $form;
     }
-    return 0;
+    return null;
+}
+
+/**
+ * Fills the form's fields by type and label, so a form can be edited in WordPress without touching this code.
+ * Details the form has no field for go into its Message field, so nothing the visitor entered is lost.
+ * To give a detail its own field (and CRM mapping), add a field labelled Company, Product, Size, Volume, Brand or Service.
+ */
+function gtp_lead_input($form, $values) {
+    $input = [];
+    $labels = ['company name' => 'Company', 'carton size' => 'Size', 'monthly volume' => 'Volume', 'brand name' => 'Brand'];
+    $used = [];
+    $message_field = 0;
+    foreach ($form['fields'] as $field) {
+        $label = strtolower(trim((string) $field->label));
+        if ($field->type === 'name') {
+            $parts = explode(' ', $values['Name'], 2);
+            $input['input_' . $field->id . '_3'] = $parts[0];
+            $input['input_' . $field->id . '_6'] = $parts[1] ?? '';
+            continue;
+        }
+        if ($field->type === 'email' || $field->type === 'phone') {
+            $input['input_' . $field->id] = $field->type === 'email' ? $values['Email'] : $values['Phone'];
+            continue;
+        }
+        if ($label === 'message') {
+            $message_field = $field->id;
+            continue;
+        }
+        $key = $labels[$label] ?? ucfirst($label);
+        if (isset($values[$key])) {
+            $input['input_' . $field->id] = $values[$key];
+            $used[$key] = true;
+        }
+    }
+    if ($message_field) {
+        $lines = [];
+        foreach (['Company', 'Product', 'Size', 'Volume', 'Brand', 'Service'] as $key) {
+            if (empty($used[$key]) && $values[$key] !== '') $lines[] = $key . ': ' . $values[$key];
+        }
+        if ($values['Message'] !== '') $lines[] = $values['Message'];
+        $input['input_' . $message_field] = implode(' | ', $lines);
+    }
+    return $input;
 }
 
 function gtp_lead_rate_limited() {
@@ -53,27 +98,26 @@ function gtp_lead_submit(WP_REST_Request $request) {
     if ($text('website') !== '') return new WP_REST_Response(['ok' => true], 200);
     if (gtp_lead_rate_limited()) return new WP_REST_Response(['ok' => false, 'error' => 'limit'], 429);
 
-    $form_id = gtp_lead_form_id();
-    if (!$form_id) return new WP_REST_Response(['ok' => false, 'error' => 'form'], 503);
+    $form = gtp_lead_form($text('form'));
+    if (!$form) return new WP_REST_Response(['ok' => false, 'error' => 'form'], 503);
 
     $path = wp_parse_url($text('page'), PHP_URL_PATH);
     $page = home_url(is_string($path) && $path !== '' ? $path : '/');
     $size = $text('size');
 
-    // Field IDs match ops/gravity-forms-quote-request.json.
-    $input = [
-        'input_1'  => $text('name'),
-        'input_2'  => $text('company'),
-        'input_3'  => $text('email'),
-        'input_4'  => $text('phone'),
-        'input_5'  => $text('product'),
-        'input_6'  => $size !== '' ? $size . ' ml' : '',
-        'input_7'  => $text('volume'),
-        'input_8'  => $text('brand'),
-        'input_9'  => $text('service'),
-        'input_10' => $text('message'),
-        'input_11' => $page,
-    ];
+    $input = gtp_lead_input($form, [
+        'Name'    => $text('name'),
+        'Company' => $text('company'),
+        'Email'   => $text('email'),
+        'Phone'   => $text('phone'),
+        'Product' => $text('product'),
+        'Size'    => $size !== '' ? $size . ' ml' : '',
+        'Volume'  => $text('volume'),
+        'Brand'   => $text('brand'),
+        'Service' => $text('service'),
+        'Message' => $text('message'),
+        'Page'    => $page,
+    ]);
 
     // The entry should record the page the visitor was on, not this endpoint. Runs before the feeds (priority 10).
     $set_source = function ($entry) use ($page) {
@@ -90,7 +134,7 @@ function gtp_lead_submit(WP_REST_Request $request) {
     add_filter('gform_entry_post_save', $set_source, 1);
     add_filter('crm_lead_sync_payload', $set_payload);
 
-    $result = GFAPI::submit_form($form_id, $input);
+    $result = GFAPI::submit_form($form['id'], $input);
 
     remove_filter('gform_entry_post_save', $set_source, 1);
     remove_filter('crm_lead_sync_payload', $set_payload);
