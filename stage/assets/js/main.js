@@ -364,6 +364,7 @@
         if (data.website) return; // honeypot
         delete data.website; delete data.logo;
         data.page = location.pathname;
+        if (form.dataset.gf) data.form = form.dataset.gf; // Which Gravity Form receives it (default: White Labelling)
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'].forEach(k => { if (qs.get(k)) data[k] = qs.get(k); });
         const conf = $('[data-configurator]');
         if (conf) { ['color', 'layout'].forEach(k => { if (qs.get(k)) data['mock_' + k] = qs.get(k); }); }
