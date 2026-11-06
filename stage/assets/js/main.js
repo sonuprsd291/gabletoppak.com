@@ -77,7 +77,9 @@
   function boot3D() {
     if (!has3D) return;
     if (!$('[data-stage],[data-configurator]')) return;
-    import('./stage.js').then(m => m.boot()).catch(err => {
+    // stage.js gets the same version as main.js, so browsers never mix an old file with a new one.
+    const v = ($('script[src*="/assets/js/main.js"]') || { src: '' }).src.split('?')[1];
+    import('./stage.js' + (v ? '?' + v : '')).then(m => m.boot()).catch(err => {
       console.error('3D stage failed, falling back to static imagery', err);
       root.classList.remove('has-3d');
       hidePreloader();

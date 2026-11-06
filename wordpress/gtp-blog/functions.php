@@ -6,7 +6,9 @@
  */
 if (!defined('ABSPATH')) exit;
 
-const GTP_BLOG_VER = '1.0.2';
+const GTP_BLOG_VER = '1.0.3';
+
+require_once __DIR__ . '/inc/lead-endpoint.php';
 
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
@@ -18,7 +20,7 @@ add_action('after_setup_theme', function () {
 
 /* Static site assets: same files the new pages use */
 add_action('wp_enqueue_scripts', function () {
-    $v = GTP_BLOG_VER;
+    $v = include __DIR__ . '/parts/asset-version.php';
     wp_enqueue_style('gtp-fonts', '/assets/css/fonts.css', [], $v);
     wp_enqueue_style('gtp-site', '/assets/css/site.css', ['gtp-fonts'], $v);
     wp_enqueue_style('gtp-blog', get_stylesheet_uri(), ['gtp-site'], $v);

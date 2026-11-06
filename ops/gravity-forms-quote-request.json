@@ -1,0 +1,28 @@
+{
+  "0": {
+    "title": "Quote Request",
+    "description": "Quote form on the static pages. Do not rename this form or change its field IDs: the gtp-blog theme finds it by title and fills fields by ID.",
+    "labelPlacement": "top_label",
+    "descriptionPlacement": "below",
+    "button": { "type": "text", "text": "Send" },
+    "fields": [
+      { "id": 1, "type": "text", "label": "Name", "isRequired": true },
+      { "id": 2, "type": "text", "label": "Company" },
+      { "id": 3, "type": "email", "label": "Email", "isRequired": true },
+      { "id": 4, "type": "phone", "label": "Phone", "isRequired": true, "phoneFormat": "international" },
+      { "id": 5, "type": "text", "label": "Product" },
+      { "id": 6, "type": "text", "label": "Size" },
+      { "id": 7, "type": "text", "label": "Volume" },
+      { "id": 8, "type": "text", "label": "Brand" },
+      { "id": 9, "type": "text", "label": "Service" },
+      { "id": 10, "type": "textarea", "label": "Message" },
+      { "id": 11, "type": "text", "label": "Page" }
+    ],
+    "is_active": "1",
+    "confirmations": [
+      { "id": "gtpquote1", "name": "Default Confirmation", "isDefault": true, "type": "message", "message": "Thanks. We will reply with pricing shortly." }
+    ],
+    "notifications": []
+  },
+  "version": "2.9.0"
+}

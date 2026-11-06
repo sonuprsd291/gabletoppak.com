@@ -9,6 +9,7 @@ site/                 output. site/assets is hand-maintained; HTML + SEO files a
 import html, json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 from applications import APPLICATIONS, render_application
+from build_wp import asset_version
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
@@ -138,7 +139,7 @@ def render(page, body):
     rep = {
         "{{title}}": html.escape(page["title"], quote=True), "{{desc}}": html.escape(page["desc"], quote=True), "{{url}}": url, "{{robots}}": robots,
         "{{og}}": BASE + page["og"] if page.get("og") else OG, "{{schema}}": schema_for(page, url), "{{body_class}}": page.get("bodyClass", ""),
-        "{{preload}}": preload, "{{header}}": partial("header") if not page.get("bare") else partial("header-bare"),
+        "{{preload}}": preload, "{{asset_v}}": asset_version(), "{{header}}": partial("header") if not page.get("bare") else partial("header-bare"),
         "{{footer}}": partial("footer") if not page.get("bare") else partial("footer-bare"), "{{main}}": body, "{{theme}}": page.get("theme", "#0b0d0c"),
     }
     for k, v in rep.items():

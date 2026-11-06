@@ -1,9 +1,11 @@
 // Site settings. Fill these in before launch; everything else adapts.
 
-// DBS EasyCRM address, e.g. 'https://crm.gabletoppak.com'
-// Loads the CRM's crm-track.js (UTMs, click IDs, _fbp/_fbc, first touch) and sends quote requests to <CRM>/api/form.
-// While empty, the form falls back to a pre-filled email or WhatsApp message, so no enquiry is lost.
-window.GTP_CRM_URL = '';
+// DBS EasyCRM address. Loads the CRM's crm-track.js (UTMs, click IDs, _fbp/_fbc, first touch).
+window.GTP_CRM_URL = 'https://crm.gabletoppak.com';
+
+// Quote requests go to Gravity Forms through the gtp-blog theme; the CRM Lead Sync plugin passes them on to EasyCRM.
+// If this fails, the form falls back to a pre-filled email or WhatsApp message, so no enquiry is lost.
+window.GTP_LEAD_ENDPOINT = '/wp-json/gtp/v1/lead';
 
 // Google Tag Manager container: the one already live on gabletoppak.com (holds the Meta Pixel and Google Ads tags).
 window.GTP_GTM_ID = 'GTM-5R5PST73';
@@ -13,13 +15,12 @@ window.GTP_GTM_ID = 'GTM-5R5PST73';
 window.GTP_GA4_ID = 'G-P3CSDM50G8';
 
 // Derived: do not edit below this line
-window.GTP_LEAD_ENDPOINT = window.GTP_CRM_URL ? window.GTP_CRM_URL.replace(/\/+$/, '') + '/api/form' : '';
 (function (d) {
   window.dataLayer = window.dataLayer || [];
   function load(src) { var s = d.createElement('script'); s.async = true; s.src = src; d.head.appendChild(s); }
   // Tags already on the page: WordPress blog pages load this file too, and may already print these tags from a plugin.
   function present(fragment) { return !!d.querySelector('script[src*="' + fragment + '"]'); }
-  if (window.GTP_CRM_URL) load(window.GTP_CRM_URL.replace(/\/+$/, '') + '/crm-track.js');
+  if (window.GTP_CRM_URL && !present('crm-track.js')) load(window.GTP_CRM_URL.replace(/\/+$/, '') + '/crm-track.js');
   // Analytics only on the live domain, so staging and local previews never count as real traffic.
   if (!/^(www\.)?gabletoppak\.com$/.test(location.hostname)) return;
   if (window.GTP_GTM_ID && !present('gtm.js?id=' + window.GTP_GTM_ID)) {
