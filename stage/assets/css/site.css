@@ -672,3 +672,8 @@ html:not(.js) .lead__step { display: block; margin-bottom: 28px; }
 }
 .page-landing .ahero .eyebrow { display: none; }
 @media (max-width: 960px) { .leadpage__form { padding-top: 88px; } }
+
+/* ---------- Thank-you page ---------- */
+.thanks { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.thanks .lede { max-width: 34em; }
+.thanks__more { margin-top: 28px; }
