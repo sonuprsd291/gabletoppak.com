@@ -15,15 +15,19 @@
     burger.setAttribute('aria-expanded', open);
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu.hidden = !open;
+    if (nav) nav.classList.toggle('is-menu', open);
     d.body.style.overflow = open ? 'hidden' : '';
     if (window.GTP.lenis) open ? window.GTP.lenis.stop() : window.GTP.lenis.start();
   });
-  const drop = $('.nav__drop');
-  if (drop) {
+  const drops = $$('.nav__drop');
+  const closeDrops = keep => drops.forEach(x => { if (x !== keep) { x.classList.remove('is-open'); $('button', x).setAttribute('aria-expanded', false); } });
+  drops.forEach(drop => {
     const b = $('button', drop);
-    b.addEventListener('click', () => { const o = drop.classList.toggle('is-open'); b.setAttribute('aria-expanded', o); });
-    d.addEventListener('click', e => { if (!drop.contains(e.target)) { drop.classList.remove('is-open'); b.setAttribute('aria-expanded', false); } });
-    d.addEventListener('keydown', e => { if (e.key === 'Escape') { drop.classList.remove('is-open'); b.setAttribute('aria-expanded', false); } });
+    b.addEventListener('click', () => { closeDrops(drop); const o = drop.classList.toggle('is-open'); b.setAttribute('aria-expanded', o); });
+  });
+  if (drops.length) {
+    d.addEventListener('click', e => { if (!drops.some(x => x.contains(e.target))) closeDrops(); });
+    d.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrops(); });
   }
   let lastY = 0;
   const onScrollNav = y => {
