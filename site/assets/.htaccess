@@ -1,0 +1,6 @@
+# Every CSS and JS link carries ?v=<hash>, and images and fonts keep their names until replaced, so browsers can keep these.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|webp|png|jpe?g|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

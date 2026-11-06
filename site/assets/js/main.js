@@ -40,7 +40,7 @@
   initMockLinks();
   initTrackingEvents();
 
-  if (!gsap || !ScrollTrigger) { boot3D(); hidePreloader(); return; }
+  if (!gsap || !ScrollTrigger) { root.classList.add('hero-in'); boot3D(); return; }
   gsap.registerPlugin(ScrollTrigger);
 
   /* ---------- Smooth scroll ---------- */
@@ -71,7 +71,7 @@
 
   if (motion) initMotion();
   boot3D();
-  initPreloader();
+  heroIn();
 
   /* ---------- 3D boot ---------- */
   function boot3D() {
@@ -79,45 +79,27 @@
     if (!$('[data-stage],[data-configurator]')) return;
     // stage.js gets the same version as main.js, so browsers never mix an old file with a new one.
     const v = ($('script[src*="/assets/js/main.js"]') || { src: '' }).src.split('?')[1];
-    import('./stage.js' + (v ? '?' + v : '')).then(m => m.boot()).catch(err => {
-      console.error('3D stage failed, falling back to static imagery', err);
-      root.classList.remove('has-3d');
-      hidePreloader();
-      if (window.ScrollTrigger) ScrollTrigger.refresh();
-    });
+    // The 3D library is large: load it after the page has painted, so text and the hero image come first.
+    const go = () => {
+      import('./stage.js' + (v ? '?' + v : '')).then(m => m.boot()).catch(err => {
+        console.error('3D stage failed, falling back to static imagery', err);
+        root.classList.remove('has-3d');
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      });
+    };
+    const idle = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 800 }) : setTimeout(go, 200));
+    if (d.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
   }
 
-  /* ---------- Preloader ---------- */
-  function hidePreloader() { const p = $('[data-preloader]'); if (p) p.remove(); }
-  function initPreloader() {
-    const p = $('[data-preloader]');
-    if (!p || !has3D) { hidePreloader(); heroIn(); return; }
-    let seen = false;
-    try { seen = !!sessionStorage.getItem('gtp-seen'); sessionStorage.setItem('gtp-seen', '1'); } catch (e) {}
-    // Ad and campaign clicks go straight to the hero: every one of them is a first visit
-    const fromAd = /[?&](utm_[a-z]+|gclid|gbraid|wbraid|fbclid|msclkid)=/.test(location.search);
-    if (seen || fromAd) { hidePreloader(); heroIn(); return; }
-    const fill = $('.preloader__fill', p), pct = $('[data-preload-pct]', p);
-    const st = { v: 0 }, set = () => { fill.style.setProperty('--p', st.v + '%'); pct.textContent = Math.round(st.v) + '%'; };
-    let done = false;
-    const finish = () => {
-      if (done) return; done = true;
-      gsap.to(st, { v: 100, duration: 0.3, ease: 'power2.out', onUpdate: set, onComplete: () => {
-        gsap.to(p, { yPercent: -100, duration: 0.6, ease: 'expo.inOut', onComplete: () => p.remove() });
-        heroIn(0.25);
-      } });
-    };
-    d.addEventListener('gtp:progress', e => gsap.to(st, { v: e.detail * 90, duration: 0.4, overwrite: true, onUpdate: set }));
-    d.addEventListener('gtp:ready', finish);
-    setTimeout(finish, 1000);
-  }
+  /* ---------- Hero text ---------- */
   function heroIn(delay = 0) {
     const lines = $$('[data-hero-line]');
+    root.classList.add('hero-in');
     if (!lines.length || !motion) return;
     lines.forEach(l => { const inner = l.innerHTML; l.innerHTML = `<span class="w" style="display:block"><span class="wi" style="display:block">${inner}</span></span>`; });
-    gsap.from('[data-hero-line] .wi', { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: 0.12, delay });
-    gsap.from('.hero__ui > *', { y: 26, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.08, delay: delay + 0.45 });
-    gsap.set('.hero__kicker', { opacity: 1, delay: delay + 0.8 });
+    gsap.from('[data-hero-line] .wi', { yPercent: 110, duration: 0.9, ease: 'expo.out', stagger: 0.08, delay });
+    gsap.from('.hero__ui > *', { y: 20, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.05, delay: delay + 0.2 });
+    gsap.set('.hero__kicker', { opacity: 1, delay: delay + 0.4 });
   }
 
   /* ---------- Motion system ---------- */

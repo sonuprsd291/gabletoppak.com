@@ -25,13 +25,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-100-900.woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/fonts.css?v=c16e1e9e2e">
-<link rel="stylesheet" href="/assets/css/site.css?v=c16e1e9e2e">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=0bea8cf0bb">
+<link rel="stylesheet" href="/assets/css/site.css?v=0bea8cf0bb">
 <script>
 (function(){var d=document.documentElement,c='js';
 var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var g=false;try{var t=document.createElement('canvas');g=!!(window.WebGLRenderingContext&&(t.getContext('webgl2')||t.getContext('webgl')))}catch(e){}
-var q=location.search;if(/[?&]nomotion/.test(q))m=true;if(/[?&]no3d/.test(q))g=false;
+var q=location.search,n=navigator;if(/[?&]nomotion/.test(q))m=true;if(/[?&]no3d/.test(q)||(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2))g=false;
 if(!m)c+=' motion';if(!m&&g)c+=' has-3d';d.className=c;
 setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 </script>
@@ -48,11 +48,11 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
     <div class="nav__drop">
       <button type="button" aria-expanded="false" aria-controls="mega">Applications <i aria-hidden="true"></i></button>
       <div class="mega" id="mega">
-        <a href="/water-in-gabletop-pak/" style="--c:#0e9fd8"><img src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" alt="" loading="lazy" width="734" height="1536"><b>Water</b><span>Mineral, drinking, alkaline</span></a>
-        <a href="/dairy-in-gabletop-pak/" style="--c:#1b62e4"><img src="/assets/img/cartons/milk-gable-top-carton.webp" alt="" loading="lazy" width="704" height="1553"><b>Dairy</b><span>Fresh milk, cream, drinks</span></a>
-        <a href="/edible-oil-in-gabletop-pak/" style="--c:#efb90f"><img src="/assets/img/cartons/mustard-oil-gable-top-carton.webp" alt="" loading="lazy" width="738" height="1557"><b>Edible oil</b><span>Light and oxygen protection</span></a>
-        <a href="/liquid-soap-packaging-solutions/" style="--c:#e8359b"><img src="/assets/img/cartons/frosh-liquid-soap-carton.webp" alt="" loading="lazy" width="704" height="1536"><b>Liquid soap</b><span>Home and personal care</span></a>
-        <a href="/other-possibilities/" style="--c:#28594d"><img src="/assets/img/cartons/morning-cafe-iced-coffee-carton.webp" alt="" loading="lazy" width="708" height="1545"><b>Other products</b><span>Honey, cereal, coffee, more</span></a>
+        <a href="/water-in-gabletop-pak/" style="--c:#0e9fd8"><img src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" srcset="/assets/img/cartons/m/aqua-veda-packaged-drinking-water-carton.webp 480w, /assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp 734w" sizes="(max-width: 800px) 40vw, 400px" alt="" loading="lazy" width="734" height="1536"><b>Water</b><span>Mineral, drinking, alkaline</span></a>
+        <a href="/dairy-in-gabletop-pak/" style="--c:#1b62e4"><img src="/assets/img/cartons/milk-gable-top-carton.webp" srcset="/assets/img/cartons/m/milk-gable-top-carton.webp 480w, /assets/img/cartons/milk-gable-top-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" alt="" loading="lazy" width="704" height="1553"><b>Dairy</b><span>Fresh milk, cream, drinks</span></a>
+        <a href="/edible-oil-in-gabletop-pak/" style="--c:#efb90f"><img src="/assets/img/cartons/mustard-oil-gable-top-carton.webp" srcset="/assets/img/cartons/m/mustard-oil-gable-top-carton.webp 480w, /assets/img/cartons/mustard-oil-gable-top-carton.webp 738w" sizes="(max-width: 800px) 40vw, 400px" alt="" loading="lazy" width="738" height="1557"><b>Edible oil</b><span>Light and oxygen protection</span></a>
+        <a href="/liquid-soap-packaging-solutions/" style="--c:#e8359b"><img src="/assets/img/cartons/frosh-liquid-soap-carton.webp" srcset="/assets/img/cartons/m/frosh-liquid-soap-carton.webp 480w, /assets/img/cartons/frosh-liquid-soap-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" alt="" loading="lazy" width="704" height="1536"><b>Liquid soap</b><span>Home and personal care</span></a>
+        <a href="/other-possibilities/" style="--c:#28594d"><img src="/assets/img/cartons/morning-cafe-iced-coffee-carton.webp" srcset="/assets/img/cartons/m/morning-cafe-iced-coffee-carton.webp 480w, /assets/img/cartons/morning-cafe-iced-coffee-carton.webp 708w" sizes="(max-width: 800px) 40vw, 400px" alt="" loading="lazy" width="708" height="1545"><b>Other products</b><span>Honey, cereal, coffee, more</span></a>
       </div>
     </div>
     <a href="/white-labeling-services/">White label</a>
@@ -82,11 +82,6 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 </div>
 
 <main id="main">
-
-<div class="preloader" data-preloader aria-hidden="true">
-  <div class="preloader__word"><span>The Goodness Canvas</span><span class="preloader__fill">The Goodness Canvas</span></div>
-  <p class="mono" data-preload-pct>0%</p>
-</div>
 
 <div class="stage-zone">
   <!-- back layer: sits behind the 3D canvas -->
@@ -125,7 +120,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
         </ul>
       </div>
       <!-- shown when 3D is unavailable -->
-      <img class="hero__fallback" src="/assets/img/cartons/gable-top-carton-range-group.webp" width="1616" height="753" alt="Seven gable top cartons printed with water, milk, oil and soap designs">
+      <img class="hero__fallback" src="/assets/img/cartons/gable-top-carton-range-group.webp" srcset="/assets/img/cartons/gable-top-carton-range-group-800.webp 800w, /assets/img/cartons/gable-top-carton-range-group-1200.webp 1200w, /assets/img/cartons/gable-top-carton-range-group.webp 1616w" sizes="(max-width: 800px) 100vw, 60vw" fetchpriority="high" width="1616" height="753" alt="Seven gable top cartons printed with water, milk, oil and soap designs">
     </section>
 
     <section class="apps" id="apps" aria-labelledby="apps-title">
@@ -139,7 +134,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
         </nav>
 
         <article class="panel" data-panel style="--pf:#fff;--pa:#fff">
-          <img class="panel__img" src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" width="734" height="1536" alt="Aqua Veda packaged drinking water in a gable top carton" loading="lazy">
+          <img class="panel__img" src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" srcset="/assets/img/cartons/m/aqua-veda-packaged-drinking-water-carton.webp 480w, /assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp 734w" sizes="(max-width: 800px) 40vw, 400px" width="734" height="1536" alt="Aqua Veda packaged drinking water in a gable top carton" loading="lazy">
           <p class="eyebrow">01 / Water</p>
           <h3>Water in a <em>paper</em> carton</h3>
           <p>Natural mineral, packaged drinking and alkaline water, filled at co-packing units across India. A higher-GSM board protects freshness, and all four sides carry your brand.</p>
@@ -148,7 +143,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
         </article>
 
         <article class="panel" data-panel style="--pf:#fff;--pa:#fff">
-          <img class="panel__img" src="/assets/img/cartons/milk-gable-top-carton.webp" width="704" height="1553" alt="Milk in a blue illustrated gable top carton" loading="lazy">
+          <img class="panel__img" src="/assets/img/cartons/milk-gable-top-carton.webp" srcset="/assets/img/cartons/m/milk-gable-top-carton.webp 480w, /assets/img/cartons/milk-gable-top-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" width="704" height="1553" alt="Milk in a blue illustrated gable top carton" loading="lazy">
           <p class="eyebrow">02 / Dairy</p>
           <h3>Fresh dairy, <em>kept</em> fresh</h3>
           <p>A non-aseptic carton for milk, cream, flavoured milk, buttermilk and yogurt drinks. Refrigerated below 4°C, dairy paks hold a shelf life of up to 14 days.</p>
@@ -157,7 +152,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
         </article>
 
         <article class="panel panel--dark" data-panel style="--pf:#141109;--pa:#141109">
-          <img class="panel__img" src="/assets/img/cartons/mustard-oil-gable-top-carton.webp" width="738" height="1557" alt="Mustard oil in a yellow gable top carton" loading="lazy">
+          <img class="panel__img" src="/assets/img/cartons/mustard-oil-gable-top-carton.webp" srcset="/assets/img/cartons/m/mustard-oil-gable-top-carton.webp 480w, /assets/img/cartons/mustard-oil-gable-top-carton.webp 738w" sizes="(max-width: 800px) 40vw, 400px" width="738" height="1557" alt="Mustard oil in a yellow gable top carton" loading="lazy">
           <p class="eyebrow">03 / Edible oil</p>
           <h3>Oil hates light. <em>This</em> is opaque.</h3>
           <p>Light and air are the main causes of oxidation in edible oil. The opaque carton shuts both out, weighs less than plastic containers and pours cleanly through a resealable spout.</p>
@@ -166,7 +161,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
         </article>
 
         <article class="panel" data-panel style="--pf:#fff;--pa:#fff">
-          <img class="panel__img" src="/assets/img/cartons/frosh-liquid-soap-carton.webp" width="704" height="1536" alt="Frosh liquid soap in a pink gable top carton" loading="lazy">
+          <img class="panel__img" src="/assets/img/cartons/frosh-liquid-soap-carton.webp" srcset="/assets/img/cartons/m/frosh-liquid-soap-carton.webp 480w, /assets/img/cartons/frosh-liquid-soap-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" width="704" height="1536" alt="Frosh liquid soap in a pink gable top carton" loading="lazy">
           <p class="eyebrow">04 / Liquid soap</p>
           <h3>Soap without the <em>plastic</em> bottle</h3>
           <p>From detergent to shampoo, each carton is customised to the liquid inside. Co-packing covers household care and personal hygiene at our facility in Haryana.</p>
@@ -215,7 +210,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 
   <section class="cost" aria-labelledby="cost-title">
     <div class="cost__img" data-circle-reveal>
-      <img src="/assets/img/photo/plastic-bottles-and-bags-waste-heap.webp" width="2000" height="1333" alt="A huge heap of plastic bottles and bags collected as waste" loading="lazy" data-parallax-img>
+      <img src="/assets/img/photo/plastic-bottles-and-bags-waste-heap.webp" srcset="/assets/img/photo/plastic-bottles-and-bags-waste-heap-800.webp 800w, /assets/img/photo/plastic-bottles-and-bags-waste-heap-1200.webp 1200w, /assets/img/photo/plastic-bottles-and-bags-waste-heap.webp 2000w" sizes="100vw" width="2000" height="1333" alt="A huge heap of plastic bottles and bags collected as waste" loading="lazy" data-parallax-img>
     </div>
     <div class="cost__head">
       <p class="eyebrow">The problem</p>
@@ -302,7 +297,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
     <div class="stack__cards">
       <article class="scard" style="--c:#0b0d0c;--t:#f3efe6">
         <div><span class="mono">01</span><h3>Tailored solution</h3><p>Branding, sizes, filling, corrugated boxes and logistics, built around your requirement. One partner from idea to shelf.</p></div>
-        <img src="/assets/img/brand/brand-ambassador-figures-carton.webp" width="1708" height="1322" alt="A white carton reading Brand on a block surrounded by wooden figures" loading="lazy">
+        <img src="/assets/img/brand/brand-ambassador-figures-carton.webp" srcset="/assets/img/brand/brand-ambassador-figures-carton-800.webp 800w, /assets/img/brand/brand-ambassador-figures-carton-1200.webp 1200w, /assets/img/brand/brand-ambassador-figures-carton.webp 1708w" sizes="(max-width: 800px) 100vw, 50vw" width="1708" height="1322" alt="A white carton reading Brand on a block surrounded by wooden figures" loading="lazy">
       </article>
       <article class="scard" style="--c:#dff24b;--t:#101311">
         <div><span class="mono">02</span><h3>Competitive pricing</h3><p>High-GSM paperboard at cost-effective pricing. Cartons are light, which lowers what you spend moving them through the supply chain.</p></div>
@@ -310,11 +305,11 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
       </article>
       <article class="scard" style="--c:#e8359b;--t:#fff">
         <div><span class="mono">03</span><h3>Exceptional branding</h3><p>Four sides to design on. A carton that stays in the hand and in memory, and makes the shelf work harder for you.</p></div>
-        <img src="/assets/img/brand/target-brand-visibility.webp" width="1270" height="876" alt="Arrow hitting the centre of a white target" loading="lazy">
+        <img src="/assets/img/brand/target-brand-visibility.webp" srcset="/assets/img/brand/target-brand-visibility-800.webp 800w, /assets/img/brand/target-brand-visibility-1200.webp 1200w, /assets/img/brand/target-brand-visibility.webp 1270w" sizes="(max-width: 800px) 100vw, 50vw" width="1270" height="876" alt="Arrow hitting the centre of a white target" loading="lazy">
       </article>
       <article class="scard" style="--c:#1f7a4d;--t:#fff">
         <div><span class="mono">04</span><h3>Easy on the planet</h3><p>Responsibly sourced, renewable paperboard. Fewer fossil fuels in production and a smaller carbon footprint than an all-plastic pack.</p></div>
-        <img src="/assets/img/cartons/sustainable-carton-lineup.png" width="1280" height="595" alt="A line-up of colourful gable top cartons" loading="lazy">
+        <img src="/assets/img/cartons/sustainable-carton-lineup.webp" srcset="/assets/img/cartons/sustainable-carton-lineup-800.webp 800w, /assets/img/cartons/sustainable-carton-lineup.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" width="1280" height="595" alt="A line-up of colourful gable top cartons" loading="lazy">
       </article>
     </div>
   </section>
@@ -326,17 +321,17 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
         <h2 id="shelf-title" data-split>The carton is the canvas</h2>
       </div>
       <div class="shelf__track" data-hscroll-track>
-        <figure style="--c:#0e9fd8"><img src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" width="734" height="1536" alt="Aqua Veda packaged drinking water carton" loading="lazy"><figcaption><b>Aqua Veda</b> Packaged drinking water</figcaption></figure>
-        <figure style="--c:#4f97c4"><img src="/assets/img/cartons/nice-water-natural-mineral-water-carton.webp" width="708" height="1557" alt="Nice Water natural mineral water carton" loading="lazy"><figcaption><b>Nice Water</b> Natural mineral water</figcaption></figure>
-        <figure style="--c:#2c2433"><img src="/assets/img/cartons/klyn-naturally-alkaline-water-carton.webp" width="717" height="1550" alt="Klyn naturally alkaline water carton" loading="lazy"><figcaption><b>Klyn</b> Naturally alkaline water</figcaption></figure>
-        <figure style="--c:#f08a24"><img src="/assets/img/cartons/orange-flavoured-water-carton.webp" width="713" height="1536" alt="Orange flavoured water carton" loading="lazy"><figcaption><b>Orange</b> Flavoured water</figcaption></figure>
-        <figure style="--c:#1b62e4"><img src="/assets/img/cartons/milk-gable-top-carton.webp" width="704" height="1553" alt="Milk gable top carton" loading="lazy"><figcaption><b>Milk</b> Fresh dairy</figcaption></figure>
-        <figure style="--c:#28594d"><img src="/assets/img/cartons/morning-cafe-iced-coffee-carton.webp" width="708" height="1545" alt="The Morning Café iced coffee carton" loading="lazy"><figcaption><b>The Morning Café</b> Iced coffee</figcaption></figure>
-        <figure style="--c:#f2c11d"><img src="/assets/img/cartons/mustard-oil-gable-top-carton.webp" width="738" height="1557" alt="Mustard oil carton" loading="lazy"><figcaption><b>Mustard Oil</b> Edible oil</figcaption></figure>
-        <figure style="--c:#a79ad8"><img src="/assets/img/cartons/sesamoir-sesame-oil-carton.webp" width="725" height="1545" alt="Sesamoir organic sesame oil carton" loading="lazy"><figcaption><b>Sesamoir</b> Sesame oil</figcaption></figure>
-        <figure style="--c:#2f7a35"><img src="/assets/img/cartons/lemongrass-oil-carton.webp" width="725" height="1532" alt="Lemongrass oil carton" loading="lazy"><figcaption><b>Lemongrass</b> Natural oil</figcaption></figure>
-        <figure style="--c:#e8359b"><img src="/assets/img/cartons/frosh-liquid-soap-carton.webp" width="704" height="1536" alt="Frosh liquid soap carton" loading="lazy"><figcaption><b>Frosh</b> Liquid soap</figcaption></figure>
-        <figure style="--c:#d7cfc0"><img src="/assets/img/cartons/savora-shampoo-carton.webp" width="730" height="1557" alt="Savora shampoo carton" loading="lazy"><figcaption><b>Savora</b> Shampoo</figcaption></figure>
+        <figure style="--c:#0e9fd8"><img src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" srcset="/assets/img/cartons/m/aqua-veda-packaged-drinking-water-carton.webp 480w, /assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp 734w" sizes="(max-width: 800px) 40vw, 400px" width="734" height="1536" alt="Aqua Veda packaged drinking water carton" loading="lazy"><figcaption><b>Aqua Veda</b> Packaged drinking water</figcaption></figure>
+        <figure style="--c:#4f97c4"><img src="/assets/img/cartons/nice-water-natural-mineral-water-carton.webp" srcset="/assets/img/cartons/m/nice-water-natural-mineral-water-carton.webp 480w, /assets/img/cartons/nice-water-natural-mineral-water-carton.webp 708w" sizes="(max-width: 800px) 40vw, 400px" width="708" height="1557" alt="Nice Water natural mineral water carton" loading="lazy"><figcaption><b>Nice Water</b> Natural mineral water</figcaption></figure>
+        <figure style="--c:#2c2433"><img src="/assets/img/cartons/klyn-naturally-alkaline-water-carton.webp" srcset="/assets/img/cartons/m/klyn-naturally-alkaline-water-carton.webp 480w, /assets/img/cartons/klyn-naturally-alkaline-water-carton.webp 717w" sizes="(max-width: 800px) 40vw, 400px" width="717" height="1550" alt="Klyn naturally alkaline water carton" loading="lazy"><figcaption><b>Klyn</b> Naturally alkaline water</figcaption></figure>
+        <figure style="--c:#f08a24"><img src="/assets/img/cartons/orange-flavoured-water-carton.webp" srcset="/assets/img/cartons/m/orange-flavoured-water-carton.webp 480w, /assets/img/cartons/orange-flavoured-water-carton.webp 713w" sizes="(max-width: 800px) 40vw, 400px" width="713" height="1536" alt="Orange flavoured water carton" loading="lazy"><figcaption><b>Orange</b> Flavoured water</figcaption></figure>
+        <figure style="--c:#1b62e4"><img src="/assets/img/cartons/milk-gable-top-carton.webp" srcset="/assets/img/cartons/m/milk-gable-top-carton.webp 480w, /assets/img/cartons/milk-gable-top-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" width="704" height="1553" alt="Milk gable top carton" loading="lazy"><figcaption><b>Milk</b> Fresh dairy</figcaption></figure>
+        <figure style="--c:#28594d"><img src="/assets/img/cartons/morning-cafe-iced-coffee-carton.webp" srcset="/assets/img/cartons/m/morning-cafe-iced-coffee-carton.webp 480w, /assets/img/cartons/morning-cafe-iced-coffee-carton.webp 708w" sizes="(max-width: 800px) 40vw, 400px" width="708" height="1545" alt="The Morning Café iced coffee carton" loading="lazy"><figcaption><b>The Morning Café</b> Iced coffee</figcaption></figure>
+        <figure style="--c:#f2c11d"><img src="/assets/img/cartons/mustard-oil-gable-top-carton.webp" srcset="/assets/img/cartons/m/mustard-oil-gable-top-carton.webp 480w, /assets/img/cartons/mustard-oil-gable-top-carton.webp 738w" sizes="(max-width: 800px) 40vw, 400px" width="738" height="1557" alt="Mustard oil carton" loading="lazy"><figcaption><b>Mustard Oil</b> Edible oil</figcaption></figure>
+        <figure style="--c:#a79ad8"><img src="/assets/img/cartons/sesamoir-sesame-oil-carton.webp" srcset="/assets/img/cartons/m/sesamoir-sesame-oil-carton.webp 480w, /assets/img/cartons/sesamoir-sesame-oil-carton.webp 725w" sizes="(max-width: 800px) 40vw, 400px" width="725" height="1545" alt="Sesamoir organic sesame oil carton" loading="lazy"><figcaption><b>Sesamoir</b> Sesame oil</figcaption></figure>
+        <figure style="--c:#2f7a35"><img src="/assets/img/cartons/lemongrass-oil-carton.webp" srcset="/assets/img/cartons/m/lemongrass-oil-carton.webp 480w, /assets/img/cartons/lemongrass-oil-carton.webp 725w" sizes="(max-width: 800px) 40vw, 400px" width="725" height="1532" alt="Lemongrass oil carton" loading="lazy"><figcaption><b>Lemongrass</b> Natural oil</figcaption></figure>
+        <figure style="--c:#e8359b"><img src="/assets/img/cartons/frosh-liquid-soap-carton.webp" srcset="/assets/img/cartons/m/frosh-liquid-soap-carton.webp 480w, /assets/img/cartons/frosh-liquid-soap-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" width="704" height="1536" alt="Frosh liquid soap carton" loading="lazy"><figcaption><b>Frosh</b> Liquid soap</figcaption></figure>
+        <figure style="--c:#d7cfc0"><img src="/assets/img/cartons/savora-shampoo-carton.webp" srcset="/assets/img/cartons/m/savora-shampoo-carton.webp 480w, /assets/img/cartons/savora-shampoo-carton.webp 730w" sizes="(max-width: 800px) 40vw, 400px" width="730" height="1557" alt="Savora shampoo carton" loading="lazy"><figcaption><b>Savora</b> Shampoo</figcaption></figure>
       </div>
     </div>
   </section>
@@ -347,18 +342,18 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
       <h2 id="sizes-title" data-split>From a sip to a litre</h2>
     </header>
     <div class="sizes__row" data-sizes>
-      <figure><img src="/assets/img/sizes/carton-250ml.webp" alt="250 ml gable top carton" loading="lazy" width="500" height="787"><figcaption class="mono">250 ml</figcaption></figure>
-      <figure><img src="/assets/img/sizes/carton-330ml.webp" alt="330 ml gable top carton" loading="lazy" width="510" height="933"><figcaption class="mono">330 ml</figcaption></figure>
-      <figure><img src="/assets/img/sizes/carton-500ml.webp" alt="500 ml gable top carton" loading="lazy" width="640" height="1357"><figcaption class="mono">500 ml</figcaption></figure>
-      <figure><img src="/assets/img/sizes/carton-750ml.webp" alt="750 ml gable top carton" loading="lazy" width="523" height="1320"><figcaption class="mono">750 ml</figcaption></figure>
-      <figure><img src="/assets/img/sizes/carton-1000ml.webp" alt="1 litre gable top carton" loading="lazy" width="650" height="1663"><figcaption class="mono">1 litre</figcaption></figure>
+      <figure><img src="/assets/img/sizes/carton-250ml.webp" srcset="/assets/img/sizes/carton-250ml.webp 480w, /assets/img/sizes/carton-250ml.webp 500w" sizes="(max-width: 800px) 40vw, 400px" alt="250 ml gable top carton" loading="lazy" width="500" height="787"><figcaption class="mono">250 ml</figcaption></figure>
+      <figure><img src="/assets/img/sizes/carton-330ml.webp" srcset="/assets/img/sizes/carton-330ml.webp 480w, /assets/img/sizes/carton-330ml.webp 510w" sizes="(max-width: 800px) 40vw, 400px" alt="330 ml gable top carton" loading="lazy" width="510" height="933"><figcaption class="mono">330 ml</figcaption></figure>
+      <figure><img src="/assets/img/sizes/carton-500ml.webp" srcset="/assets/img/sizes/carton-500ml.webp 480w, /assets/img/sizes/carton-500ml.webp 640w" sizes="(max-width: 800px) 40vw, 400px" alt="500 ml gable top carton" loading="lazy" width="640" height="1357"><figcaption class="mono">500 ml</figcaption></figure>
+      <figure><img src="/assets/img/sizes/carton-750ml.webp" srcset="/assets/img/sizes/carton-750ml.webp 480w, /assets/img/sizes/carton-750ml.webp 523w" sizes="(max-width: 800px) 40vw, 400px" alt="750 ml gable top carton" loading="lazy" width="523" height="1320"><figcaption class="mono">750 ml</figcaption></figure>
+      <figure><img src="/assets/img/sizes/carton-1000ml.webp" srcset="/assets/img/sizes/carton-1000ml.webp 480w, /assets/img/sizes/carton-1000ml.webp 650w" sizes="(max-width: 800px) 40vw, 400px" alt="1 litre gable top carton" loading="lazy" width="650" height="1663"><figcaption class="mono">1 litre</figcaption></figure>
     </div>
   </section>
 
   <section class="cap" aria-labelledby="cap-title">
     <div class="cap__media" data-cap>
-      <img class="cap__big" src="/assets/img/campaign/carton-cap-closeup.webp" width="508" height="347" alt="Close-up of the white screw cap on a gable top carton" loading="lazy">
-      <img class="cap__float" src="/assets/img/brand/carton-cap-three-quarter.png" width="526" height="524" alt="A white gable top carton roof and cap seen at an angle" loading="lazy">
+      <img class="cap__big" src="/assets/img/campaign/carton-cap-closeup.webp" srcset="/assets/img/campaign/carton-cap-closeup.webp 480w, /assets/img/campaign/carton-cap-closeup.webp 508w" sizes="(max-width: 800px) 40vw, 400px" width="508" height="347" alt="Close-up of the white screw cap on a gable top carton" loading="lazy">
+      <img class="cap__float" src="/assets/img/brand/carton-cap-three-quarter.webp" srcset="/assets/img/brand/carton-cap-three-quarter.webp 480w, /assets/img/brand/carton-cap-three-quarter.webp 526w" sizes="(max-width: 800px) 40vw, 400px" width="526" height="524" alt="A white gable top carton roof and cap seen at an angle" loading="lazy">
     </div>
     <div class="cap__copy">
       <p class="eyebrow">The closure</p>
@@ -443,7 +438,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/js/config.js?v=c16e1e9e2e" defer></script>
-<script src="/assets/js/main.js?v=c16e1e9e2e" defer></script>
+<script src="/assets/js/config.js?v=0bea8cf0bb" defer></script>
+<script src="/assets/js/main.js?v=0bea8cf0bb" defer></script>
 </body>
 </html>
