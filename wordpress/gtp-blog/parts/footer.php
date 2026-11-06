@@ -22,6 +22,24 @@
       <a href="/get-a-quote/">Get a quote</a>
     </div>
     <div>
+      <h2 class="foot__h">Branded water for</h2>
+      <a href="/wedding-water/">Weddings</a>
+      <a href="/hotel-water/">Hotels</a>
+      <a href="/restaurant-water/">Restaurants</a>
+      <a href="/cafe-water/">Cafes</a>
+      <a href="/corporate-water/">Offices and events</a>
+      <a href="/private-label-water/">Private label water</a>
+    </div>
+    <div>
+      <h2 class="foot__h">Where we supply</h2>
+      <a href="/white-label-water-bottles-in-delhi-build-your-own-brand-easily/">Delhi</a>
+      <a href="/white-label-water-bottles-in-kerala-custom-branding-private-label-packaging/">Kerala</a>
+      <a href="/best-private-label-bottled-water-manufacturer-in-karnataka-for-growing-brands/">Bengaluru</a>
+      <a href="/water-supplier-goa/">Goa</a>
+      <a href="/water-supplier-hyderabad/">Hyderabad</a>
+      <a href="/white-labeling-services/#cities">All locations</a>
+    </div>
+    <div>
       <h2 class="foot__h">Learn</h2>
       <a href="/faq/">Gable top carton FAQ</a>
       <a href="/sustainability/">Sustainability</a>

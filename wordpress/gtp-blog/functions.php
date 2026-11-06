@@ -6,9 +6,10 @@
  */
 if (!defined('ABSPATH')) exit;
 
-const GTP_BLOG_VER = '1.0.3';
+const GTP_BLOG_VER = '1.0.4';
 
 require_once __DIR__ . '/inc/lead-endpoint.php';
+require_once __DIR__ . '/inc/city-posts.php';
 
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');

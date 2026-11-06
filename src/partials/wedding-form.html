@@ -1,0 +1,82 @@
+<form class="lead" data-lead data-gf="wedding" action="#" method="post" novalidate>
+  <div class="lead__progress" aria-hidden="true"><i></i></div>
+  <p class="lead__stepno mono" aria-live="polite">Step <b data-stepno>1</b> of 3</p>
+  <input type="hidden" name="product" value="water">
+  <input type="hidden" name="service" value="Wedding water">
+
+  <fieldset class="lead__step is-on" data-step>
+    <legend>What do you need?</legend>
+    <label class="field"><span class="field__label">Carton size *</span>
+      <select name="size" required>
+        <option value="">Choose a size</option>
+        <option value="250ml">250 ml</option>
+        <option value="330ml">330 ml</option>
+        <option value="500ml">500 ml</option>
+      </select>
+      <em class="field__err">Please choose a size</em></label>
+    <label class="field"><span class="field__label">Approximate quantity *</span>
+      <select name="quantity" required>
+        <option value="">Choose a range</option>
+        <option value="5,000–10,000 Units">5,000 to 10,000 cartons</option>
+        <option value="10,001–20,000 Units">10,001 to 20,000 cartons</option>
+        <option value="20,001–50,000 Units">20,001 to 50,000 cartons</option>
+        <option value="50,000+ Units">Over 50,000 cartons</option>
+      </select>
+      <em class="field__err">Please choose a quantity</em></label>
+    <label class="field"><span class="field__label">Custom printing with your wedding design? *</span>
+      <select name="printing" required>
+        <option value="">Choose one</option>
+        <option>Yes</option>
+        <option>No</option>
+        <option>Need Design Assistance</option>
+      </select>
+      <em class="field__err">Please choose one</em></label>
+  </fieldset>
+
+  <fieldset class="lead__step" data-step>
+    <legend>Where and when?</legend>
+    <label class="field"><span class="field__label">Delivery location *</span>
+      <select name="location" required>
+        <option value="">Choose a city</option>
+        <option>Delhi</option><option>Mumbai</option><option>Pune</option><option>Hyderabad</option><option>Udaipur</option><option>Goa</option><option>Jaipur</option><option>Chennai</option><option>Bengaluru</option><option>Ahmedabad</option><option>Vadodara</option><option>Chandigarh</option><option>Amritsar</option><option>Ludhiana</option>
+      </select>
+      <em class="field__err">Please choose a city</em></label>
+    <label class="field"><span class="field__label">When is the wedding? *</span>
+      <input type="text" name="date" required placeholder="For example, 14 February 2027" maxlength="60">
+      <em class="field__err">Please tell us the date</em></label>
+    <label class="field"><span class="field__label">Any special requirements?</span>
+      <textarea name="message" rows="3" placeholder="Number of events, theme, another city..."></textarea></label>
+  </fieldset>
+
+  <fieldset class="lead__step" data-step>
+    <legend>Where should we send pricing?</legend>
+    <div class="fields2">
+      <label class="field"><span class="field__label">Your name *</span>
+        <input type="text" name="name" autocomplete="name" required>
+        <em class="field__err">Please tell us your name</em></label>
+      <label class="field"><span class="field__label">Email *</span>
+        <input type="email" name="email" autocomplete="email" required inputmode="email">
+        <em class="field__err">Please enter a valid email</em></label>
+      <label class="field"><span class="field__label">Phone / WhatsApp *</span>
+        <input type="tel" name="phone" autocomplete="tel" required inputmode="tel" pattern="[\d+ \(\)\-]{8,}">
+        <em class="field__err">Please enter a number we can reach you on</em></label>
+    </div>
+    <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="lead__legal">We use these details only to reply to your enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+  </fieldset>
+
+  <div class="lead__nav">
+    <button class="btn btn--ghost" type="button" data-back hidden><span>Back</span></button>
+    <button class="btn" type="button" data-next><span>Continue</span></button>
+    <button class="btn" type="submit" data-submit hidden><span>Send my enquiry</span></button>
+  </div>
+
+  <div class="lead__done" data-done hidden tabindex="-1">
+    <p class="lead__doneh">Enquiry received.</p>
+    <p data-done-msg>Our team will get back to you with pricing and design samples.</p>
+    <div class="lead__donebtns" data-done-fallback hidden>
+      <a class="btn" data-mailto href="#"><span>Send by email</span></a>
+      <a class="btn btn--ghost" data-whatsapp href="#" rel="noopener"><span>Send on WhatsApp</span></a>
+    </div>
+  </div>
+</form>

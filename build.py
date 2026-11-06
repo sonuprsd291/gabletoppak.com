@@ -9,6 +9,7 @@ site/                 output. site/assets is hand-maintained; HTML + SEO files a
 import html, json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 from applications import APPLICATIONS, render_application
+from landing import all_entries, render_landing
 from build_wp import asset_version
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -196,6 +197,8 @@ def main():
         pages.append((json.loads(m.group(1)), raw[m.end():]))
     for app in APPLICATIONS:
         pages.append(render_application(app))
+    for entry in all_entries():
+        pages.append(render_landing(entry))
 
     urls = []
     for page, body in pages:
