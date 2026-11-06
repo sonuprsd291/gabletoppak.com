@@ -211,7 +211,7 @@ def render_application(a):
   </div>
 </section>
 
-<div class="after" style="--accent:{a['flood']}">
+<div class="after" style="--accent:{a['flood2'] if a['ink'] == '#ffffff' else '#0b0d0c'}">
   <section class="qa" aria-labelledby="qa-title">
     <h2 id="qa-title" data-split>{a['answer_q']}</h2>
     <p class="answer answer--lg" data-reveal>{a['answer']}</p>
@@ -222,7 +222,7 @@ def render_application(a):
     <div class="range__grid range__grid--{len(a['range'])}" data-reveal-group>{range_html}</div>
   </section>
 
-  <section class="steps" aria-labelledby="steps-title" style="--c:{a['flood']};--t:{a['ink']}">
+  <section class="steps" aria-labelledby="steps-title" style="--c:{a['flood2'] if a['ink'] == '#ffffff' else a['flood']};--t:{a['ink']}">
     <h2 id="steps-title" data-split>{a['steps_title']}</h2>
     <ol class="steps__list" data-reveal-group>{steps_html}</ol>
   </section>
@@ -237,7 +237,7 @@ def render_application(a):
     <p class="impact__t" data-reveal>{txt} <cite><a href="{href}" rel="noopener">{src}</a></cite></p>
   </section>
 
-  <section class="closing" style="--c:{a['flood']};--t:{a['ink']}">
+  <section class="closing" style="--c:{a['flood2'] if a['ink'] == '#ffffff' else a['flood']};--t:{a['ink']}">
     <h2 data-split>{a['closing']}</h2>
     <a class="btn btn--on" href="{'#order' if a.get('form') else '/get-a-quote/'}" data-magnetic><span>Talk to our team</span></a>
   </section>

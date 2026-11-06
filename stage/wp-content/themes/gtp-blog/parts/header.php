@@ -54,12 +54,15 @@
 </header>
 <div class="menu" id="menu" hidden>
   <nav aria-label="Mobile">
-    <a href="/water-in-gabletop-pak/">Water</a>
-    <a href="/dairy-in-gabletop-pak/">Dairy</a>
-    <a href="/edible-oil-in-gabletop-pak/">Edible oil</a>
-    <a href="/liquid-soap-packaging-solutions/">Liquid soap</a>
-    <a href="/other-possibilities/">Other products</a>
-    <details class="menu__group">
+    <details class="menu__group" name="menu">
+      <summary>Applications</summary>
+      <a href="/water-in-gabletop-pak/">Water</a>
+      <a href="/dairy-in-gabletop-pak/">Dairy</a>
+      <a href="/edible-oil-in-gabletop-pak/">Edible oil</a>
+      <a href="/liquid-soap-packaging-solutions/">Liquid soap</a>
+      <a href="/other-possibilities/">Other products</a>
+    </details>
+    <details class="menu__group" name="menu">
       <summary>Branded water</summary>
       <a href="/wedding-water/">Weddings</a>
       <a href="/hotel-water/">Hotels and resorts</a>
@@ -67,8 +70,9 @@
       <a href="/cafe-water/">Cafes</a>
       <a href="/corporate-water/">Offices and events</a>
       <a href="/private-label-water/">Private label brands</a>
+    
     </details>
-    <details class="menu__group">
+    <details class="menu__group" name="menu">
       <summary>Locations</summary>
       <a href="/white-label-water-bottles-in-delhi-build-your-own-brand-easily/">Delhi</a>
       <a href="/white-label-water-bottles-in-kerala-custom-branding-private-label-packaging/">Kerala</a>
@@ -83,14 +87,20 @@
       <a href="/water-supplier-indore/">Indore</a>
       <a href="/water-supplier-gujarat/">Gujarat</a>
       <a href="/water-supplier-himachal-pradesh/">Himachal Pradesh</a>
+    
     </details>
-    <a href="/white-labeling-services/">White label</a>
-    <a href="/free-water-campaign/">Free water ads</a>
-    <a href="/sustainability/">Sustainability</a>
-    <a href="/faq/">FAQ</a>
-    <a href="/blog/">Blog</a>
-    <a href="/contact/">Contact</a>
+    <a class="menu__main" href="/white-labeling-services/">White label</a>
+    <a class="menu__main" href="/free-water-campaign/">Free water ads</a>
+    <div class="menu__small">
+      <a href="/sustainability/">Sustainability</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact/">Contact</a>
+    </div>
   </nav>
-  <a class="btn" href="/get-a-quote/"><span>Get a quote</span></a>
+  <div class="menu__foot">
+    <a class="btn" href="/get-a-quote/"><span>Get a quote</span></a>
+    <a class="btn btn--ghost" href="https://wa.me/919311105047" rel="noopener"><span>WhatsApp</span></a>
+  </div>
 </div>
 

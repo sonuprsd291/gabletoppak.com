@@ -29,12 +29,31 @@
     d.addEventListener('click', e => { if (!drops.some(x => x.contains(e.target))) closeDrops(); });
     d.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrops(); });
   }
+  // Phone bar: appears after the first screen, and steps aside for forms and the footer, which offer the same actions.
+  const mbar = $('[data-mbar]');
+  let mbarBlocked = false;
+  if (mbar) {
+    if ($('#order')) $('[data-mbar-quote]', mbar).href = '#order';
+    const seen = new Set();
+    new IntersectionObserver(es => {
+      es.forEach(e => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      mbarBlocked = seen.size > 0;
+      mbar.classList.toggle('is-on', scrollY > innerHeight * 0.7 && !mbarBlocked);
+    }).observe($('.foot') || d.body);
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      mbarBlocked = seen.size > 0;
+      mbar.classList.toggle('is-on', scrollY > innerHeight * 0.7 && !mbarBlocked);
+    });
+    $$('[data-lead]').forEach(f => io.observe(f));
+  }
   let lastY = 0;
   const onScrollNav = y => {
     if (!nav) return;
     // white nav text needs its dark backing as soon as we leave the top: the 3D section passes over cream and yellow
     nav.classList.toggle('is-solid', y > 60);
-    if (y > lastY + 6 && y > 200 && !(drop && drop.matches(':hover'))) nav.classList.add('is-hidden');
+    if (mbar) mbar.classList.toggle('is-on', y > innerHeight * 0.7 && !mbarBlocked);
+    if (y > lastY + 6 && y > 200 && !drops.some(x => x.matches(':hover'))) nav.classList.add('is-hidden');
     else if (y < lastY - 6) nav.classList.remove('is-hidden');
     lastY = y;
   };
