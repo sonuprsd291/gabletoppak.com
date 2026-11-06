@@ -37,7 +37,7 @@ function gtp_lead_form($key) {
 function gtp_lead_input($form, $values) {
     $input = [];
     $labels = [
-        'company name' => 'Company', 'carton size' => 'Size', 'monthly volume' => 'Volume', 'brand name' => 'Brand',
+        'company name' => 'Company', 'carton size' => 'Size', 'sizes' => 'Size', 'monthly volume' => 'Volume', 'brand name' => 'Brand',
         'which size are you interested in?' => 'Size', 'approximate quantity required?' => 'Quantity',
         'do you need custom printing with your wedding design?' => 'Printing', 'delivery location' => 'Location', 'when is the wedding?' => 'Date',
     ];
@@ -69,6 +69,8 @@ function gtp_lead_input($form, $values) {
         $lines = [];
         // The wedding form asks its own questions, so the page's fixed product and service add nothing there.
         $skip = empty($used['Location']) ? [] : ['Product', 'Service'];
+        // Quantity and Volume hold the same answer, so a form with a Quantity field does not repeat it.
+        if (!empty($used['Quantity'])) $skip[] = 'Volume';
         foreach (array_diff(['Company', 'Product', 'Size', 'Quantity', 'Printing', 'Location', 'Date', 'Volume', 'Brand', 'Service'], $skip) as $key) {
             if (empty($used[$key]) && ($values[$key] ?? '') !== '') $lines[] = $key . ': ' . $values[$key];
         }
@@ -122,7 +124,7 @@ function gtp_lead_submit(WP_REST_Request $request) {
         'Brand'   => $text('brand'),
         'Service' => $text('service'),
         'Message' => $text('message'),
-        'Quantity' => $text('quantity'),
+        'Quantity' => $text('quantity') !== '' ? $text('quantity') : $text('volume'),
         'Printing' => $text('printing'),
         'Location' => $text('location'),
         'Date'    => $text('date'),
