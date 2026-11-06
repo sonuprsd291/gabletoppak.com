@@ -398,7 +398,8 @@ async function initHome(canvas) {
 
     /* ring + app poses */
     const R = mobile ? Math.min(stage.viewW * 0.62, 3.4) : Math.min(stage.viewW * 0.43, 5.2);
-    const ringScale = mobile ? 0.56 : hBox.scale;
+    // Every screen shape: fit the ring into the clear band under the headline, so cartons never cover the words.
+    const ringScale = mobile ? Math.min(0.56, hBox.scale) : hBox.scale;
     let front = null, frontZ = -Infinity;
     cartons.forEach((c, i) => {
       const th = (i / cartons.length) * Math.PI * 2 + ringAngle + Math.PI * 0.65;
@@ -406,7 +407,7 @@ async function initHome(canvas) {
       const intro = sstep(i * 0.035, 0.55 + i * 0.035, S.intro);
       const rx = sn * R * (1 + S.ring * 0.9);
       const rz = cs * R - R + 1.2 - S.ring * 1.2;
-      const ry = (mobile ? 0.1 : hBox.cy) + Math.sin(t * 0.55 + i * 1.7) * 0.12 - (1 - intro) * 7 + (S.my * -0.08);
+      const ry = hBox.cy + Math.sin(t * 0.55 + i * 1.7) * 0.12 - (1 - intro) * 7 + (S.my * -0.08);
       let px = rx, py = ry, pz = rz, sc = ringScale * (hovered === c ? 1.1 : 1);
       let rotY = th * 0.5 - 0.52 + Math.sin(t * 0.35 + i) * 0.2 + (1 - intro) * 3;
       let rotX = Math.sin(t * 0.3 + i * 2.1) * 0.05 + 0.06, rotZ = Math.sin(t * 0.42 + i * 1.3) * 0.09;
