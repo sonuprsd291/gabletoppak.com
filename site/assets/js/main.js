@@ -300,19 +300,31 @@
 
   /* ---------- Click + configurator events for GTM (WhatsApp, phone, email, mock-up) ---------- */
   function initTrackingEvents() {
-    const push = o => (window.dataLayer = window.dataLayer || []).push(o);
+    // Every event goes to GTM (dataLayer) and to GA4, which is loaded directly rather than through GTM.
+    const track = (event, params) => {
+      (window.dataLayer = window.dataLayer || []).push(Object.assign({ event }, params));
+      if (window.gtag) window.gtag('event', event, params);
+    };
+    window.GTP.track = track;
     d.addEventListener('click', e => {
       const a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
       const h = a.getAttribute('href');
-      if (/wa\.me|api\.whatsapp\.com/.test(h)) push({ event: 'whatsapp_click', link_url: h, page: location.pathname });
-      else if (/^tel:/.test(h)) push({ event: 'phone_click', link_url: h, page: location.pathname });
-      else if (/^mailto:/.test(h)) push({ event: 'email_click', link_url: h, page: location.pathname });
+      if (/wa\.me|api\.whatsapp\.com/.test(h)) track('whatsapp_click', { link_url: h, page: location.pathname });
+      else if (/^tel:/.test(h)) track('phone_click', { link_url: h, page: location.pathname });
+      else if (/^mailto:/.test(h)) track('email_click', { link_url: h, page: location.pathname });
     });
+    // The lead counts only here, after the server accepted it. Same event_id as the CRM's Conversions API event, so Meta
+    // counts it once. Removed once sent, so a refresh or a return visit does not count again.
+    if ($('[data-thanks-page]')) {
+      let lead = null;
+      try { lead = JSON.parse(sessionStorage.getItem('gtp-lead')); sessionStorage.removeItem('gtp-lead'); } catch (e) {}
+      if (lead && lead.event_id) track('generate_lead', lead);
+    }
     const conf = $('[data-configurator]');
     if (conf) {
       let used = false;
-      const once = () => { if (used) return; used = true; push({ event: 'configurator_used', page: location.pathname }); };
+      const once = () => { if (used) return; used = true; track('configurator_used', { page: location.pathname }); };
       conf.addEventListener('input', once);
       conf.addEventListener('click', e => { if (e.target.closest('button, input, label')) once(); });
     }
@@ -378,13 +390,11 @@
         if (T) Object.assign(data, T.get(), { event_id: T.eventId() });
         else data.event_id = 'lead_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
         data.form_name = 'Quote form: ' + location.pathname;
-        // Same event_id goes to the Meta Pixel (via GTM) and the CRM's Conversions API event, so Meta counts it once
-        (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', event_id: data.event_id, lead_product: data.product, lead_service: data.service, lead_size: data.size, lead_volume: data.volume });
 
         const text = [
           'New enquiry from gabletoppak.com', '',
           `Name: ${data.name}`, `Company: ${data.company || '-'}`, `Email: ${data.email}`, `Phone: ${data.phone}`,
-          `Product: ${data.product}`, `Size: ${String(data.size).replace(/\s*ml$/, '')} ml`, `Monthly volume: ${data.volume || '-'}`, `Brand: ${data.brand || '-'}`, `Service: ${data.service}`, `Notes: ${data.message || '-'}`,, ...[['Quantity', data.quantity], ['Printing', data.printing], ['Location', data.location], ['Date', data.date]].filter(x => x[1]).map(x => x.join(': '))
+          `Product: ${data.product}`, `Size: ${String(data.size).replace(/\s*ml$/, '')} ml`, `Monthly volume: ${data.volume || '-'}`, `Brand: ${data.brand || '-'}`, `Service: ${data.service}`, `Notes: ${data.message || '-'}`, ...[['Quantity', data.quantity], ['Printing', data.printing], ['Location', data.location], ['Date', data.date]].filter(x => x[1]).map(x => x.join(': '))
         ].join('\n');
         const finish = sent => {
           $$('.lead__step, .lead__nav, .lead__progress, .lead__stepno', form).forEach(x => { x.style.display = 'none'; });
@@ -396,7 +406,12 @@
             $('[data-mailto]', fb).href = `mailto:sales@gabletoppak.com?subject=${encodeURIComponent('Quote request: ' + (data.brand || data.company || data.name))}&body=${encodeURIComponent(text)}`;
             $('[data-whatsapp]', fb).href = `https://wa.me/919311105047?text=${encodeURIComponent(text)}`;
             fb.hidden = false;
-          } else if (form.dataset.thanks) { location.href = form.dataset.thanks; return; }
+          } else {
+            const lead = { event_id: data.event_id, lead_product: data.product, lead_service: data.service, lead_size: data.size, lead_volume: data.volume || data.quantity, lead_page: data.page };
+            try { sessionStorage.setItem('gtp-lead', JSON.stringify(lead)); } catch (e) { if (window.GTP.track) window.GTP.track('generate_lead', lead); }
+            location.href = form.dataset.thanks || '/thank-you/';
+            return;
+          }
           done.focus();
           if (window.ScrollTrigger) ScrollTrigger.refresh();
         };
