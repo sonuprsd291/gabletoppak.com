@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-100-900.woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/fonts.css?v=62b6bbcd77">
-<link rel="stylesheet" href="/assets/css/site.css?v=62b6bbcd77">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=8a8552310e">
+<link rel="stylesheet" href="/assets/css/site.css?v=8a8552310e">
 <script>
 (function(){var d=document.documentElement,c='js';
 var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -95,12 +95,15 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 </header>
 <div class="menu" id="menu" hidden>
   <nav aria-label="Mobile">
-    <a href="/water-in-gabletop-pak/">Water</a>
-    <a href="/dairy-in-gabletop-pak/">Dairy</a>
-    <a href="/edible-oil-in-gabletop-pak/">Edible oil</a>
-    <a href="/liquid-soap-packaging-solutions/">Liquid soap</a>
-    <a href="/other-possibilities/">Other products</a>
-    <details class="menu__group">
+    <details class="menu__group" name="menu">
+      <summary>Applications</summary>
+      <a href="/water-in-gabletop-pak/">Water</a>
+      <a href="/dairy-in-gabletop-pak/">Dairy</a>
+      <a href="/edible-oil-in-gabletop-pak/">Edible oil</a>
+      <a href="/liquid-soap-packaging-solutions/">Liquid soap</a>
+      <a href="/other-possibilities/">Other products</a>
+    </details>
+    <details class="menu__group" name="menu">
       <summary>Branded water</summary>
       <a href="/wedding-water/">Weddings</a>
       <a href="/hotel-water/">Hotels and resorts</a>
@@ -108,8 +111,9 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
       <a href="/cafe-water/">Cafes</a>
       <a href="/corporate-water/">Offices and events</a>
       <a href="/private-label-water/">Private label brands</a>
+    
     </details>
-    <details class="menu__group">
+    <details class="menu__group" name="menu">
       <summary>Locations</summary>
       <a href="/white-label-water-bottles-in-delhi-build-your-own-brand-easily/">Delhi</a>
       <a href="/white-label-water-bottles-in-kerala-custom-branding-private-label-packaging/">Kerala</a>
@@ -124,15 +128,21 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
       <a href="/water-supplier-indore/">Indore</a>
       <a href="/water-supplier-gujarat/">Gujarat</a>
       <a href="/water-supplier-himachal-pradesh/">Himachal Pradesh</a>
+    
     </details>
-    <a href="/white-labeling-services/">White label</a>
-    <a href="/free-water-campaign/">Free water ads</a>
-    <a href="/sustainability/">Sustainability</a>
-    <a href="/faq/">FAQ</a>
-    <a href="/blog/">Blog</a>
-    <a href="/contact/">Contact</a>
+    <a class="menu__main" href="/white-labeling-services/">White label</a>
+    <a class="menu__main" href="/free-water-campaign/">Free water ads</a>
+    <div class="menu__small">
+      <a href="/sustainability/">Sustainability</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact/">Contact</a>
+    </div>
   </nav>
-  <a class="btn" href="/get-a-quote/"><span>Get a quote</span></a>
+  <div class="menu__foot">
+    <a class="btn" href="/get-a-quote/"><span>Get a quote</span></a>
+    <a class="btn btn--ghost" href="https://wa.me/919311105047" rel="noopener"><span>WhatsApp</span></a>
+  </div>
 </div>
 
 <main id="main">
@@ -155,7 +165,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
   </div>
 </section>
 
-<div class="after" style="--accent:#b91c1c">
+<div class="after" style="--accent:#931616">
   <section class="qa" aria-labelledby="qa-title">
     <h2 id="qa-title" data-split>How do I order custom branded water in Indore?</h2>
     <p class="answer answer--lg" data-reveal>To order custom branded water in Indore, send us your logo, carton size and expected quantity. Gable Top Pak prints your design on all four sides of a paper carton, fills it with natural mineral, packaged drinking or alkaline water, and delivers it to you. First delivery typically takes 3 to 5 weeks from artwork approval.</p>
@@ -163,10 +173,10 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 
   <section class="range" aria-labelledby="range-title">
     <h2 id="range-title" data-split>Who orders branded water in Indore</h2>
-    <div class="range__grid range__grid--1" data-reveal-group><article class="rcard" style="--c:#0e9fd8"><div class="rcard__img"><img src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" srcset="/assets/img/cartons/m/aqua-veda-packaged-drinking-water-carton.webp 480w, /assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp 700w" sizes="(max-width: 800px) 40vw, 400px" alt="Packaged drinking water in a printed gable top carton" loading="lazy" width="700" height="1540"></div><h3>Corporate water</h3><p>Company logo water for offices, conferences and client gifting in Indore.</p></article></div>
+    <div class="range__grid range__grid--3" data-reveal-group><article class="rcard" style="--c:#0e9fd8"><div class="rcard__img"><img src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" srcset="/assets/img/cartons/m/aqua-veda-packaged-drinking-water-carton.webp 480w, /assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp 700w" sizes="(max-width: 800px) 40vw, 400px" alt="Packaged drinking water in a printed gable top carton" loading="lazy" width="700" height="1540"></div><h3>Restaurant water</h3><p>Your own water at the table, with a QR code that links to your menu, for Indore restaurants.</p></article><article class="rcard" style="--c:#4f9fd4"><div class="rcard__img"><img src="/assets/img/cartons/nice-water-natural-mineral-water-carton.webp" srcset="/assets/img/cartons/m/nice-water-natural-mineral-water-carton.webp 480w, /assets/img/cartons/nice-water-natural-mineral-water-carton.webp 700w" sizes="(max-width: 800px) 40vw, 400px" alt="Natural mineral water in a printed gable top carton" loading="lazy" width="700" height="1540"></div><h3>Cafe water</h3><p>A grab-and-go carton in your cafe's colours, on counters across Indore.</p></article><article class="rcard" style="--c:#2c2433"><div class="rcard__img"><img src="/assets/img/cartons/klyn-naturally-alkaline-water-carton.webp" srcset="/assets/img/cartons/m/klyn-naturally-alkaline-water-carton.webp 480w, /assets/img/cartons/klyn-naturally-alkaline-water-carton.webp 700w" sizes="(max-width: 800px) 40vw, 400px" alt="Alkaline water in a printed gable top carton" loading="lazy" width="700" height="1540"></div><h3>Corporate water</h3><p>Company logo water for offices, conferences and client gifting in Indore.</p></article></div>
   </section>
 
-  <section class="steps" aria-labelledby="steps-title" style="--c:#b91c1c;--t:#ffffff">
+  <section class="steps" aria-labelledby="steps-title" style="--c:#931616;--t:#ffffff">
     <h2 id="steps-title" data-split>How it works</h2>
     <ol class="steps__list" data-reveal-group><li><span class="mono">01</span><h3>Consult</h3><p>Tell us about your business in Indore, the carton size you need and your expected volume.</p></li><li><span class="mono">02</span><h3>Design</h3><p>Send your logo or work with our design team. All four sides of the carton are printable.</p></li><li><span class="mono">03</span><h3>Deliver</h3><p>We fill, check and deliver. Our closest plant for mineral or drinking water is in Maharashtra, and the final choice depends on your order.</p></li></ol>
   </section>
@@ -182,7 +192,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
   </section>
   <section class="relinks" aria-labelledby="city-uses">
     <h2 id="city-uses" data-split>Branded water solutions in Indore</h2>
-    <div class="relinks__grid" data-reveal-group><a class="relink" href="/corporate-water/"><span>Corporate water in Indore</span></a><a class="relink" href="/white-labeling-services/"><span>White label water bottles</span></a></div>
+    <div class="relinks__grid" data-reveal-group><a class="relink" href="/restaurant-water/"><span>Restaurant water in Indore</span></a><a class="relink" href="/cafe-water/"><span>Cafe water in Indore</span></a><a class="relink" href="/corporate-water/"><span>Corporate water in Indore</span></a><a class="relink" href="/white-labeling-services/"><span>White label water bottles</span></a></div>
   </section>
   <section class="relinks" aria-labelledby="more-cities">
     <h2 id="more-cities" data-split>Other places we supply</h2>
@@ -193,7 +203,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
     <p class="impact__t" data-reveal>India emits about 9.3 million tonnes of plastic pollution a year, around a fifth of the global total. <cite><a href="https://www.nature.com/articles/s41586-024-07758-6" rel="noopener">Cottom et al., Nature, 2024</a></cite></p>
   </section>
 
-  <section class="closing" style="--c:#b91c1c;--t:#ffffff">
+  <section class="closing" style="--c:#931616;--t:#ffffff">
     <h2 data-split>Put your brand <em>on the water in Indore.</em></h2>
     <a class="btn btn--on" href="/get-a-quote/" data-magnetic><span>Talk to our team</span></a>
   </section>
@@ -275,12 +285,16 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
     <p><a href="/privacy-policy/">Privacy policy</a> <a href="https://www.instagram.com/gabletoppak/" rel="noopener">Instagram</a> <a href="https://www.linkedin.com/company/gabletop-pak/" rel="noopener">LinkedIn</a></p>
   </div>
 </footer>
+<div class="mbar" data-mbar>
+  <a class="btn" href="/get-a-quote/" data-mbar-quote><span>Get a quote</span></a>
+  <a class="btn btn--ghost" href="https://wa.me/919311105047" rel="noopener"><span>WhatsApp</span></a>
+</div>
 
 <div class="cursor" aria-hidden="true"><span class="cursor__label">Drag</span></div>
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/js/config.js?v=62b6bbcd77" defer></script>
-<script src="/assets/js/main.js?v=62b6bbcd77" defer></script>
+<script src="/assets/js/config.js?v=8a8552310e" defer></script>
+<script src="/assets/js/main.js?v=8a8552310e" defer></script>
 </body>
 </html>

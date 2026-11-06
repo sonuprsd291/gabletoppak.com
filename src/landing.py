@@ -380,7 +380,7 @@ def use_case_entry(u):
 
 def city_entry(c):
     name = c["city"]
-    uses = [USE_LINK[k] for k in c["uses"] if k in USE_LINK]
+    uses = [USE_LINK[k.rstrip("s")] for k in c["uses"]]  # a wrong key must fail the build, not empty the page
     use_links = [(f"{u['nav']} in {name}", u["slug"]) for u in uses]
     cards_art = [DRINKING, MINERAL, ALKALINE]
     extra = (
