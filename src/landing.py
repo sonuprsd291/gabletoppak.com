@@ -86,7 +86,7 @@ USE_CASES = [
     {
         "slug": "/restaurant-water/", "key": "restaurants", "nav": "Restaurant water",
         "title": "Custom Branded Water Bottles for Restaurants | Gable Top Pak",
-        "desc": "Serve your own branded water in eco-friendly paper cartons. Private label water for restaurants, with your logo and menu QR on four sides. Get a quote today.",
+        "desc": "Custom branded water bottles for restaurants, in paper cartons with your logo and menu QR on four sides. Private label water, filled and delivered. Get a quote.",
         "name": "Restaurant water", "crumb": "Restaurant water", "word": "Dining",
         "flood": "#c2410c", "flood2": "#9a3412",
         "kicker": "Use case / Restaurants", "h1": "Custom branded water bottles for restaurants",
@@ -99,7 +99,7 @@ USE_CASES = [
             card("Delivery and takeaway", "Add a carton to big orders, so your brand stays in the customer's hand after the meal.", MINERAL),
             card("Multi-outlet chains", "One consistent design across every branch, or a special print for each location.", ALKALINE),
         ],
-        "steps_title": "What your own water carton can do",
+        "steps_title": "Restaurant water branding: what your carton can do",
         "steps": [
             ("Put your menu on the table", "Print a QR code that links to your menu, reservations, delivery app or loyalty programme."),
             ("Make the table look like you", "Four printable sides, in your brand colours, instead of another company's logo on the table."),
@@ -401,7 +401,7 @@ def city_entry(c):
         "kicker": f"Supply / {name}", "h1": f"Custom water supplier in {name}", "lede": c["hook"],
         "answer_q": f"How do I order custom branded water in {name}?",
         "answer": f"To order custom branded water in {name}, send us your logo, carton size and expected quantity. Gable Top Pak prints your design on all four sides of a paper carton, fills it with natural mineral, packaged drinking or alkaline water, and delivers it to you. First delivery typically takes 3 to 5 weeks from artwork approval.",
-        "range_title": f"Who orders branded water in {name}",
+        "range_title": f"Who orders branded water bottles in {name}",
         "range": [card(f"{u['nav']}", f"{_use_line(u, name)}", cards_art[i % 3]) for i, u in enumerate(uses)],
         "steps_title": "How it works",
         "steps": [
