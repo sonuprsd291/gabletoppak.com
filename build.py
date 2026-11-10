@@ -17,7 +17,7 @@ SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 BASE = "https://gabletoppak.com"
 MODIFIED = "2026-10-31"
 OG = BASE + "/assets/img/og-gable-top-pak.jpg"
-LOGO = BASE + "/assets/img/logo/gable-top-pak-logo-white.png"
+LOGO = BASE + "/assets/img/logo/gable-top-pak-logo-registered-white.png"
 
 ORG = {
     "@type": "Organization", "@id": BASE + "/#org",
