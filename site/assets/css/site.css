@@ -689,6 +689,6 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 .mega .mega__main span { max-width: 15em; font-size: 14px; }
 .mega .mega__main em { position: absolute; left: 16px; top: 14px; font-family: var(--mono); font-style: normal; font-size: 12px; letter-spacing: .04em; padding: 4px 9px; border-radius: 999px; background: var(--lime); color: var(--ink); }
 .mega--uses { grid-template-columns: repeat(6, 1fr); }
-.mega--uses img { height: 168px; right: 8px; top: 12px; }
+.mega--uses img { height: 210px; right: 0; top: 2px; }
 .mega--uses b { font-size: 26px; }
 .mega--list { grid-template-columns: repeat(auto-fill, 196px); justify-content: center; }

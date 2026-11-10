@@ -18,6 +18,13 @@ const SKUS = {
   sesame:   { file: 'sesamoir-sesame-oil-carton.webp', W: 725, H: 1545, x0: 55, y0: 29, top: '#f1f1f1', name: 'Sesamoir', kind: 'Sesame oil' },
   lemon:    { file: 'lemongrass-oil-carton.webp', W: 725, H: 1532, x0: 55, y0: 25, top: '#427842', name: 'Lemongrass Oil', kind: 'Natural oil' },
   frosh:    { file: 'frosh-liquid-soap-carton.webp', W: 704, H: 1536, x0: 42, y0: 21, top: '#ec65bc', name: 'Frosh', kind: 'Liquid soap' },
+  // Branded water examples: made-up brands, printed onto the blank carton render (scratch art in ops/carton-art)
+  wedding:  { file: 'wedding-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#7a1f3d', name: 'Aarav & Meera', kind: 'Wedding water' },
+  hotel:    { file: 'hotel-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#0f4a3e', name: 'The Palms', kind: 'Hotel water' },
+  restaurant:{ file: 'restaurant-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#a33510', name: 'Tandoor House', kind: 'Restaurant water' },
+  cafe:     { file: 'cafe-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#4a3020', name: 'Brew Bay', kind: 'Cafe water' },
+  corporate:{ file: 'corporate-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#14275f', name: 'Summit Partners', kind: 'Corporate water' },
+  mira:     { file: 'private-label-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#0b5c72', name: 'Mira Springs', kind: 'Private label water' },
   savora:   { file: 'savora-shampoo-carton.webp', W: 730, H: 1557, x0: 51, y0: 42, top: '#f1f1f1', name: 'Savora', kind: 'Shampoo' },
 };
 // Face corners relative to (x0,y0). Every render comes from one mockup, so these hold for all SKUs.

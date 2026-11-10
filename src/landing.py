@@ -375,7 +375,9 @@ def use_case_entry(u):
         + _form_section(u.get("form", ""))
         + links_section("Branded water for other businesses", others, "more-uses")
     )
-    return dict(u, ink="#ffffff", cartons="aqua,nice,klyn", image=DRINKING[0], stat=STAT, extra="", extra_html=extra)
+    sku = {"/wedding-water/": "wedding", "/hotel-water/": "hotel", "/restaurant-water/": "restaurant", "/cafe-water/": "cafe", "/corporate-water/": "corporate", "/private-label-water/": "mira"}[u["slug"]]
+    file = {"mira": "private-label"}.get(sku, sku)
+    return dict(u, ink="#ffffff", cartons=f"{sku},nice,klyn", image=f"{IMG}{file}-water-carton.webp", stat=STAT, extra="", extra_html=extra)
 
 
 def city_entry(c):
