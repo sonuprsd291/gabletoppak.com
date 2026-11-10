@@ -681,3 +681,14 @@ html:not(.js) .lead__step { display: block; margin-bottom: 28px; }
 /* Keyword line inside a brand headline: reads like the eyebrow, keeps the H1 descriptive for search */
 h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-weight: 400; font-stretch: 100%; text-transform: none; letter-spacing: .04em; line-height: 1.4; margin-bottom: 18px; opacity: .78; max-width: none; }
 .leadpage h1 .h1-kicker { margin-bottom: 12px; }
+
+/* Mega menus: water leads Applications; Branded water shows a carton per use; lists sit centred */
+.mega { grid-template-columns: 1.7fr repeat(4, 1fr); }
+.mega .mega__main img { height: 230px; right: 18px; top: 10px; }
+.mega .mega__main b { font-size: 46px; }
+.mega .mega__main span { max-width: 15em; font-size: 14px; }
+.mega .mega__main em { position: absolute; left: 16px; top: 14px; font-family: var(--mono); font-style: normal; font-size: 12px; letter-spacing: .04em; padding: 4px 9px; border-radius: 999px; background: var(--lime); color: var(--ink); }
+.mega--uses { grid-template-columns: repeat(6, 1fr); }
+.mega--uses img { height: 168px; right: 8px; top: 12px; }
+.mega--uses b { font-size: 26px; }
+.mega--list { grid-template-columns: repeat(auto-fill, 196px); justify-content: center; }
