@@ -14,6 +14,30 @@ ALKALINE = (IMG + "klyn-naturally-alkaline-water-carton.webp", "Alkaline water i
 FLAVOUR = (IMG + "orange-flavoured-water-carton.webp", "Flavoured water in a printed gable top carton", "#f28c28")
 
 
+def ex(file, alt, colour):
+    """Example branded carton (made-up brand), from ops/carton-art."""
+    return (IMG + file + "-water-carton.webp", alt, colour)
+
+
+WED_MEHENDI = ex("mehendi", "250 ml mehendi and sangeet water carton in marigold and green", "#8fae6e")
+WED_MAIN = ex("wedding", "Wedding water carton printed with the couple's monogram, names and date", "#d27a94")
+WED_WELCOME = ex("welcome", "Wedding welcome water carton with a QR code for the schedule", "#c8ad7c")
+HOTEL_ROOM = ex("hotel", "Hotel room water carton printed with the resort's name and palm artwork", "#9cc1ae")
+HOTEL_BANQUET = ex("banquet", "Banquet water carton printed with the hotel's ballroom name", "#2f6e5f")
+HOTEL_SPA = ex("spa", "Spa alkaline water carton printed with the hotel's name", "#d9cdb3")
+REST_TABLE = ex("restaurant", "Restaurant table water carton with the restaurant's name and a menu QR code", "#f0b07a")
+REST_DELIVERY = ex("delivery", "Delivery water carton with a thank-you message and a reorder QR code", "#e0703a")
+REST_CHAIN = ex("chain", "Restaurant chain water carton listing its branches", "#5c2a17")
+CAFE_COUNTER = ex("counter", "Grab-and-go cafe water carton for the counter", "#d9b48f")
+CAFE_PHOTO = ex("cafe", "Cafe water carton with the cafe's logo and Instagram handle", "#c79a74")
+CAFE_TAKEAWAY = ex("takeaway", "Takeaway cafe water carton in pastel pink with the cafe's logo", "#a87f6a")
+CORP_OFFICE = ex("corporate", "Corporate water carton with the company's logo", "#8fa3d9")
+CORP_CONF = ex("conference", "Conference water carton with the event name and an agenda QR code", "#2c4592")
+CORP_CSR = ex("csr", "Corporate gifting water carton with a partner thank-you message", "#cfd8ee")
+BRAND = ex("private-label", "Private label water carton for a new water brand", "#7cc3d3")
+USE_ART = {"/wedding-water/": WED_MAIN, "/hotel-water/": HOTEL_ROOM, "/restaurant-water/": REST_TABLE, "/cafe-water/": CAFE_PHOTO, "/corporate-water/": CORP_OFFICE, "/private-label-water/": BRAND}
+
+
 def card(title, text, art):
     return (title, text, art[0], art[1], art[2])
 
@@ -31,9 +55,9 @@ USE_CASES = [
         "answer": "Customised wedding water bottles are drinking water packs printed with the couple's names, monogram, wedding date or event design. Gable Top Pak fills the water in a paper carton instead of a plastic bottle and prints your design on all four sides, so every guest holds a keepsake that matches your wedding theme. Choose 250 ml, 330 ml or 500 ml, and tell us your delivery city, quantity and date.",
         "range_title": "Personalised water for every wedding event",
         "range": [
-            card("Mehendi and sangeet", "Small 250 ml cartons in your function's colours, easy for guests to carry between events and dances.", FLAVOUR),
-            card("Wedding ceremony and reception", "330 ml or 500 ml cartons with your names and monogram, on every table and at the welcome desk.", DRINKING),
-            card("Hotel rooms and guest hampers", "A branded welcome in each room and hamper, with a QR code that links to your schedule or wedding website.", MINERAL),
+            card("Mehendi and sangeet", "Small 250 ml cartons in your function's colours, easy for guests to carry between events and dances.", WED_MEHENDI),
+            card("Wedding ceremony and reception", "330 ml or 500 ml cartons with your names and monogram, on every table and at the welcome desk.", WED_MAIN),
+            card("Hotel rooms and guest hampers", "A branded welcome in each room and hamper, with a QR code that links to your schedule or wedding website.", WED_WELCOME),
         ],
         "steps_title": "How to order wedding water",
         "steps": [
@@ -64,9 +88,9 @@ USE_CASES = [
         "answer": "A hotel gets its own branded water through a white label supplier. Gable Top Pak sources and fills natural mineral, packaged drinking or alkaline water, prints your hotel's design on all four sides of a paper carton and delivers it. You approve the artwork and place the order. There is no plant to run, and first delivery typically takes 3 to 5 weeks from artwork approval.",
         "range_title": "Where hotels use branded water",
         "range": [
-            card("In-room welcome", "A premium 500 ml or 750 ml carton on the bedside table, with a QR code for room service or your loyalty programme.", MINERAL),
-            card("Restaurants and banquets", "Consistent water service across your outlets and events, in 330 ml or 500 ml.", DRINKING),
-            card("Spa, gym and pool", "A wellness-led alkaline option for guests, carrying your property's name beyond the room.", ALKALINE),
+            card("In-room welcome", "A premium 500 ml or 750 ml carton on the bedside table, with a QR code for room service or your loyalty programme.", HOTEL_ROOM),
+            card("Restaurants and banquets", "Consistent water service across your outlets and events, in 330 ml or 500 ml.", HOTEL_BANQUET),
+            card("Spa, gym and pool", "A wellness-led alkaline option for guests, carrying your property's name beyond the room.", HOTEL_SPA),
         ],
         "steps_title": "Why hotels switch to carton water",
         "steps": [
@@ -95,9 +119,9 @@ USE_CASES = [
         "answer": "A restaurant that serves its own branded water puts its logo on the one item nearly every table orders. With Gable Top Pak, your design and a QR code to your menu or loyalty programme go on all four sides of a paper carton. We source and fill the water and deliver it, so you can offer your own water without any bottling equipment.",
         "range_title": "Ways restaurants use branded water",
         "range": [
-            card("Table service", "A 330 ml or 500 ml carton in your colours, part of how your table looks.", DRINKING),
-            card("Delivery and takeaway", "Add a carton to big orders, so your brand stays in the customer's hand after the meal.", MINERAL),
-            card("Multi-outlet chains", "One consistent design across every branch, or a special print for each location.", ALKALINE),
+            card("Table service", "A 330 ml or 500 ml carton in your colours, part of how your table looks.", REST_TABLE),
+            card("Delivery and takeaway", "Add a carton to big orders, so your brand stays in the customer's hand after the meal.", REST_DELIVERY),
+            card("Multi-outlet chains", "One consistent design across every branch, or a special print for each location.", REST_CHAIN),
         ],
         "steps_title": "Restaurant water branding: what your carton can do",
         "steps": [
@@ -126,9 +150,9 @@ USE_CASES = [
         "answer": "White label water for cafes is drinking water sold under the cafe's own name. Gable Top Pak sources and fills the water, prints your design on all four sides of a paper carton and delivers it to you. It gives you a counter product that carries your brand, and customers take it with them when they leave.",
         "range_title": "What a branded carton does for a cafe",
         "range": [
-            card("On the counter", "A shelf of cartons in your colours adds a grab-and-go product that looks like it belongs in your cafe.", FLAVOUR),
-            card("In customers' photos", "A printed carton looks good on the table, so your name travels when people post their visit.", DRINKING),
-            card("Out the door", "Your logo goes back to the office, the gym and the car, long after the coffee is finished.", MINERAL),
+            card("On the counter", "A shelf of cartons in your colours adds a grab-and-go product that looks like it belongs in your cafe.", CAFE_COUNTER),
+            card("In customers' photos", "A printed carton looks good on the table, so your name travels when people post their visit.", CAFE_PHOTO),
+            card("Out the door", "Your logo goes back to the office, the gym and the car, long after the coffee is finished.", CAFE_TAKEAWAY),
         ],
         "steps_title": "From your logo to your counter",
         "steps": [
@@ -157,9 +181,9 @@ USE_CASES = [
         "answer": "Corporate branded water bottles are drinking water packs printed with a company's logo and message. Gable Top Pak makes them as paper cartons, with your design on all four sides and a QR code to any page you choose. Use them in offices, meetings, conferences, product launches and CSR programmes, while we handle the sourcing, filling and delivery.",
         "range_title": "Where companies use their own water",
         "range": [
-            card("Offices and meeting rooms", "A daily reminder of your brand and values, at every desk and client meeting.", DRINKING),
-            card("Conferences and launches", "Link a QR code to the agenda, a product page or a sign-up, and see what gets scanned.", ALKALINE),
-            card("Gifting and CSR", "Carry a campaign message on a useful item, for client hampers or sponsored water drives.", MINERAL),
+            card("Offices and meeting rooms", "A daily reminder of your brand and values, at every desk and client meeting.", CORP_OFFICE),
+            card("Conferences and launches", "Link a QR code to the agenda, a product page or a sign-up, and see what gets scanned.", CORP_CONF),
+            card("Gifting and CSR", "Carry a campaign message on a useful item, for client hampers or sponsored water drives.", CORP_CSR),
         ],
         "steps_title": "Why companies choose carton water",
         "steps": [
@@ -384,7 +408,6 @@ def city_entry(c):
     name = c["city"]
     uses = [USE_LINK[k.rstrip("s")] for k in c["uses"]]  # a wrong key must fail the build, not empty the page
     use_links = [(f"{u['nav']} in {name}", u["slug"]) for u in uses]
-    cards_art = [DRINKING, MINERAL, ALKALINE]
     extra = (
         f"""
   <section class="qa" aria-labelledby="why-title">
@@ -404,7 +427,7 @@ def city_entry(c):
         "answer_q": f"How do I order custom branded water in {name}?",
         "answer": f"To order custom branded water in {name}, send us your logo, carton size and expected quantity. Gable Top Pak prints your design on all four sides of a paper carton, fills it with natural mineral, packaged drinking or alkaline water, and delivers it to you. First delivery typically takes 3 to 5 weeks from artwork approval.",
         "range_title": f"Who orders branded water bottles in {name}",
-        "range": [card(f"{u['nav']}", f"{_use_line(u, name)}", cards_art[i % 3]) for i, u in enumerate(uses)],
+        "range": [card(f"{u['nav']}", f"{_use_line(u, name)}", USE_ART[u["slug"]]) for u in uses],
         "steps_title": "How it works",
         "steps": [
             ("Consult", f"Tell us about your business in {name}, the carton size you need and your expected volume."),
