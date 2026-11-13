@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-100-900.woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/fonts.css?v=e638f7803c">
-<link rel="stylesheet" href="/assets/css/site.css?v=e638f7803c">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=a0ef863bbd">
+<link rel="stylesheet" href="/assets/css/site.css?v=a0ef863bbd">
 <script>
 (function(){var d=document.documentElement,c='js';
 var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -266,31 +266,51 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 </div>
 
 <div class="after">
-  <div class="marquee marquee--lime" data-marquee aria-label="Sustainable, recyclable, renewable, customizable, consumer-friendly">
-    <div class="marquee__row" aria-hidden="true"><span>Sustainable</span><span>Recyclable</span><span>Renewable</span><span>Customizable</span><span>Consumer-friendly</span></div>
-  </div>
+  <section class="compare" aria-labelledby="compare-title">
+    <header>
+      <p class="eyebrow">Comparison</p>
+      <h2 id="compare-title" data-split>Carton, bottle or <em>glass?</em></h2>
+      <p class="lede">How a Gable Top Pak carton compares with the packs your customers already know.</p>
+    </header>
+    <div class="compare__wrap" data-reveal>
+      <table class="compare__t">
+        <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="is-us">Gable Top Pak carton</th><th scope="col">PET bottle</th><th scope="col">Glass bottle</th><th scope="col">Aseptic carton</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Main material</th><td class="is-us">74% FSC-certified paperboard</td><td>PET plastic</td><td>Glass</td><td>Mostly paperboard</td></tr>
+          <tr><th scope="row">Space for your brand</th><td class="is-us">All four sides, printed</td><td>A wrap-around label</td><td>A label</td><td>All sides, printed</td></tr>
+          <tr><th scope="row">Weight</th><td class="is-us">Light</td><td>Light</td><td>Heavy</td><td>Light</td></tr>
+          <tr><th scope="row">Resealable</th><td class="is-us">Screw cap on every carton</td><td>Screw cap</td><td>Cap or cork</td><td>Depends on the pack</td></tr>
+          <tr><th scope="row">Breakage</th><td class="is-us">Does not shatter</td><td>Does not shatter</td><td>Can shatter</td><td>Does not shatter</td></tr>
+          <tr><th scope="row">On the shelf</th><td class="is-us">Square, stacks with no gaps</td><td>Round</td><td>Round</td><td>Brick, stacks</td></tr>
+          <tr><th scope="row">Best for</th><td class="is-us">Premium and branded water, edible oil, liquid soap</td><td>Mass-market water</td><td>Tables that collect the bottles back</td><td>Long-life milk and juice</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare__more"><a class="link" href="/faq/">More on cartons, PET and Tetra Pak</a></p>
+  </section>
 
-  <section class="cost" aria-labelledby="cost-title">
-    <div class="cost__img" data-circle-reveal>
-      <img src="/assets/img/photo/plastic-bottles-and-bags-waste-heap.webp" srcset="/assets/img/photo/plastic-bottles-and-bags-waste-heap-800.webp 800w, /assets/img/photo/plastic-bottles-and-bags-waste-heap-1200.webp 1200w, /assets/img/photo/plastic-bottles-and-bags-waste-heap.webp 2000w" sizes="100vw" width="2000" height="1333" alt="A huge heap of plastic bottles and bags collected as waste" loading="lazy" data-parallax-img>
-    </div>
-    <div class="cost__head">
-      <p class="eyebrow">The problem</p>
-      <h2 id="cost-title" data-split>The hidden cost of plastic packaging</h2>
-    </div>
-    <div class="cost__stats">
-      <figure class="stat" data-reveal>
-        <p class="stat__n"><span data-count="9.3" data-dec="1">9.3</span><small>Mt</small></p>
-        <figcaption>India emits about 9.3 million tonnes of plastic pollution a year, around a fifth of the global total. <cite><a href="https://www.nature.com/articles/s41586-024-07758-6" rel="noopener">Cottom et al., Nature, 2024</a></cite></figcaption>
-      </figure>
-      <figure class="stat" data-reveal>
-        <p class="stat__n"><span data-count="80">80</span><small>%</small></p>
-        <figcaption>How far plastic pollution could fall by 2040, if countries and companies make deep policy and market shifts. <cite><a href="https://www.unep.org/en/news-and-stories/press-release/un-roadmap-outlines-solutions-cut-global-plastic-pollution" rel="noopener">UNEP, Turning off the Tap, 2023</a></cite></figcaption>
-      </figure>
-      <figure class="stat stat--lime" data-reveal>
-        <p class="stat__n"><span data-count="74">74</span><small>%</small></p>
-        <figcaption>Share of every Gable Top Pak that is renewable, FSC-certified paperboard. That is our part of the shift.</figcaption>
-      </figure>
+  <section class="svc" aria-labelledby="svc-title">
+    <header>
+      <p class="eyebrow">Services</p>
+      <h2 id="svc-title" data-split>Two ways to <em>work</em> with us</h2>
+    </header>
+    <div class="svc__grid" data-reveal-group>
+      <a class="svc__card" href="/white-labeling-services/" style="--c:#dff24b;--t:#0b0d0c">
+        <span class="mono">01</span>
+        <h3>White labeling</h3>
+        <p>Your brand on our water. Send your logo, and we handle design support, water sourcing, filling, quality control and delivery. No plant, no bottling line.</p>
+        <ul class="mono"><li>Hotels, restaurants, cafes</li><li>Weddings and events</li><li>New water brands</li></ul>
+        <span class="link">White labeling services</span>
+        <img src="/assets/img/cartons/m/hotel-water-carton.webp" width="480" height="1077" alt="" loading="lazy">
+      </a>
+      <a class="svc__card" href="/contract-manufacturing/" style="--c:#0b0d0c;--t:#f3efe6">
+        <span class="mono">02</span>
+        <h3>Contract manufacturing</h3>
+        <p>Your product, our line. We form, fill and seal your water, edible oil or liquid soap in gable top cartons, with packing and logistics built around your volumes.</p>
+        <ul class="mono"><li>Water, oil, liquid soap</li><li>250 ml to 1 litre</li><li>Co-packing in Haryana</li></ul>
+        <span class="link">Contract manufacturing</span>
+        <img src="/assets/img/cartons/mustard-oil-gable-top-carton.webp" srcset="/assets/img/cartons/m/mustard-oil-gable-top-carton.webp 480w, /assets/img/cartons/mustard-oil-gable-top-carton.webp 738w" sizes="(max-width: 800px) 40vw, 400px" width="738" height="1557" alt="" loading="lazy">
+      </a>
     </div>
   </section>
 
@@ -351,57 +371,11 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
     </div>
   </section>
 
-  <section class="stack" aria-labelledby="stack-title">
-    <header class="stack__head">
-      <p class="eyebrow">Why Gable Top Pak</p>
-      <h2 id="stack-title" data-split>Our one-stop solution for your products</h2>
-    </header>
-    <div class="stack__cards">
-      <article class="scard" style="--c:#0b0d0c;--t:#f3efe6">
-        <div><span class="mono">01</span><h3>Tailored solution</h3><p>Branding, sizes, filling, corrugated boxes and logistics, built around your requirement. One partner from idea to shelf.</p></div>
-        <img src="/assets/img/brand/brand-ambassador-figures-carton.webp" srcset="/assets/img/brand/brand-ambassador-figures-carton-800.webp 800w, /assets/img/brand/brand-ambassador-figures-carton-1200.webp 1200w, /assets/img/brand/brand-ambassador-figures-carton.webp 1708w" sizes="(max-width: 800px) 100vw, 50vw" width="1708" height="1322" alt="A white carton reading Brand on a block surrounded by wooden figures" loading="lazy">
-      </article>
-      <article class="scard" style="--c:#dff24b;--t:#101311">
-        <div><span class="mono">02</span><h3>Competitive pricing</h3><p>High-GSM paperboard at cost-effective pricing. Cartons are light, which lowers what you spend moving them through the supply chain.</p></div>
-        <img src="/assets/img/cartons/gable-top-pak-floating-cartons.webp" width="1357" height="1515" alt="Two white Gable Top Pak cartons floating at an angle" loading="lazy">
-      </article>
-      <article class="scard" style="--c:#e8359b;--t:#fff">
-        <div><span class="mono">03</span><h3>Exceptional branding</h3><p>Four sides to design on. A carton that stays in the hand and in memory, and makes the shelf work harder for you.</p></div>
-        <img src="/assets/img/brand/target-brand-visibility.webp" srcset="/assets/img/brand/target-brand-visibility-800.webp 800w, /assets/img/brand/target-brand-visibility-1200.webp 1200w, /assets/img/brand/target-brand-visibility.webp 1270w" sizes="(max-width: 800px) 100vw, 50vw" width="1270" height="876" alt="Arrow hitting the centre of a white target" loading="lazy">
-      </article>
-      <article class="scard" style="--c:#1f7a4d;--t:#fff">
-        <div><span class="mono">04</span><h3>Easy on the planet</h3><p>Responsibly sourced, renewable paperboard. Fewer fossil fuels in production and a smaller carbon footprint than an all-plastic pack.</p></div>
-        <img src="/assets/img/cartons/sustainable-carton-lineup.webp" srcset="/assets/img/cartons/sustainable-carton-lineup-800.webp 800w, /assets/img/cartons/sustainable-carton-lineup.webp 1280w" sizes="(max-width: 800px) 100vw, 50vw" width="1280" height="595" alt="A line-up of colourful gable top cartons" loading="lazy">
-      </article>
-    </div>
-  </section>
-
-  <section class="shelf" data-hscroll aria-labelledby="shelf-title">
-    <div class="shelf__pin">
-      <div class="shelf__head">
-        <p class="eyebrow">Design samples</p>
-        <h2 id="shelf-title" data-split>The carton is the canvas</h2>
-      </div>
-      <div class="shelf__track" data-hscroll-track>
-        <figure style="--c:#0e9fd8"><img src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" srcset="/assets/img/cartons/m/aqua-veda-packaged-drinking-water-carton.webp 480w, /assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp 734w" sizes="(max-width: 800px) 40vw, 400px" width="734" height="1536" alt="Aqua Veda packaged drinking water carton" loading="lazy"><figcaption><b>Aqua Veda</b> Packaged drinking water</figcaption></figure>
-        <figure style="--c:#4f97c4"><img src="/assets/img/cartons/nice-water-natural-mineral-water-carton.webp" srcset="/assets/img/cartons/m/nice-water-natural-mineral-water-carton.webp 480w, /assets/img/cartons/nice-water-natural-mineral-water-carton.webp 708w" sizes="(max-width: 800px) 40vw, 400px" width="708" height="1557" alt="Nice Water natural mineral water carton" loading="lazy"><figcaption><b>Nice Water</b> Natural mineral water</figcaption></figure>
-        <figure style="--c:#2c2433"><img src="/assets/img/cartons/klyn-naturally-alkaline-water-carton.webp" srcset="/assets/img/cartons/m/klyn-naturally-alkaline-water-carton.webp 480w, /assets/img/cartons/klyn-naturally-alkaline-water-carton.webp 717w" sizes="(max-width: 800px) 40vw, 400px" width="717" height="1550" alt="Klyn naturally alkaline water carton" loading="lazy"><figcaption><b>Klyn</b> Naturally alkaline water</figcaption></figure>
-        <figure style="--c:#f08a24"><img src="/assets/img/cartons/orange-flavoured-water-carton.webp" srcset="/assets/img/cartons/m/orange-flavoured-water-carton.webp 480w, /assets/img/cartons/orange-flavoured-water-carton.webp 713w" sizes="(max-width: 800px) 40vw, 400px" width="713" height="1536" alt="Orange flavoured water carton" loading="lazy"><figcaption><b>Orange</b> Flavoured water</figcaption></figure>
-        <figure style="--c:#1b62e4"><img src="/assets/img/cartons/milk-gable-top-carton.webp" srcset="/assets/img/cartons/m/milk-gable-top-carton.webp 480w, /assets/img/cartons/milk-gable-top-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" width="704" height="1553" alt="Milk gable top carton" loading="lazy"><figcaption><b>Milk</b> Fresh dairy</figcaption></figure>
-        <figure style="--c:#28594d"><img src="/assets/img/cartons/morning-cafe-iced-coffee-carton.webp" srcset="/assets/img/cartons/m/morning-cafe-iced-coffee-carton.webp 480w, /assets/img/cartons/morning-cafe-iced-coffee-carton.webp 708w" sizes="(max-width: 800px) 40vw, 400px" width="708" height="1545" alt="The Morning Café iced coffee carton" loading="lazy"><figcaption><b>The Morning Café</b> Iced coffee</figcaption></figure>
-        <figure style="--c:#f2c11d"><img src="/assets/img/cartons/mustard-oil-gable-top-carton.webp" srcset="/assets/img/cartons/m/mustard-oil-gable-top-carton.webp 480w, /assets/img/cartons/mustard-oil-gable-top-carton.webp 738w" sizes="(max-width: 800px) 40vw, 400px" width="738" height="1557" alt="Mustard oil carton" loading="lazy"><figcaption><b>Mustard Oil</b> Edible oil</figcaption></figure>
-        <figure style="--c:#a79ad8"><img src="/assets/img/cartons/sesamoir-sesame-oil-carton.webp" srcset="/assets/img/cartons/m/sesamoir-sesame-oil-carton.webp 480w, /assets/img/cartons/sesamoir-sesame-oil-carton.webp 725w" sizes="(max-width: 800px) 40vw, 400px" width="725" height="1545" alt="Sesamoir organic sesame oil carton" loading="lazy"><figcaption><b>Sesamoir</b> Sesame oil</figcaption></figure>
-        <figure style="--c:#2f7a35"><img src="/assets/img/cartons/lemongrass-oil-carton.webp" srcset="/assets/img/cartons/m/lemongrass-oil-carton.webp 480w, /assets/img/cartons/lemongrass-oil-carton.webp 725w" sizes="(max-width: 800px) 40vw, 400px" width="725" height="1532" alt="Lemongrass oil carton" loading="lazy"><figcaption><b>Lemongrass</b> Natural oil</figcaption></figure>
-        <figure style="--c:#e8359b"><img src="/assets/img/cartons/frosh-liquid-soap-carton.webp" srcset="/assets/img/cartons/m/frosh-liquid-soap-carton.webp 480w, /assets/img/cartons/frosh-liquid-soap-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" width="704" height="1536" alt="Frosh liquid soap carton" loading="lazy"><figcaption><b>Frosh</b> Liquid soap</figcaption></figure>
-        <figure style="--c:#d7cfc0"><img src="/assets/img/cartons/savora-shampoo-carton.webp" srcset="/assets/img/cartons/m/savora-shampoo-carton.webp 480w, /assets/img/cartons/savora-shampoo-carton.webp 730w" sizes="(max-width: 800px) 40vw, 400px" width="730" height="1557" alt="Savora shampoo carton" loading="lazy"><figcaption><b>Savora</b> Shampoo</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
   <section class="sizes" aria-labelledby="sizes-title">
     <header>
       <p class="eyebrow">Sizes</p>
       <h2 id="sizes-title" data-split>From a sip to a litre</h2>
+      <p class="lede sizes__note">Five sizes from 250 ml to 1 litre, each with an easy-pour spout and a resealable screw cap. <a class="link" href="/gable-top-carton-closures-types-benefits-and-supply-capabilities/">About the closures</a></p>
     </header>
     <div class="sizes__row" data-sizes>
       <figure><img src="/assets/img/sizes/carton-250ml.webp" srcset="/assets/img/sizes/carton-250ml.webp 480w, /assets/img/sizes/carton-250ml.webp 500w" sizes="(max-width: 800px) 40vw, 400px" alt="250 ml gable top carton" loading="lazy" width="500" height="787"><figcaption class="mono">250 ml</figcaption></figure>
@@ -412,30 +386,71 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
     </div>
   </section>
 
-  <section class="cap" aria-labelledby="cap-title">
-    <div class="cap__media" data-cap>
-      <img class="cap__big" src="/assets/img/campaign/carton-cap-closeup.webp" srcset="/assets/img/campaign/carton-cap-closeup.webp 480w, /assets/img/campaign/carton-cap-closeup.webp 508w" sizes="(max-width: 800px) 40vw, 400px" width="508" height="347" alt="Close-up of the white screw cap on a gable top carton" loading="lazy">
-      <img class="cap__float" src="/assets/img/brand/carton-cap-three-quarter.webp" srcset="/assets/img/brand/carton-cap-three-quarter.webp 480w, /assets/img/brand/carton-cap-three-quarter.webp 526w" sizes="(max-width: 800px) 40vw, 400px" width="526" height="524" alt="A white gable top carton roof and cap seen at an angle" loading="lazy">
-    </div>
-    <div class="cap__copy">
-      <p class="eyebrow">The closure</p>
-      <h2 id="cap-title" data-split>Pour. Reseal. <em>Repeat.</em></h2>
-      <p class="lede">Every Gable Top Pak has an easy-pour spout with a resealable cap, so one carton stays useful long after the first pour.</p>
-      <figure class="cap__fig" data-reveal>
-        <img src="/assets/img/brand/gable-top-carton-closures.jpg" width="1200" height="628" alt="Three gable top cartons with screw caps, titled Gable Top Carton Closures: Types, Benefits and Supply Capabilities" loading="lazy">
-        <figcaption><a class="link" href="https://gabletoppak.com/gable-top-carton-closures-types-benefits-and-supply-capabilities/">Closure types, benefits and supply</a></figcaption>
-      </figure>
+  <section class="shelf" data-hscroll aria-labelledby="shelf-title">
+    <div class="shelf__pin">
+      <div class="shelf__head">
+        <p class="eyebrow">Water portfolio</p>
+        <h2 id="shelf-title" data-split>Every water, <em>your</em> carton</h2>
+      </div>
+      <div class="shelf__track" data-hscroll-track>
+        <figure style="--c:#0e9fd8"><img src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" srcset="/assets/img/cartons/m/aqua-veda-packaged-drinking-water-carton.webp 480w, /assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp 734w" sizes="(max-width: 800px) 40vw, 400px" width="734" height="1536" alt="Aqua Veda packaged drinking water carton" loading="lazy"><figcaption><b>Aqua Veda</b> Packaged drinking water</figcaption></figure>
+        <figure style="--c:#4f97c4"><img src="/assets/img/cartons/nice-water-natural-mineral-water-carton.webp" srcset="/assets/img/cartons/m/nice-water-natural-mineral-water-carton.webp 480w, /assets/img/cartons/nice-water-natural-mineral-water-carton.webp 708w" sizes="(max-width: 800px) 40vw, 400px" width="708" height="1557" alt="Nice Water natural mineral water carton" loading="lazy"><figcaption><b>Nice Water</b> Natural mineral water</figcaption></figure>
+        <figure style="--c:#2c2433"><img src="/assets/img/cartons/klyn-naturally-alkaline-water-carton.webp" srcset="/assets/img/cartons/m/klyn-naturally-alkaline-water-carton.webp 480w, /assets/img/cartons/klyn-naturally-alkaline-water-carton.webp 717w" sizes="(max-width: 800px) 40vw, 400px" width="717" height="1550" alt="Klyn naturally alkaline water carton" loading="lazy"><figcaption><b>Klyn</b> Naturally alkaline water</figcaption></figure>
+        <figure style="--c:#f08a24"><img src="/assets/img/cartons/orange-flavoured-water-carton.webp" srcset="/assets/img/cartons/m/orange-flavoured-water-carton.webp 480w, /assets/img/cartons/orange-flavoured-water-carton.webp 713w" sizes="(max-width: 800px) 40vw, 400px" width="713" height="1536" alt="Orange flavoured water carton" loading="lazy"><figcaption><b>Orange</b> Flavoured water</figcaption></figure>
+        <figure style="--c:#e8359b"><img src="/assets/img/cartons/wedding-water-carton.webp" srcset="/assets/img/cartons/m/wedding-water-carton.webp 480w, /assets/img/cartons/wedding-water-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" width="704" height="1580" alt="Aarav &amp; Meera wedding water carton" loading="lazy"><figcaption><b>Aarav &amp; Meera</b> Wedding water</figcaption></figure>
+        <figure style="--c:#0e9fd8"><img src="/assets/img/cartons/hotel-water-carton.webp" srcset="/assets/img/cartons/m/hotel-water-carton.webp 480w, /assets/img/cartons/hotel-water-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" width="704" height="1580" alt="The Palms hotel water carton" loading="lazy"><figcaption><b>The Palms</b> Hotel water</figcaption></figure>
+        <figure style="--c:#7a1209"><img src="/assets/img/cartons/restaurant-water-carton.webp" srcset="/assets/img/cartons/m/restaurant-water-carton.webp 480w, /assets/img/cartons/restaurant-water-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" width="704" height="1580" alt="Tandoor House restaurant water carton" loading="lazy"><figcaption><b>Tandoor House</b> Restaurant water</figcaption></figure>
+        <figure style="--c:#efb90f"><img src="/assets/img/cartons/cafe-water-carton.webp" srcset="/assets/img/cartons/m/cafe-water-carton.webp 480w, /assets/img/cartons/cafe-water-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" width="704" height="1580" alt="Brew Bay cafe water carton" loading="lazy"><figcaption><b>Brew Bay</b> Cafe water</figcaption></figure>
+        <figure style="--c:#1b62e4"><img src="/assets/img/cartons/corporate-water-carton.webp" srcset="/assets/img/cartons/m/corporate-water-carton.webp 480w, /assets/img/cartons/corporate-water-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" width="704" height="1580" alt="Summit Partners event water carton" loading="lazy"><figcaption><b>Summit Partners</b> Event water</figcaption></figure>
+        <figure style="--c:#2f7a35"><img src="/assets/img/cartons/private-label-water-carton.webp" srcset="/assets/img/cartons/m/private-label-water-carton.webp 480w, /assets/img/cartons/private-label-water-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" width="704" height="1580" alt="Mira Springs private label water carton" loading="lazy"><figcaption><b>Mira Springs</b> Private label water</figcaption></figure>
+      </div>
     </div>
   </section>
 
-  <section class="also" aria-labelledby="also-title">
-    <div>
-      <p class="eyebrow">Also on our line</p>
-      <h2 id="also-title" data-split>Need a bottle, not a carton?</h2>
+  <section class="plants" aria-labelledby="plants-title">
+    <header>
+      <p class="eyebrow">Gable Top Pak and its manufacturing plants</p>
+      <h2 id="plants-title" data-split>Made close to your <em>market</em></h2>
+      <p class="lede">Water is filled at plants across India, so your cartons travel less and arrive sooner. Our plants hold the licences they need and run their own quality-testing labs.</p>
+    </header>
+    <ol class="plants__list" data-reveal-group>
+      <li><span class="mono">Haryana</span><h3>Natural mineral water</h3><p>Plus our packaging unit and co-packing for liquid soap and home care.</p></li>
+      <li><span class="mono">Maharashtra</span><h3>Natural mineral water</h3><p>For brands and businesses in western India.</p></li>
+      <li><span class="mono">Uttarakhand</span><h3>Natural mineral water</h3><p>Sourced in the Himalayan foothills.</p></li>
+      <li><span class="mono">Coimbatore, Tamil Nadu</span><h3>Packaged drinking water</h3><p>For orders across south India.</p></li>
+      <li class="is-soon"><span class="mono">Coming soon</span><h3>More plants</h3><p>Himachal Pradesh, West Bengal, Assam and Karnataka.</p></li>
+    </ol>
+    <dl class="plants__offices">
+      <div><dt class="mono">Head office</dt><dd>New Delhi, India</dd></div>
+      <div><dt class="mono">International</dt><dd>Ajman, UAE</dd></div>
+    </dl>
+  </section>
+
+  <div class="marquee marquee--lime" data-marquee aria-label="Sustainable, recyclable, renewable, customizable, consumer-friendly">
+    <div class="marquee__row" aria-hidden="true"><span>Sustainable</span><span>Recyclable</span><span>Renewable</span><span>Customizable</span><span>Consumer-friendly</span></div>
+  </div>
+
+  <section class="cost" aria-labelledby="cost-title">
+    <div class="cost__img" data-circle-reveal>
+      <img src="/assets/img/photo/plastic-bottles-and-bags-waste-heap.webp" srcset="/assets/img/photo/plastic-bottles-and-bags-waste-heap-800.webp 800w, /assets/img/photo/plastic-bottles-and-bags-waste-heap-1200.webp 1200w, /assets/img/photo/plastic-bottles-and-bags-waste-heap.webp 2000w" sizes="100vw" width="2000" height="1333" alt="A huge heap of plastic bottles and bags collected as waste" loading="lazy" data-parallax-img>
     </div>
-    <div>
-      <p class="lede">Our manufacturing now spans gable top cartons and PLA bottles. Not A Pet Bottle is our own consumer water brand, bottled in plant-based NPB-PLA™ on the same production floor as private-label orders.</p>
-      <p><a class="link" href="https://gabletoppak.com/case-study-building-notapetbottle-indias-first-npb-pla-water-brand/">Read the case study</a> &nbsp; <a class="link" href="https://www.notapetbottle.com/" rel="noopener">Visit Not A Pet Bottle</a></p>
+    <div class="cost__head">
+      <p class="eyebrow">Sustainability</p>
+      <h2 id="cost-title" data-split>The hidden cost of plastic packaging</h2>
+    </div>
+    <div class="cost__stats">
+      <figure class="stat" data-reveal>
+        <p class="stat__n"><span data-count="9.3" data-dec="1">9.3</span><small>Mt</small></p>
+        <figcaption>India emits about 9.3 million tonnes of plastic pollution a year, around a fifth of the global total. <cite><a href="https://www.nature.com/articles/s41586-024-07758-6" rel="noopener">Cottom et al., Nature, 2024</a></cite></figcaption>
+      </figure>
+      <figure class="stat" data-reveal>
+        <p class="stat__n"><span data-count="80">80</span><small>%</small></p>
+        <figcaption>How far plastic pollution could fall by 2040, if countries and companies make deep policy and market shifts. <cite><a href="https://www.unep.org/en/news-and-stories/press-release/un-roadmap-outlines-solutions-cut-global-plastic-pollution" rel="noopener">UNEP, Turning off the Tap, 2023</a></cite></figcaption>
+      </figure>
+      <figure class="stat stat--lime" data-reveal>
+        <p class="stat__n"><span data-count="74">74</span><small>%</small></p>
+        <figcaption>Share of every Gable Top Pak that is renewable, FSC-certified paperboard. That is our part of the shift. <a class="link" href="/sustainability/">Our sustainability</a></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -446,6 +461,105 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
       <a class="link" href="/faq/">All gable top carton questions</a>
     </header>
     <div class="faq" data-reveal-group><details class="faq__item" open><summary><h3>What is a gable top carton?</h3><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><div class="answer">A gable top carton is a paperboard package with a folded, roof-shaped top and, on Gable Top Pak cartons, a resealable pour spout and cap. It is laminated with thin food-grade layers that keep liquid in and light, air and moisture out. It is widely used for water, milk, juice, edible oil and liquid soap.</div></div></details><details class="faq__item"><summary><h3>What is a Gable Top Pak carton made of?</h3><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><div class="answer">A Gable Top Pak carton is 74% FSC-certified paperboard, 21% polyethylene and 5% aluminium, and it is BPA-free. The polyethylene protects the print and seals the inside against leaks. The aluminium is a thin barrier against light, oxygen and moisture. Depending on the product, a carton has 3 or 5 layers.</div></div></details><details class="faq__item"><summary><h3>What sizes do gable top cartons come in?</h3><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><div class="answer">Gable Top Pak supplies cartons from 250 ml to 1 litre. Water is available in 250, 330, 500 and 750 ml. Dairy, edible oil and liquid soap run up to 1 litre. Your product and market decide which size works best, and the team can advise on this.</div></div></details><details class="faq__item"><summary><h3>Can you white label water in cartons under my brand?</h3><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><div class="answer">Yes. You send your logo and brand guidelines, and Gable Top Pak handles design support, water sourcing, filling, quality control and delivery. Hotels, restaurants, cafés, caterers, gyms and offices use this to serve water under their own name. First delivery typically takes 3 to 5 weeks from artwork approval.</div></div></details><details class="faq__item"><summary><h3>What is the difference between gable top and Tetra Pak cartons?</h3><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><div class="answer">Gable top cartons have a folded peaked top and a large printable area, and they suit fresh, refrigerated and everyday products. Aseptic cartons such as Tetra Pak are sterilised and filled for long shelf life without refrigeration. The right choice depends on your product, shelf-life target and cold chain.</div></div></details><details class="faq__item"><summary><h3>Are gable top cartons recyclable and biodegradable?</h3><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><div class="answer">Gable top cartons are designed to be recycled where carton recycling exists: hydropulping separates the paper fibre from the coatings. They are not fully biodegradable, because the polyethylene and aluminium layers do not break down the way paper does. The paperboard itself is renewable and responsibly sourced.</div></div></details></div>
+  </section>
+
+  <section class="hcontact" id="contact" aria-labelledby="hcontact-title">
+    <div class="hcontact__info">
+      <p class="eyebrow">Contact us</p>
+      <h2 id="hcontact-title" data-split>Let's talk <em>cartons</em></h2>
+      <p class="lede">Tell us what you want to pack and roughly how many. We reply with pricing and design samples.</p>
+      <dl>
+        <div><dt>India</dt><dd><a href="tel:+919311105047">+91 93111 05047</a></dd></div>
+        <div><dt>UAE</dt><dd><a href="tel:+971525297007">+971 52 529 7007</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/919311105047" rel="noopener">Message us on WhatsApp</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:sales@gabletoppak.com">sales@gabletoppak.com</a></dd></div>
+        <div><dt>Office</dt><dd>Unit No. 582, Vegas Mall, Sector 14, Dwarka, New Delhi 110078</dd></div>
+      </dl>
+    </div>
+    <form class="lead" data-lead action="#" method="post" novalidate>
+  <div class="lead__progress" aria-hidden="true"><i></i></div>
+  <p class="lead__stepno mono" aria-live="polite">Step <b data-stepno>1</b> of 3</p>
+
+  <fieldset class="lead__step is-on" data-step>
+    <legend>What are you packing?</legend>
+    <div class="choice" role="group" aria-label="Product">
+      <label><input type="radio" name="product" value="water" checked><span>Water</span></label>
+      <label><input type="radio" name="product" value="milk"><span>Dairy</span></label>
+      <label><input type="radio" name="product" value="oil"><span>Edible oil</span></label>
+      <label><input type="radio" name="product" value="soap"><span>Liquid soap</span></label>
+      <label><input type="radio" name="product" value="other"><span>Something else</span></label>
+    </div>
+    <p class="field__label">Carton size</p>
+    <div class="choice choice--sm" role="group" aria-label="Carton size">
+      <label><input type="radio" name="size" value="250"><span>250 ml</span></label>
+      <label><input type="radio" name="size" value="330"><span>330 ml</span></label>
+      <label><input type="radio" name="size" value="500" checked><span>500 ml</span></label>
+      <label><input type="radio" name="size" value="750"><span>750 ml</span></label>
+      <label><input type="radio" name="size" value="1000"><span>1 L</span></label>
+    </div>
+    <label class="field"><span class="field__label">Expected monthly volume</span>
+      <select name="volume">
+        <option value="">Choose a range</option>
+        <option>Under 10,000 cartons</option>
+        <option>10,000 to 50,000 cartons</option>
+        <option>50,000 to 2,00,000 cartons</option>
+        <option>Over 2,00,000 cartons</option>
+        <option>Not sure yet</option>
+      </select>
+    </label>
+  </fieldset>
+
+  <fieldset class="lead__step" data-step>
+    <legend>Whose name goes on it?</legend>
+    <label class="field"><span class="field__label">Brand name</span>
+      <input type="text" name="brand" autocomplete="organization" placeholder="Your brand" maxlength="40">
+    </label>
+    <p class="field__label">What do you need from us?</p>
+    <div class="choice choice--stack" role="group" aria-label="Service">
+      <label><input type="radio" name="service" value="White label: you fill, print and deliver under my brand" checked><span>White label <small>You source, fill, print and deliver under my brand</small></span></label>
+      <label><input type="radio" name="service" value="Co-packing: I supply the product, you fill it"><span>Co-packing <small>I supply the product, you fill it in cartons</small></span></label>
+      <label><input type="radio" name="service" value="Cartons only: I have my own filling line"><span>Cartons only <small>I have my own filling line</small></span></label>
+      <label><input type="radio" name="service" value="Free water advertising campaign"><span>Free water campaign <small>Distribute free water carrying my ad</small></span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="lead__step" data-step>
+    <legend>Where should we send pricing?</legend>
+    <div class="fields2">
+      <label class="field"><span class="field__label">Your name *</span>
+        <input type="text" name="name" autocomplete="name" required>
+        <em class="field__err">Please tell us your name</em></label>
+      <label class="field"><span class="field__label">Company</span>
+        <input type="text" name="company" autocomplete="organization"></label>
+      <label class="field"><span class="field__label">Work email *</span>
+        <input type="email" name="email" autocomplete="email" required inputmode="email">
+        <em class="field__err">Please enter a valid email</em></label>
+      <label class="field"><span class="field__label">Phone / WhatsApp *</span>
+        <input type="tel" name="phone" autocomplete="tel" required inputmode="tel" pattern="[\d+ \(\)\-]{8,}">
+        <em class="field__err">Please enter a number we can reach you on</em></label>
+    </div>
+    <label class="field"><span class="field__label">Anything else?</span>
+      <textarea name="message" rows="3" placeholder="City, launch date, artwork status..."></textarea></label>
+    <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="lead__legal">We use these details only to reply to your enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+  </fieldset>
+
+  <div class="lead__nav">
+    <button class="btn btn--ghost" type="button" data-back hidden><span>Back</span></button>
+    <button class="btn" type="button" data-next><span>Continue</span></button>
+    <button class="btn" type="submit" data-submit hidden><span>Send my enquiry</span></button>
+  </div>
+
+  <div class="lead__done" data-done hidden tabindex="-1">
+    <p class="lead__doneh">Enquiry received.</p>
+    <p data-done-msg>Our team will get back to you with pricing and design samples.</p>
+    <div class="lead__donebtns" data-done-fallback hidden>
+      <a class="btn" data-mailto href="#"><span>Send by email</span></a>
+      <a class="btn btn--ghost" data-whatsapp href="#" rel="noopener"><span>Send on WhatsApp</span></a>
+    </div>
+  </div>
+</form>
+
   </section>
 </div>
 
@@ -529,7 +643,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/js/config.js?v=e638f7803c" defer></script>
-<script src="/assets/js/main.js?v=e638f7803c" defer></script>
+<script src="/assets/js/config.js?v=a0ef863bbd" defer></script>
+<script src="/assets/js/main.js?v=a0ef863bbd" defer></script>
 </body>
 </html>
