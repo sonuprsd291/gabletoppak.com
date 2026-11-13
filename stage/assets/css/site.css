@@ -731,3 +731,57 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 @media (max-width: 460px) { .nav__eco { display: none; } }
 .nav__links > a, .nav__drop > button { white-space: nowrap; }
 @media (max-width: 1320px) and (min-width: 1081px) { .nav { gap: 18px; } .nav__links { gap: 16px; font-size: 14px; } .nav__eco { padding: 6px 11px; font-size: 12px; } }
+
+/* Homepage (Nov 2026 order): comparison, services, plants, contact */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.compare { background: var(--paper); padding: clamp(70px, 9vw, 130px) var(--gut); }
+.compare header { max-width: 900px; margin-bottom: clamp(28px, 4vw, 48px); }
+.compare h2, .svc h2, .plants h2, .hcontact h2 { font-size: clamp(46px, 6.4vw, 108px); }
+.compare__wrap { overflow-x: auto; border-radius: 20px; background: #fff; box-shadow: 0 1px 0 var(--line); }
+.compare__t { width: 100%; min-width: 760px; border-collapse: collapse; font-size: clamp(14px, 1.1vw, 16px); }
+.compare__t th, .compare__t td { padding: 16px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.compare__t thead th { font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(20px, 1.8vw, 26px); line-height: 1; vertical-align: bottom; }
+.compare__t tbody th { font-weight: 650; width: 18%; }
+.compare__t tbody tr:last-child > * { border-bottom: 0; }
+.compare__t .is-us { background: var(--lime); font-weight: 600; }
+.compare__t thead .is-us { border-radius: 0; }
+.compare__more { margin-top: 18px; }
+
+.svc { background: var(--paper); padding: 0 var(--gut) clamp(70px, 9vw, 130px); }
+.svc header { margin-bottom: clamp(24px, 3vw, 40px); }
+.svc__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.svc__card { position: relative; display: flex; flex-direction: column; gap: 14px; min-height: 520px; padding: clamp(24px, 3vw, 44px); border-radius: 24px; background: var(--c); color: var(--t); text-decoration: none; overflow: hidden; }
+.svc__card h3 { font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(46px, 5.4vw, 92px); line-height: .9; max-width: 6.5em; position: relative; z-index: 1; }
+.svc__card p { max-width: 24em; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.4; position: relative; z-index: 1; }
+.svc__card ul { display: grid; gap: 6px; font-size: 13px; margin-top: auto; position: relative; z-index: 1; }
+.svc__card ul li::before { content: "+ "; }
+.svc__card .link { position: relative; z-index: 1; align-self: flex-start; }
+.svc__card img { position: absolute; right: clamp(-10px, 1vw, 24px); bottom: -40px; height: 72%; width: auto; opacity: .95; transition: transform .6s var(--ease); filter: drop-shadow(0 24px 24px rgba(0, 0, 0, .25)); }
+.svc__card:hover img { transform: translateY(-12px) rotate(-4deg); }
+@media (max-width: 860px) { .svc__grid { grid-template-columns: 1fr; } .svc__card { min-height: 460px; } .svc__card img { height: 55%; } }
+
+.sizes__note { max-width: 34em; margin-top: 14px; }
+
+.plants { background: var(--ink); color: var(--paper); padding: clamp(70px, 9vw, 130px) var(--gut); }
+.plants header { max-width: 900px; margin-bottom: clamp(28px, 4vw, 48px); }
+.plants__list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.plants__list li { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 18px; background: rgba(255, 255, 255, .06); min-height: 220px; }
+.plants__list li span { color: var(--lime); font-size: 13px; }
+.plants__list h3 { font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 2.2vw, 34px); line-height: 1; }
+.plants__list p { font-size: 15px; line-height: 1.4; opacity: .8; }
+.plants__list .is-soon { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .25); }
+.plants__offices { display: flex; flex-wrap: wrap; gap: 12px 48px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line-d); }
+.plants__offices dt { font-size: 13px; opacity: .7; }
+.plants__offices dd { font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; margin-top: 4px; }
+@media (max-width: 1100px) { .plants__list { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .plants__list { grid-template-columns: 1fr; } .plants__list li { min-height: 0; } }
+
+.hcontact { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 4vw, 60px); padding: clamp(70px, 9vw, 130px) var(--gut); background: var(--ink); color: var(--paper); }
+.hcontact dl { display: grid; gap: 14px; margin-top: 26px; }
+.hcontact dt { font: 500 13px var(--mono); color: var(--mute-d); }
+.hcontact dd { font-size: clamp(17px, 1.4vw, 21px); }
+.hcontact dd a { color: inherit; }
+@media (max-width: 900px) { .hcontact { grid-template-columns: 1fr; } }
+.svc__card p, .svc__card ul { max-width: min(24em, 62%); }
+.svc__card img { height: 64%; bottom: -30px; }
+@media (max-width: 860px) { .svc__card { padding-bottom: 46%; } .svc__card p, .svc__card ul { max-width: none; } .svc__card img { height: 46%; right: 16px; bottom: -24px; } }
