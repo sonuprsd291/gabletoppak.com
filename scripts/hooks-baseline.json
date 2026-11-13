@@ -159,7 +159,6 @@
   "reveal-group",
   "ring-kind",
   "ring-name",
-  "sizes",
   "split",
   "stage",
   "step",
@@ -168,6 +167,7 @@
   "whatsapp",
   "wport",
   "wport-dot",
+  "wport-ml",
   "wport-panel"
  ],
  "liquid-soap-packaging-solutions/index.html": [

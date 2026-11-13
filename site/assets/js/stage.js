@@ -617,11 +617,10 @@ async function initWater(canvas) {
   const sets = PANELS.map(p => [p.lead, ...p.sat].filter(k => texs[k]).map((k, n) => {
     const c = skuCarton(k, texs[k]); c.visible = false; c.userData.n = n; stage.scene.add(c); return c;
   }));
-  const N = PANELS.length, st = { S: -0.5, mx: 0, my: 0 };
+  const N = PANELS.length, st = { S: -1.7, mx: 0, my: 0 };
   addEventListener('pointermove', e => { st.mx = (e.clientX / innerWidth) * 2 - 1; st.my = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
   stage.ticks.push(t => {
-    const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
-    const p = clamp(-r.top / span, 0, 1), target = -0.5 + p * (N - 0.15);
+    const target = typeof sec.wS === 'number' ? sec.wS : -1.7; // main.js owns the scroll clock
     st.S += (target - st.S) * 0.14;
     const mobile = stage.camera.aspect < 0.9;
     const fit = mobile ? Math.min(0.62, stage.viewH / 9.6) : Math.min(1.25, stage.viewH / 4.4);
@@ -634,12 +633,12 @@ async function initWater(canvas) {
         c.visible = vis;
         if (!vis) return;
         if (lead) {
-          c.position.set(cx + Math.sin(t * 0.5) * 0.04, cy - e * stage.viewH * 0.95 + Math.sin(t * 0.8) * 0.05, 0.4);
+          c.position.set(cx + Math.sin(t * 0.5) * 0.04, cy + e * stage.viewH * 0.95 + Math.sin(t * 0.8) * 0.05, 0.4);
           c.scale.setScalar(fit * (1 - Math.min(0.2, Math.abs(e) * 0.3)));
           c.rotation.set(0.1 + st.my * 0.05, -0.55 + e * 2.6 + st.mx * 0.3 + t * 0.08, -e * 0.25 + Math.sin(t * 0.5) * 0.03);
         } else {
           const side = n % 2 ? -1 : 1, spread = mobile ? stage.viewW * 0.32 : Math.min(stage.viewW * 0.12, 1.6);
-          c.position.set(cx + side * spread + Math.sin(t * 0.4 + n) * 0.08, cy + (side > 0 ? 0.55 : -0.5) * fit - e * stage.viewH * (1.25 + n * 0.2) + Math.sin(t * 0.7 + n) * 0.08, -3 - n * 0.4);
+          c.position.set(cx + side * spread + Math.sin(t * 0.4 + n) * 0.08, cy + (side > 0 ? 0.55 : -0.5) * fit + e * stage.viewH * (1.25 + n * 0.2) + Math.sin(t * 0.7 + n) * 0.08, -3 - n * 0.4);
           c.scale.setScalar(fit * 0.58);
           c.rotation.set(0.14, 0.42 * side + t * 0.12 + e * 1.6, -0.14 * side);
         }

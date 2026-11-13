@@ -98,19 +98,45 @@
 
   if (motion) initMotion();
 
-  /* ---------- Home: water portfolio (pinned floods + panels, scroll-driven) ---------- */
+  /* ---------- Home: sizes + water portfolio (one pinned stage, scroll-driven) ---------- */
+  // S runs from -1.7 to N-0.65: -1.7..-0.7 is the sizes intro, then one unit per water panel.
+  // stage.js reads wp.wS so the 3D cartons move on exactly the same clock.
   const wp = $('[data-wport]');
   if (wp && motion) {
     const fl = $$('.wport__flood', wp), pns = $$('[data-wport-panel]', wp), wdots = $$('[data-wport-dot]', wp);
-    const N = pns.length, sst = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-    const pos = () => { const r = wp.getBoundingClientRect(); return { top: r.top, span: wp.offsetHeight - innerHeight }; };
-    let last = null;
+    const intro = $('.wport__intro', wp), icopy = $('.wport__introcopy', wp), sizesRow = $('.wport__sizes', wp);
+    const figs = $$('.wport__sizes figure', wp), mlEl = $('[data-wport-ml]', wp), mlBox = $('.wport__ml', wp);
+    const N = pns.length, S0 = -1.7, S1 = N - 0.65;
+    const sst = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const span = () => wp.offsetHeight - innerHeight;
+    const toS = p => S0 + p * (S1 - S0);
+    let last = null, lastMl = '';
     const draw = () => {
-      const { top, span } = pos();
-      const p = Math.min(1, Math.max(0, -top / span));
-      const S = -0.5 + p * (N - 0.5 + 0.35);
+      const r = wp.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / span()));
+      const S = toS(p);
+      wp.wS = S;
       if (S === last) return; last = S;
       const mob = innerWidth <= 860, cx = mob ? 50 : 63, cy = mob ? 30 : 50;
+      /* sizes intro: cartons rise in one by one, the outline number counts up, then everything sinks as the first flood opens */
+      const q = sst(S0 - 0.35, S0 + 0.85, S);
+      const out = sst(-0.8, -0.42, S);
+      figs.forEach((f, k) => {
+        const a = sst(k * 0.14, k * 0.14 + 0.32, q);
+        const sink = sst(0.1 * k, 0.1 * k + 0.6, out);
+        f.style.opacity = (a * (1 - sink)).toFixed(3);
+        f.style.transform = `translate3d(0,${((1 - a) * 70 + sink * 50).toFixed(1)}%,0) scale(${(0.86 + a * 0.14).toFixed(3)})`;
+      });
+      const cur = Math.min(figs.length - 1, Math.floor(q * figs.length * 0.999));
+      figs.forEach((f, k) => f.classList.toggle('is-on', k === cur && q > 0.02));
+      const ml = figs[cur] ? figs[cur].dataset.ml : '';
+      if (ml !== lastMl) { lastMl = ml; mlEl.textContent = ml; }
+      mlBox.style.opacity = (1 - out).toFixed(3);
+      mlBox.style.transform = `translate3d(0,${(-out * 30).toFixed(1)}vh,0)`;
+      icopy.style.opacity = (1 - out).toFixed(3);
+      icopy.style.transform = `translate3d(0,${(-out * 90).toFixed(1)}px,0)`;
+      intro.style.visibility = out >= 1 ? 'hidden' : 'visible';
+      /* water floods + panels */
       fl.forEach((f, i) => {
         const e = S - i, rad = sst(-0.5, -0.06, e) * 150;
         f.style.clipPath = `circle(${rad.toFixed(2)}vmax at ${cx}% ${cy}%)`;
@@ -123,12 +149,13 @@
         $('.wport__copy', pn).style.transform = `translate3d(0,${(-e * 90).toFixed(1)}px,0)`;
         $('.wport__img', pn).style.transform = `translate3d(0,${(-e * 36).toFixed(2)}vh,0) rotate(${(e * 14).toFixed(2)}deg) scale(${(1 - Math.min(0.25, Math.abs(e) * 0.4)).toFixed(3)})`;
       });
-      const cur = Math.round(Math.min(N - 1, Math.max(0, S)));
-      wdots.forEach((dt, i) => dt.classList.toggle('is-on', i === cur));
-      wp.classList.toggle('is-ink', cur === N - 1 && S > N - 1.5);
+      const curW = Math.round(Math.min(N - 1, Math.max(0, S)));
+      wdots.forEach((dt, i) => dt.classList.toggle('is-on', i === curW));
+      wp.classList.toggle('is-port', S > -0.45);
+      wp.classList.toggle('is-ink', curW === N - 1 && S > N - 1.5);
     };
     wdots.forEach((dt, i) => dt.addEventListener('click', () => {
-      const { span } = pos(), y = wp.getBoundingClientRect().top + scrollY + span * ((i + 0.5) / (N - 0.5 + 0.35));
+      const y = wp.getBoundingClientRect().top + scrollY + span() * ((i - S0) / (S1 - S0));
       if (window.GTP.lenis) window.GTP.lenis.scrollTo(y); else scrollTo({ top: y, behavior: 'smooth' });
     }));
     let raf = 0; const tick = () => { raf = 0; draw(); };
