@@ -1,0 +1,21 @@
+<!-- Homepage "Print your name on it" configurator, hidden on 13 Nov 2026 at the owner's request.
+     To restore: paste the section back into src/pages/home.html after the Services section (class="svc"). -->
+  <section class="try" id="try" aria-labelledby="try-title">
+    <div class="try__grid conf" data-configurator data-color="#e8359b">
+      <div class="try__copy">
+        <p class="eyebrow">White label</p>
+        <h2 id="try-title" data-split>Print your name on it. <em>Right now.</em></h2>
+        <p class="lede">Four sides of paperboard is more brand space than a bottle label will ever give you. Try it.</p>
+        {{> configurator}}
+        <div class="try__cta">
+          <a class="btn" data-mock-link href="/get-a-quote/" data-magnetic><span>Price this carton</span></a>
+          <a class="link" href="/white-labeling-services/">How white labelling works</a>
+        </div>
+      </div>
+      <div class="conf__stage" data-cursor="Drag to spin">
+        <canvas aria-label="3D preview of a gable top carton with your brand printed on it" role="img"></canvas>
+        <img class="conf__fallback" src="/assets/img/cartons/blank-gable-top-pak-logo-carton.webp" width="704" height="1580" alt="White gable top carton ready for your brand" loading="lazy">
+        <p class="conf__tag mono">Live mock-up</p>
+      </div>
+    </div>
+  </section>
