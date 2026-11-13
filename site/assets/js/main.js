@@ -25,6 +25,10 @@
     const b = $('button', drop);
     b.addEventListener('click', () => { closeDrops(drop); const o = drop.classList.toggle('is-open'); b.setAttribute('aria-expanded', o); });
   });
+  // Menu cartons are lazy images in a hidden panel: start loading them when the pointer reaches the menu, not when it opens.
+  const warm = () => $$('.mega img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+  const links = $('.nav__links');
+  if (links) { links.addEventListener('pointerenter', warm, { once: true }); links.addEventListener('focusin', warm, { once: true }); }
   if (drops.length) {
     d.addEventListener('click', e => { if (!drops.some(x => x.contains(e.target))) closeDrops(); });
     d.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrops(); });
