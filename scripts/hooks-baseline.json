@@ -136,7 +136,7 @@
  "index.html": [
   "anat-callouts",
   "anat-tag",
-  "app-dot",
+  "apps-skip",
   "back",
   "circle-reveal",
   "count",
@@ -155,7 +155,6 @@
   "mbar-quote",
   "nav",
   "next",
-  "panel",
   "reveal",
   "reveal-group",
   "ring-kind",

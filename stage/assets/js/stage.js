@@ -236,7 +236,9 @@ async function initHome(canvas) {
     { lead: 'frosh', sat: ['savora'] },
   ];
   const role = {};
-  APPS.forEach((a, i) => { role[a.lead] = { app: i, lead: true }; a.sat.forEach((s, n) => { role[s] = { app: i, n }; }); });
+  // Panels hidden (data-apps-skip): the ring just fades as the hero scrolls away, straight into the anatomy.
+  const skipApps = appsEl.hasAttribute('data-apps-skip');
+  if (!skipApps) APPS.forEach((a, i) => { role[a.lead] = { app: i, lead: true }; a.sat.forEach((s, n) => { role[s] = { app: i, n }; }); });
 
   /* Anatomy sheets */
   const sheets = new THREE.Group();
@@ -386,7 +388,7 @@ async function initHome(canvas) {
   stage.ticks.push(t => {
     const mobile = stage.camera.aspect < 0.95;
     S.ring += (T.hero.progress - S.ring) * 0.12;
-    const targetApp = -0.55 + T.apps.progress * 4.55;
+    const targetApp = skipApps ? 3.62 + T.apps.progress * 0.38 : -0.55 + T.apps.progress * 4.55;
     S.app += (targetApp - S.app) * 0.12;
     S.anat += (T.anat.progress - S.anat) * 0.12;
     S.active += (sstep(0.15, 0.85, T.hero.progress) - S.active) * 0.12;

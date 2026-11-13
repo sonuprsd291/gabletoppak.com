@@ -26,10 +26,10 @@
   <!-- back layer: sits behind the 3D canvas -->
   <div class="stage-back">
     <div class="stage-back__floods" aria-hidden="true">
-      <div class="flood" data-flood style="--f:#0e9fd8;--t:#0a7eb0"><b>Water</b></div>
-      <div class="flood" data-flood style="--f:#1b62e4;--t:#124bbb"><b>Dairy</b></div>
-      <div class="flood" data-flood style="--f:#f2c11d;--t:#dca607"><b>Oil</b></div>
-      <div class="flood" data-flood style="--f:#e8359b;--t:#c81f80"><b>Soap</b></div>
+      <div class="flood" data-flood style="display:none;--f:#0e9fd8;--t:#0a7eb0"><b>Water</b></div>
+      <div class="flood" data-flood style="display:none;--f:#1b62e4;--t:#124bbb"><b>Dairy</b></div>
+      <div class="flood" data-flood style="display:none;--f:#f2c11d;--t:#dca607"><b>Oil</b></div>
+      <div class="flood" data-flood style="display:none;--f:#e8359b;--t:#c81f80"><b>Soap</b></div>
       <div class="flood" data-flood style="--f:#f3efe6;--t:#e9e3d4"><b>Layers</b></div>
     </div>
     <div class="stage-back__hero">
@@ -62,53 +62,7 @@
       <img class="hero__fallback" src="/assets/img/cartons/gable-top-carton-range-group.webp" fetchpriority="high" width="1616" height="753" alt="Seven gable top cartons printed with water, milk, oil and soap designs">
     </section>
 
-    <section class="apps" id="apps" aria-labelledby="apps-title">
-      <h2 class="sr-3d" id="apps-title">What goes in a gable top carton?</h2>
-      <div class="apps__sticky">
-        <nav class="apps__dots" aria-label="Applications">
-          <a href="/water-in-gabletop-pak/" data-app-dot><span>Water</span></a>
-          <a href="/dairy-in-gabletop-pak/" data-app-dot><span>Dairy</span></a>
-          <a href="/edible-oil-in-gabletop-pak/" data-app-dot><span>Oil</span></a>
-          <a href="/liquid-soap-packaging-solutions/" data-app-dot><span>Soap</span></a>
-        </nav>
-
-        <article class="panel" data-panel style="--pf:#fff;--pa:#fff">
-          <img class="panel__img" src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" width="734" height="1536" alt="Aqua Veda packaged drinking water in a gable top carton" loading="lazy">
-          <p class="eyebrow">01 / Water</p>
-          <h3>Water in a <em>paper</em> carton</h3>
-          <p>Natural mineral, packaged drinking and alkaline water, filled at co-packing units across India. A higher-GSM board protects freshness, and all four sides carry your brand.</p>
-          <dl class="panel__spec"><div><dt>Sizes</dt><dd>250, 330, 500, 750 ml</dd></div><div><dt>Water</dt><dd>Mineral, drinking, alkaline</dd></div></dl>
-          <a class="link" href="/water-in-gabletop-pak/">Water in Gable Top Pak</a>
-        </article>
-
-        <article class="panel" data-panel style="--pf:#fff;--pa:#fff">
-          <img class="panel__img" src="/assets/img/cartons/milk-gable-top-carton.webp" width="704" height="1553" alt="Milk in a blue illustrated gable top carton" loading="lazy">
-          <p class="eyebrow">02 / Dairy</p>
-          <h3>Fresh dairy, <em>kept</em> fresh</h3>
-          <p>A non-aseptic carton for milk, cream, flavoured milk, buttermilk and yogurt drinks. Refrigerated below 4°C, dairy paks hold a shelf life of up to 14 days.</p>
-          <dl class="panel__spec"><div><dt>Sizes</dt><dd>300, 500, 750, 1000 ml</dd></div><div><dt>Shelf life</dt><dd>Up to 14 days below 4°C</dd></div></dl>
-          <a class="link" href="/dairy-in-gabletop-pak/">Dairy in Gable Top Pak</a>
-        </article>
-
-        <article class="panel panel--dark" data-panel style="--pf:#141109;--pa:#141109">
-          <img class="panel__img" src="/assets/img/cartons/mustard-oil-gable-top-carton.webp" width="738" height="1557" alt="Mustard oil in a yellow gable top carton" loading="lazy">
-          <p class="eyebrow">03 / Edible oil</p>
-          <h3>Oil hates light. <em>This</em> is opaque.</h3>
-          <p>Light and air are the main causes of oxidation in edible oil. The opaque carton shuts both out, weighs less than plastic containers and pours cleanly through a resealable spout.</p>
-          <dl class="panel__spec"><div><dt>Sizes</dt><dd>300, 500, 750, 1000 ml</dd></div><div><dt>Oils</dt><dd>Sunflower, mustard, sesame, coconut, more</dd></div></dl>
-          <a class="link" href="/edible-oil-in-gabletop-pak/">Edible oil in Gable Top Pak</a>
-        </article>
-
-        <article class="panel" data-panel style="--pf:#fff;--pa:#fff">
-          <img class="panel__img" src="/assets/img/cartons/frosh-liquid-soap-carton.webp" width="704" height="1536" alt="Frosh liquid soap in a pink gable top carton" loading="lazy">
-          <p class="eyebrow">04 / Liquid soap</p>
-          <h3>Soap without the <em>plastic</em> bottle</h3>
-          <p>From detergent to shampoo, each carton is customised to the liquid inside. Co-packing covers household care and personal hygiene at our facility in Haryana.</p>
-          <dl class="panel__spec"><div><dt>Home</dt><dd>Detergent, dishwash, cleaners</dd></div><div><dt>Personal</dt><dd>Hand wash, shower gel, shampoo</dd></div></dl>
-          <a class="link" href="/liquid-soap-packaging-solutions/">Liquid soap in Gable Top Pak</a>
-        </article>
-      </div>
-    </section>
+    <section class="apps" id="apps" data-apps-skip aria-hidden="true"><div class="apps__sticky"></div></section>
 
     <section class="anat" id="anatomy" aria-labelledby="anat-title">
       <div class="anat__sticky">
