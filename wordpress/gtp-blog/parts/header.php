@@ -25,6 +25,7 @@
         <a href="/private-label-water/" style="--c:#0b5c72"><img src="/assets/img/cartons/m/private-label-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Private label</b><span>Launch your water brand</span></a>
       </div>
     </div>
+    <a href="/contract-manufacturing/">Contract Manufacturing</a>
     <div class="nav__drop">
       <button type="button" aria-expanded="false" aria-controls="mega-cities">Locations <i aria-hidden="true"></i></button>
       <div class="mega mega--list" id="mega-cities">
@@ -70,6 +71,7 @@
       <a href="/private-label-water/">Private label brands</a>
     
     </details>
+    <a class="menu__main" href="/contract-manufacturing/">Contract Manufacturing</a>
     <details class="menu__group" name="menu">
       <summary>Locations</summary>
       <a href="/white-label-water-bottles-in-delhi-build-your-own-brand-easily/">Delhi</a>
