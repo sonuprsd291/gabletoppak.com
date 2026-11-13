@@ -785,3 +785,53 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 .svc__card p, .svc__card ul { max-width: min(24em, 62%); }
 .svc__card img { height: 64%; bottom: -30px; }
 @media (max-width: 860px) { .svc__card { padding-bottom: 46%; } .svc__card p, .svc__card ul { max-width: none; } .svc__card img { height: 46%; right: 16px; bottom: -24px; } }
+
+/* Water portfolio: pinned colour floods with one panel per water (same motion as the hero's application panels, flat cartons) */
+.wport { position: relative; background: var(--ink); color: #fff; }
+.wport__pin { position: relative; }
+.wport__floods, .wport__dots, .wport__title { display: none; }
+.wport__panel { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 24px; padding: clamp(60px, 7vw, 100px) var(--gut); }
+.wport__panel:nth-child(1) { background: #0e9fd8; } .wport__panel:nth-child(2) { background: #1b62e4; } .wport__panel:nth-child(3) { background: #2f7a35; } .wport__panel:nth-child(4) { background: #3b2a63; } .wport__panel:nth-child(5) { background: #dff24b; }
+.wport__panel--ink { color: var(--ink); }
+.wport__img { order: 2; justify-self: center; height: min(62vh, 560px); width: auto; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .28)); }
+.wport__copy { max-width: 600px; }
+.wport__copy h3 { font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(52px, 6.6vw, 112px); line-height: .88; margin-bottom: 18px; }
+.wport__copy h3 em { font-family: var(--serif); font-style: italic; font-weight: 300; text-transform: none; font-stretch: 100%; letter-spacing: -.02em; }
+.wport__copy > p:not(.eyebrow) { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.4; max-width: 32em; }
+.wport__spec { margin: 22px 0 24px; border-top: 1px solid currentColor; }
+.wport__spec div { display: flex; justify-content: space-between; gap: 18px; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.wport__spec dt { font: 500 13px var(--mono); opacity: .8; }
+.wport__spec dd { font-weight: 600; text-align: right; }
+.wport .link { color: inherit; }
+
+/* motion: pinned, floods grow from the carton, panels swap */
+.motion .wport { height: 560vh; }
+.motion .wport__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.motion .wport__floods { display: block; position: absolute; inset: 0; }
+.motion .wport__flood { position: absolute; inset: 0; background: radial-gradient(circle at 63% 50%, var(--f), var(--t) 110%); clip-path: circle(0 at 63% 50%); visibility: hidden; overflow: hidden; }
+.motion .wport__flood b { position: absolute; left: 0; right: 0; top: 50%; margin-top: -.45em; text-align: center; font-family: var(--display); font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: min(36vw, 72vh); line-height: .9; color: rgba(255, 255, 255, .13); white-space: nowrap; will-change: transform; }
+.motion .wport__flood:nth-child(5) b { color: rgba(11, 13, 12, .08); }
+.motion .wport__title { display: block; position: absolute; left: var(--gut); top: 92px; z-index: 3; font-size: 13px; font-weight: 500; letter-spacing: .04em; opacity: .8; }
+.motion .wport__dots { display: grid; gap: 4px; position: absolute; right: var(--gut); top: 50%; transform: translateY(-50%); z-index: 3; }
+.wport__dots button { display: flex; align-items: center; justify-content: flex-end; gap: 10px; background: none; border: 0; color: inherit; font: 500 13px var(--mono); padding: 6px 0; cursor: pointer; opacity: .55; transition: opacity .3s; }
+.wport__dots button::after { content: ""; width: 24px; height: 2px; background: currentColor; transition: width .3s var(--ease); }
+.wport__dots button.is-on { opacity: 1; }
+.wport__dots button.is-on::after { width: 56px; }
+.motion .wport__panels { position: absolute; inset: 0; }
+.motion .wport__panel { position: absolute; inset: 0; background: none !important; padding: 120px calc(var(--gut) + 150px) 60px var(--gut); opacity: 0; visibility: hidden; will-change: transform, opacity; }
+.motion .wport__img { height: min(74vh, 680px); will-change: transform; }
+.motion .wport.is-ink .wport__title, .motion .wport.is-ink .wport__dots { color: var(--ink); }
+@media (max-width: 860px) {
+  .wport__panel { grid-template-columns: 1fr; }
+  .wport__img { order: 0; height: 38vh; }
+  .motion .wport__panel { padding: 70px var(--gut) 96px; align-content: start; gap: 8px; }
+  .motion .wport__img { height: 34vh; height: 34svh; }
+  .motion .wport__dots { top: auto; bottom: 14px; transform: none; left: var(--gut); right: var(--gut); grid-auto-flow: column; justify-content: space-between; }
+  .wport__dots button span { display: none; }
+  .wport__dots button::after { width: 100%; }
+  .wport__dots button { flex: 1; width: 44px; }
+  .motion .wport__flood b { font-size: 32vw; top: 30%; }
+  .wport__copy h3 { font-size: clamp(40px, 11vw, 64px); }
+  .wport__spec { margin: 12px 0 14px; } .wport__spec div { padding: 6px 0; font-size: 14px; }
+  .wport__copy > p:not(.eyebrow) { font-size: 15px; }
+}

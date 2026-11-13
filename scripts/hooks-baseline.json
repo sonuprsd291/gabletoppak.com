@@ -148,8 +148,6 @@
   "flood",
   "footword",
   "hero-line",
-  "hscroll",
-  "hscroll-track",
   "layer",
   "lead",
   "magnetic",
@@ -172,7 +170,10 @@
   "step",
   "stepno",
   "submit",
-  "whatsapp"
+  "whatsapp",
+  "wport",
+  "wport-dot",
+  "wport-panel"
  ],
  "liquid-soap-packaging-solutions/index.html": [
   "footword",

@@ -97,6 +97,45 @@
   });
 
   if (motion) initMotion();
+
+  /* ---------- Home: water portfolio (pinned floods + panels, scroll-driven) ---------- */
+  const wp = $('[data-wport]');
+  if (wp && motion) {
+    const fl = $$('.wport__flood', wp), pns = $$('[data-wport-panel]', wp), wdots = $$('[data-wport-dot]', wp);
+    const N = pns.length, sst = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const pos = () => { const r = wp.getBoundingClientRect(); return { top: r.top, span: wp.offsetHeight - innerHeight }; };
+    let last = null;
+    const draw = () => {
+      const { top, span } = pos();
+      const p = Math.min(1, Math.max(0, -top / span));
+      const S = -0.5 + p * (N - 0.5 + 0.35);
+      if (S === last) return; last = S;
+      const mob = innerWidth <= 860, cx = mob ? 50 : 63, cy = mob ? 30 : 50;
+      fl.forEach((f, i) => {
+        const e = S - i, rad = sst(-0.5, -0.06, e) * 150;
+        f.style.clipPath = `circle(${rad.toFixed(2)}vmax at ${cx}% ${cy}%)`;
+        f.style.visibility = rad > 0 ? 'visible' : 'hidden';
+        f.firstElementChild.style.transform = `translate3d(0,${(-e * 22).toFixed(2)}vh,0)`;
+      });
+      pns.forEach((pn, i) => {
+        const e = S - i, a = 1 - sst(0.36, 0.5, Math.abs(e));
+        pn.style.opacity = a; pn.style.visibility = a > 0.01 ? 'visible' : 'hidden'; pn.inert = a < 0.5;
+        $('.wport__copy', pn).style.transform = `translate3d(0,${(-e * 90).toFixed(1)}px,0)`;
+        $('.wport__img', pn).style.transform = `translate3d(0,${(-e * 36).toFixed(2)}vh,0) rotate(${(e * 14).toFixed(2)}deg) scale(${(1 - Math.min(0.25, Math.abs(e) * 0.4)).toFixed(3)})`;
+      });
+      const cur = Math.round(Math.min(N - 1, Math.max(0, S)));
+      wdots.forEach((dt, i) => dt.classList.toggle('is-on', i === cur));
+      wp.classList.toggle('is-ink', cur === N - 1 && S > N - 1.5);
+    };
+    wdots.forEach((dt, i) => dt.addEventListener('click', () => {
+      const { span } = pos(), y = wp.getBoundingClientRect().top + scrollY + span * ((i + 0.5) / (N - 0.5 + 0.35));
+      if (window.GTP.lenis) window.GTP.lenis.scrollTo(y); else scrollTo({ top: y, behavior: 'smooth' });
+    }));
+    let raf = 0; const tick = () => { raf = 0; draw(); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    addEventListener('resize', () => { last = null; draw(); });
+    draw();
+  }
   boot3D();
   heroIn();
 
