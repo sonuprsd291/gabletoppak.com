@@ -13,7 +13,7 @@
       <a href="/dairy-in-gabletop-pak/">Dairy in Gable Top Pak</a>
       <a href="/edible-oil-in-gabletop-pak/">Edible oil in Gable Top Pak</a>
       <a href="/liquid-soap-packaging-solutions/">Liquid soap in Gable Top Pak</a>
-      <a href="/other-possibilities/">Other possibilities</a>
+      <a href="/other-possibilities/">Dry food products</a>
     </div>
     <div>
       <h2 class="foot__h">Services</h2>

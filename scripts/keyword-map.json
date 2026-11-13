@@ -124,11 +124,11 @@
   "min_words": 400
  },
  "/other-possibilities/": {
-  "primary": "custom carton packaging",
+  "primary": "dry food carton packaging",
   "secondary": [
-   "food carton packaging",
-   "juice carton",
-   "gable top carton"
+   "masala packaging",
+   "rice packaging",
+   "dal packaging"
   ],
   "links_to": [
    "/white-labeling-services/"

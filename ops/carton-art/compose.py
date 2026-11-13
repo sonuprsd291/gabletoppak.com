@@ -41,7 +41,7 @@ side_q = [P['LT'], P['MT'], P['MB'], P['LB']]
 ref = np.percentile(lum[mask(front_q)], 96)  # brightest paper = full art colour
 
 
-def build(name, roof_hex, out):
+def build(name, roof_hex, out, cap=True):
     front = Image.open(os.path.join(HERE, f'{name}-front.png')).convert('RGB')
     side = Image.open(os.path.join(HERE, f'{name}-side.png')).convert('RGB')
     canvas = np.zeros((H, W, 3))
@@ -56,17 +56,27 @@ def build(name, roof_hex, out):
     yy, xx = np.mgrid[0:H, 0:W]
     edge = np.interp(xx, [P['LT'][0], P['MT'][0], P['RT'][0]], [P['LT'][1], P['MT'][1], P['RT'][1]])
     roof = (yy < edge + 2) & (rgb[..., 3] > 0)
-    cap = ((xx - 420) / 88) ** 2 + ((yy - 182) / 92) ** 2 < 1
-    roof &= ~cap
+    capm = ((xx - 424) / 98) ** 2 + ((yy - 178) / 86) ** 2 < 1
+    L = lum.copy()
+    if cap:
+        roof &= ~capm
+    else:
+        # no cap (dry goods): paint the roof slope through, interpolating its shading across each row
+        for y in range(H):
+            row = np.where(capm[y])[0]
+            if row.size:
+                a, b = row[0] - 3, row[-1] + 3
+                L[y, a:b + 1] = np.linspace(L[y, a], L[y, b], b - a + 1)
+        L = np.asarray(Image.fromarray(L.clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))).astype(float) * capm + L * ~capm
     rc = np.array([int(roof_hex[i:i + 2], 16) for i in (1, 3, 5)], float)
     canvas[roof] = rc
-    shade = np.clip(lum / ref, 0, 1.08)[..., None]
+    shade = np.clip(L / ref, 0, 1.08)[..., None]
     # light multiply: keep art colour, carry the render's shading and edge highlights
     out_rgb = canvas * (0.18 + 0.82 * shade)
     keep = ~(body | roof)
     out_rgb[keep] = rgb[keep][:, :3]
     # subtle specular from the original render on the body (highlights only)
-    hi = np.clip((lum - ref * 0.97) / (255 - ref * 0.97 + 1e-6), 0, 1)[..., None] * 0.25
+    hi = np.clip((L - ref * 0.97) / (255 - ref * 0.97 + 1e-6), 0, 1)[..., None] * 0.25
     out_rgb = out_rgb * (1 - hi) + 255 * hi
     res = np.dstack([out_rgb.clip(0, 255), rgb[..., 3]]).astype(np.uint8)
     im = Image.fromarray(res, 'RGBA')
