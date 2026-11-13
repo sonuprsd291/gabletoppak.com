@@ -226,23 +226,74 @@
     </div>
   </section>
 
-  <section class="shelf" data-hscroll aria-labelledby="shelf-title">
-    <div class="shelf__pin">
-      <div class="shelf__head">
-        <p class="eyebrow">Water portfolio</p>
-        <h2 id="shelf-title" data-split>Every water, <em>your</em> carton</h2>
+  <section class="wport" data-wport aria-labelledby="wport-title">
+    <div class="wport__pin">
+      <div class="wport__floods" aria-hidden="true">
+        <div class="wport__flood" style="--f:#0e9fd8;--t:#0a7eb0"><b>Drinking</b></div>
+        <div class="wport__flood" style="--f:#1b62e4;--t:#124bbb"><b>Mineral</b></div>
+        <div class="wport__flood" style="--f:#2f7a35;--t:#225c27"><b>Alkaline</b></div>
+        <div class="wport__flood" style="--f:#3b2a63;--t:#2a1d48"><b>Natural</b></div>
+        <div class="wport__flood" style="--f:#dff24b;--t:#c9dc2c"><b>Yours</b></div>
       </div>
-      <div class="shelf__track" data-hscroll-track>
-        <figure style="--c:#0e9fd8"><img src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" width="734" height="1536" alt="Aqua Veda packaged drinking water carton" loading="lazy"><figcaption><b>Aqua Veda</b> Packaged drinking water</figcaption></figure>
-        <figure style="--c:#4f97c4"><img src="/assets/img/cartons/nice-water-natural-mineral-water-carton.webp" width="708" height="1557" alt="Nice Water natural mineral water carton" loading="lazy"><figcaption><b>Nice Water</b> Natural mineral water</figcaption></figure>
-        <figure style="--c:#2c2433"><img src="/assets/img/cartons/klyn-naturally-alkaline-water-carton.webp" width="717" height="1550" alt="Klyn naturally alkaline water carton" loading="lazy"><figcaption><b>Klyn</b> Naturally alkaline water</figcaption></figure>
-        <figure style="--c:#f08a24"><img src="/assets/img/cartons/orange-flavoured-water-carton.webp" width="713" height="1536" alt="Orange flavoured water carton" loading="lazy"><figcaption><b>Orange</b> Flavoured water</figcaption></figure>
-        <figure style="--c:#e8359b"><img src="/assets/img/cartons/wedding-water-carton.webp" width="704" height="1580" alt="Aarav &amp; Meera wedding water carton" loading="lazy"><figcaption><b>Aarav &amp; Meera</b> Wedding water</figcaption></figure>
-        <figure style="--c:#0e9fd8"><img src="/assets/img/cartons/hotel-water-carton.webp" width="704" height="1580" alt="The Palms hotel water carton" loading="lazy"><figcaption><b>The Palms</b> Hotel water</figcaption></figure>
-        <figure style="--c:#7a1209"><img src="/assets/img/cartons/restaurant-water-carton.webp" width="704" height="1580" alt="Tandoor House restaurant water carton" loading="lazy"><figcaption><b>Tandoor House</b> Restaurant water</figcaption></figure>
-        <figure style="--c:#efb90f"><img src="/assets/img/cartons/cafe-water-carton.webp" width="704" height="1580" alt="Brew Bay cafe water carton" loading="lazy"><figcaption><b>Brew Bay</b> Cafe water</figcaption></figure>
-        <figure style="--c:#1b62e4"><img src="/assets/img/cartons/corporate-water-carton.webp" width="704" height="1580" alt="Summit Partners event water carton" loading="lazy"><figcaption><b>Summit Partners</b> Event water</figcaption></figure>
-        <figure style="--c:#2f7a35"><img src="/assets/img/cartons/private-label-water-carton.webp" width="704" height="1580" alt="Mira Springs private label water carton" loading="lazy"><figcaption><b>Mira Springs</b> Private label water</figcaption></figure>
+      <h2 id="wport-title" class="wport__title mono">Water portfolio</h2>
+      <nav class="wport__dots" aria-label="Water types">
+        <button type="button" data-wport-dot="0"><span>Drinking</span></button>
+        <button type="button" data-wport-dot="1"><span>Mineral</span></button>
+        <button type="button" data-wport-dot="2"><span>Alkaline</span></button>
+        <button type="button" data-wport-dot="3"><span>Natural alk.</span></button>
+        <button type="button" data-wport-dot="4"><span>Yours</span></button>
+      </nav>
+      <div class="wport__panels">
+        <article class="wport__panel" data-wport-panel>
+          <img class="wport__img" src="/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp" width="734" height="1536" alt="Aqua Veda packaged drinking water in a gable top carton" loading="lazy">
+          <div class="wport__copy">
+            <p class="eyebrow">01 / Packaged drinking water</p>
+            <h3>Packaged <em>drinking</em> water</h3>
+            <p>Responsibly sourced, then purified through multiple filtration and mineralisation stages. The everyday choice for offices, events and volume brands.</p>
+            <dl class="wport__spec"><div><dt>Standard</dt><dd>IS 14543 (BIS), FSSAI licensed</dd></div><div><dt>Treatment</dt><dd>Multi-stage filtration and mineralisation</dd></div><div><dt>Plant</dt><dd>Coimbatore, Tamil Nadu</dd></div><div><dt>Coming soon</dt><dd>West Bengal, Assam, Karnataka</dd></div><div><dt>Sizes</dt><dd>250, 330, 500, 750 ml</dd></div></dl>
+            <a class="link" href="/water-in-gabletop-pak/">Water in Gable Top Pak</a>
+          </div>
+        </article>
+        <article class="wport__panel" data-wport-panel>
+          <img class="wport__img" src="/assets/img/cartons/nice-water-natural-mineral-water-carton.webp" width="708" height="1557" alt="Nice Water natural mineral water in a gable top carton" loading="lazy">
+          <div class="wport__copy">
+            <p class="eyebrow">02 / Natural mineral water</p>
+            <h3>Natural <em>mineral</em> water</h3>
+            <p>From protected underground sources, with its naturally occurring minerals such as calcium and magnesium left as they are and nothing added to change the taste.</p>
+            <dl class="wport__spec"><div><dt>Standard</dt><dd>IS 13428 (BIS), FSSAI licensed</dd></div><div><dt>Minerals</dt><dd>Naturally present, not added</dd></div><div><dt>Plants</dt><dd>Haryana, Maharashtra, Uttarakhand</dd></div><div><dt>Coming soon</dt><dd>Himachal Pradesh</dd></div><div><dt>Sizes</dt><dd>250, 330, 500, 750 ml</dd></div></dl>
+            <a class="link" href="/water-in-gabletop-pak/">Water in Gable Top Pak</a>
+          </div>
+        </article>
+        <article class="wport__panel" data-wport-panel>
+          <img class="wport__img" src="/assets/img/cartons/spa-water-carton.webp" width="704" height="1580" alt="Alkaline water in a printed gable top carton" loading="lazy">
+          <div class="wport__copy">
+            <p class="eyebrow">03 / Alkaline water</p>
+            <h3><em>Alkaline</em> water</h3>
+            <p>Purified water with minerals added to raise the pH above neutral. A wellness positioning for gyms, spas, hotels and premium brands.</p>
+            <dl class="wport__spec"><div><dt>pH</dt><dd>Above 7, raised with added minerals</dd></div><div><dt>Base</dt><dd>Purified drinking water</dd></div><div><dt>Plant</dt><dd>Confirmed with your order</dd></div><div><dt>Sizes</dt><dd>250, 330, 500, 750 ml</dd></div></dl>
+            <a class="link" href="/water-in-gabletop-pak/">Water in Gable Top Pak</a>
+          </div>
+        </article>
+        <article class="wport__panel" data-wport-panel>
+          <img class="wport__img" src="/assets/img/cartons/klyn-naturally-alkaline-water-carton.webp" width="717" height="1550" alt="Klyn naturally alkaline water in a gable top carton" loading="lazy">
+          <div class="wport__copy">
+            <p class="eyebrow">04 / Naturally alkaline water</p>
+            <h3>Naturally <em>alkaline</em> water</h3>
+            <p>Water that is alkaline at the source, from the minerals it picks up underground. Nothing is added to lift the pH.</p>
+            <dl class="wport__spec"><div><dt>pH</dt><dd>Naturally above 7, at the source</dd></div><div><dt>Minerals</dt><dd>Naturally present, not added</dd></div><div><dt>Plant</dt><dd>Confirmed with your order</dd></div><div><dt>Sizes</dt><dd>250, 330, 500, 750 ml</dd></div></dl>
+            <a class="link" href="/water-in-gabletop-pak/">Water in Gable Top Pak</a>
+          </div>
+        </article>
+        <article class="wport__panel wport__panel--ink" data-wport-panel>
+          <img class="wport__img" src="/assets/img/cartons/private-label-water-carton.webp" width="704" height="1580" alt="A private label water brand in a gable top carton" loading="lazy">
+          <div class="wport__copy">
+            <p class="eyebrow">05 / White label water</p>
+            <h3><em>Your</em> water, your label</h3>
+            <p>Pick any of the four waters, then put your name on it. We source, fill, print all four sides and deliver, so you launch a water brand without a plant.</p>
+            <dl class="wport__spec"><div><dt>Water</dt><dd>Your choice of the four</dd></div><div><dt>Print</dt><dd>Your design on all four sides</dd></div><div><dt>First delivery</dt><dd>Typically 3 to 5 weeks from artwork approval</dd></div><div><dt>Sizes</dt><dd>250, 330, 500, 750 ml</dd></div></dl>
+            <a class="link" href="/white-labeling-services/">White label your water</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
