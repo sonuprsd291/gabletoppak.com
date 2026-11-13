@@ -842,3 +842,35 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 .motion .wport__floods { z-index: 0; }
 .apps[data-apps-skip] { height: 0; overflow: hidden; }
 .has-3d .apps[data-apps-skip] { height: 70vh; overflow: visible; }
+
+/* Sizes open the water portfolio: same pinned stage, cream first, then the floods take over */
+.wport__intro { position: relative; background: var(--paper); color: var(--ink); padding: clamp(70px, 9vw, 130px) var(--gut) clamp(40px, 5vw, 70px); overflow: hidden; }
+.wport__introcopy { position: relative; z-index: 1; max-width: 640px; }
+.wport__introcopy h2 { font-size: clamp(46px, 6.4vw, 108px); }
+.wport__introcopy .lede { margin-top: 14px; max-width: 32em; }
+.wport__ml { position: absolute; right: var(--gut); top: clamp(40px, 6vw, 90px); display: flex; align-items: flex-start; gap: .04em; font-family: var(--display); font-stretch: 62%; font-weight: 900; line-height: .8; font-size: min(30vw, 46vh); color: transparent; -webkit-text-stroke: 2px rgba(11, 13, 12, .14); pointer-events: none; }
+.wport__ml small { font-size: .22em; margin-top: .3em; -webkit-text-stroke: 0; color: rgba(11, 13, 12, .3); }
+.wport__sizes { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(6px, 2vw, 34px); margin-top: 40px; border-bottom: 2px solid var(--ink); }
+.wport__sizes figure { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; padding-bottom: 38px; transform-origin: 50% 100%; }
+.wport__sizes img { width: auto; object-fit: contain; filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .12)); transition: filter .4s; }
+.wport__sizes figure:nth-child(1) img { height: clamp(120px, 15vw, 230px); }
+.wport__sizes figure:nth-child(2) img { height: clamp(134px, 17vw, 258px); }
+.wport__sizes figure:nth-child(3) img { height: clamp(154px, 20vw, 300px); }
+.wport__sizes figure:nth-child(4) img { height: clamp(172px, 22vw, 336px); }
+.wport__sizes figure:nth-child(5) img { height: clamp(190px, 24.5vw, 372px); }
+.wport__sizes figcaption { position: absolute; bottom: 8px; font-size: clamp(11px, 1.1vw, 14px); padding: 3px 10px; border-radius: 999px; transition: background .3s, color .3s; }
+.wport__sizes figure.is-on figcaption { background: var(--ink); color: var(--lime); }
+
+.motion .wport { height: 760vh; background: var(--paper); }
+.motion .wport__intro { position: absolute; inset: 0; z-index: 0; display: flex; flex-direction: column; justify-content: space-between; padding-top: clamp(96px, 11vh, 140px); }
+.motion .wport__floods { z-index: 1; }
+.has-3d.motion .wport__canvas { z-index: 2; }
+.motion .wport__panels { z-index: 3; }
+.motion .wport__title, .motion .wport__dots { z-index: 4; transition: opacity .3s; }
+.motion .wport:not(.is-port) .wport__title, .motion .wport:not(.is-port) .wport__dots { opacity: 0; pointer-events: none; }
+.motion .wport__sizes figure { will-change: transform, opacity; }
+@media (max-width: 860px) {
+  .wport__ml { font-size: 34vw; top: auto; bottom: 34%; right: 8px; }
+  .motion .wport__intro { padding-top: 84px; padding-bottom: 96px; }
+  .wport__sizes figcaption { font-size: 10px; padding: 2px 6px; }
+}
