@@ -840,3 +840,5 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 .motion .wport__panels { z-index: 2; }
 .wport.is-3d .wport__img { visibility: hidden !important; }
 .motion .wport__floods { z-index: 0; }
+.apps[data-apps-skip] { height: 0; overflow: hidden; }
+.has-3d .apps[data-apps-skip] { height: 70vh; overflow: visible; }
