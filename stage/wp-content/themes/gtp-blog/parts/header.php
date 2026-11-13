@@ -17,12 +17,12 @@
       <button type="button" aria-expanded="false" aria-controls="mega-uses">White labeling <i aria-hidden="true"></i></button>
       <div class="mega mega--uses" id="mega-uses">
         <a class="mega__main mega__hub" href="/white-labeling-services/" style="--c:#dff36b"><em>Overview</em><img src="/assets/img/cartons/blank-gable-top-pak-logo-carton.webp" alt="" loading="lazy" width="704" height="1580"><b>White labeling</b><span>Your brand on our water: design, filling and delivery</span></a>
-        <a href="/wedding-water/" style="--c:#8d1a4a"><img src="/assets/img/cartons/m/wedding-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Weddings</b><span>Names, monogram, date</span></a>
-        <a href="/hotel-water/" style="--c:#0b5148"><img src="/assets/img/cartons/m/hotel-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Hotels</b><span>Rooms, banquets, spas</span></a>
-        <a href="/restaurant-water/" style="--c:#9a3412"><img src="/assets/img/cartons/m/restaurant-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Restaurants</b><span>Logo and menu QR</span></a>
-        <a href="/cafe-water/" style="--c:#553a23"><img src="/assets/img/cartons/m/cafe-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Cafes</b><span>Cartons people photograph</span></a>
-        <a href="/corporate-water/" style="--c:#172c6b"><img src="/assets/img/cartons/m/corporate-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Offices and events</b><span>Meetings, gifting, CSR</span></a>
-        <a href="/private-label-water/" style="--c:#0b5c72"><img src="/assets/img/cartons/m/private-label-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Private label</b><span>Launch your water brand</span></a>
+        <a href="/wedding-water/" style="--c:#f6d9e2"><img src="/assets/img/cartons/m/wedding-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Weddings</b><span>Names, monogram, date</span></a>
+        <a href="/hotel-water/" style="--c:#d4eadf"><img src="/assets/img/cartons/m/hotel-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Hotels</b><span>Rooms, banquets, spas</span></a>
+        <a href="/restaurant-water/" style="--c:#fcdcc8"><img src="/assets/img/cartons/m/restaurant-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Restaurants</b><span>Logo and menu QR</span></a>
+        <a href="/cafe-water/" style="--c:#f0e2d0"><img src="/assets/img/cartons/m/cafe-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Cafes</b><span>Cartons people photograph</span></a>
+        <a href="/corporate-water/" style="--c:#d9e1f7"><img src="/assets/img/cartons/m/corporate-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Offices and events</b><span>Meetings, gifting, CSR</span></a>
+        <a href="/private-label-water/" style="--c:#d2ecf3"><img src="/assets/img/cartons/m/private-label-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Private label</b><span>Launch your water brand</span></a>
       </div>
     </div>
     <a href="/contract-manufacturing/">Contract Manufacturing</a>
