@@ -703,3 +703,7 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 .mega--uses a:not(.mega__hub) img { height: 190px; right: 4px; top: 4px; }
 .mega--uses a:not(.mega__hub) b { font-size: 26px; }
 .mega--list { grid-template-columns: repeat(auto-fill, 196px); }
+
+/* White labeling menu: soft tints so the printed cartons carry the colour */
+.mega--uses a:not(.mega__hub) { color: var(--ink); }
+.mega--uses a:not(.mega__hub):hover { filter: saturate(1.25) brightness(.97); }
