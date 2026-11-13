@@ -692,3 +692,14 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 .mega--uses img { height: 210px; right: 0; top: 2px; }
 .mega--uses b { font-size: 26px; }
 .mega--list { grid-template-columns: repeat(auto-fill, 196px); justify-content: center; }
+
+/* Applications without dairy; White labeling: overview tile plus six uses in two rows */
+.mega { grid-template-columns: 1.6fr repeat(3, 1fr); }
+.mega--uses { grid-template-columns: 1.3fr repeat(3, 1fr); grid-template-rows: repeat(2, 208px); }
+.mega--uses a { min-height: 0; }
+.mega--uses .mega__hub { grid-row: span 2; color: var(--ink); }
+.mega--uses .mega__hub img { height: 300px; right: 14px; top: 26px; }
+.mega--uses .mega__hub em { background: var(--ink); color: var(--lime); }
+.mega--uses a:not(.mega__hub) img { height: 190px; right: 4px; top: 4px; }
+.mega--uses a:not(.mega__hub) b { font-size: 26px; }
+.mega--list { grid-template-columns: repeat(auto-fill, 196px); }
