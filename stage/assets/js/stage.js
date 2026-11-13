@@ -24,6 +24,7 @@ const SKUS = {
   restaurant:{ file: 'restaurant-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#a33510', name: 'Tandoor House', kind: 'Restaurant water' },
   cafe:     { file: 'cafe-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#4a3020', name: 'Brew Bay', kind: 'Cafe water' },
   corporate:{ file: 'corporate-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#14275f', name: 'Summit Partners', kind: 'Corporate water' },
+  spa:      { file: 'spa-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#5f8a74', name: 'The Palms Spa', kind: 'Alkaline water' },
   mira:     { file: 'private-label-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#0b5c72', name: 'Mira Springs', kind: 'Private label water' },
   savora:   { file: 'savora-shampoo-carton.webp', W: 730, H: 1557, x0: 51, y0: 42, top: '#f1f1f1', name: 'Savora', kind: 'Shampoo' },
 };
@@ -595,6 +596,58 @@ async function initSpinner(canvas) {
   stage.start();
 }
 
+
+/* ---------- Home: water portfolio, one lead carton per panel (same motion language as the hero panels) ---------- */
+async function initWater(canvas) {
+  const sec = canvas.closest('[data-wport]');
+  const PANELS = [
+    { lead: 'aqua', sat: ['corporate', 'restaurant'] },
+    { lead: 'nice', sat: ['hotel', 'wedding'] },
+    { lead: 'spa', sat: ['cafe'] },
+    { lead: 'klyn', sat: ['corporate'] },
+    { lead: 'mira', sat: ['wedding', 'hotel'] },
+  ];
+  const stage = new Stage(canvas, { dist: 11 });
+  stage.observe(sec);
+  const keys = [...new Set(PANELS.flatMap(p => [p.lead, ...p.sat]))];
+  const texs = await loadTextures(stage, keys);
+  // every panel gets its own carton meshes, so a satellite can sit in two panels at once during a swap
+  const sets = PANELS.map(p => [p.lead, ...p.sat].filter(k => texs[k]).map((k, n) => {
+    const c = skuCarton(k, texs[k]); c.visible = false; c.userData.n = n; stage.scene.add(c); return c;
+  }));
+  const N = PANELS.length, st = { S: -0.5, mx: 0, my: 0 };
+  addEventListener('pointermove', e => { st.mx = (e.clientX / innerWidth) * 2 - 1; st.my = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+  stage.ticks.push(t => {
+    const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
+    const p = clamp(-r.top / span, 0, 1), target = -0.5 + p * (N - 0.15);
+    st.S += (target - st.S) * 0.14;
+    const mobile = stage.camera.aspect < 0.9;
+    const fit = mobile ? Math.min(0.62, stage.viewH / 9.6) : Math.min(1.25, stage.viewH / 4.4);
+    const cx = mobile ? 0 : stage.viewW * 0.21, cy = mobile ? stage.viewH * 0.24 : -0.15;
+    sets.forEach((cs, i) => {
+      const e = st.S - i;
+      cs.forEach(c => {
+        const n = c.userData.n, lead = n === 0;
+        const vis = Math.abs(e) < (lead ? 0.75 : 0.62);
+        c.visible = vis;
+        if (!vis) return;
+        if (lead) {
+          c.position.set(cx + Math.sin(t * 0.5) * 0.04, cy - e * stage.viewH * 0.95 + Math.sin(t * 0.8) * 0.05, 0.4);
+          c.scale.setScalar(fit * (1 - Math.min(0.2, Math.abs(e) * 0.3)));
+          c.rotation.set(0.1 + st.my * 0.05, -0.55 + e * 2.6 + st.mx * 0.3 + t * 0.08, -e * 0.25 + Math.sin(t * 0.5) * 0.03);
+        } else {
+          const side = n % 2 ? -1 : 1, spread = mobile ? stage.viewW * 0.32 : Math.min(stage.viewW * 0.12, 1.6);
+          c.position.set(cx + side * spread + Math.sin(t * 0.4 + n) * 0.08, cy + (side > 0 ? 0.55 : -0.5) * fit - e * stage.viewH * (1.25 + n * 0.2) + Math.sin(t * 0.7 + n) * 0.08, -3 - n * 0.4);
+          c.scale.setScalar(fit * 0.58);
+          c.rotation.set(0.14, 0.42 * side + t * 0.12 + e * 1.6, -0.14 * side);
+        }
+      });
+    });
+    if (!sec.classList.contains('is-3d')) sec.classList.add('is-3d');
+  });
+  stage.start();
+}
+
 /* ---------- Configurator: type a brand, see it printed ---------- */
 const ART = 1024;
 function ink(hex) {
@@ -771,6 +824,7 @@ export function boot() {
   const home = document.querySelector('canvas[data-stage="home"]');
   if (home) jobs.push(initHome(home));
   document.querySelectorAll('canvas[data-stage="spinner"]').forEach(c => jobs.push(initSpinner(c)));
+  document.querySelectorAll('canvas[data-stage="water"]').forEach(c => jobs.push(initWater(c)));
   document.querySelectorAll('[data-configurator]').forEach(r => jobs.push(initConfigurator(r)));
   return Promise.all(jobs);
 }
