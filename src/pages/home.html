@@ -103,8 +103,10 @@
       <h2 id="compare-title" data-split>Carton, bottle or <em>glass?</em></h2>
       <p class="lede">How a Gable Top Pak carton compares with the packs your customers already know.</p>
     </header>
-    <div class="compare__wrap" data-reveal>
+    <p class="compare__hint mono" aria-hidden="true">Swipe to compare</p>
+    <div class="compare__wrap" data-reveal tabindex="0" aria-label="Comparison table, scrolls sideways">
       <table class="compare__t">
+        <colgroup><col class="c-f"><col class="c-us"><col><col><col></colgroup>
         <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="is-us">Gable Top Pak carton</th><th scope="col">PET bottle</th><th scope="col">Glass bottle</th><th scope="col">Aseptic carton</th></tr></thead>
         <tbody>
           <tr><th scope="row">Main material</th><td class="is-us">74% FSC-certified paperboard</td><td>PET plastic</td><td>Glass</td><td>Mostly paperboard</td></tr>
