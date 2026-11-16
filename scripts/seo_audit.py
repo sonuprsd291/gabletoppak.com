@@ -32,7 +32,7 @@ class P(HTMLParser):
             if a.get("name") == "description": self.desc = a.get("content", "")
             if (a.get("property") or "").startswith("og:"): self.og[a["property"]] = a.get("content", "")
         if t == "link" and a.get("rel") == "canonical": self.canon = a.get("href", "")
-        if t == "title": self._tag = "title"; self._buf = ""
+        if t == "title" and not self.title: self._tag = "title"; self._buf = ""
         if t in ("h1", "h2", "h3"): self._tag = t; self._buf = ""
         if t == "img": self.imgs.append((a.get("src", ""), a.get("alt")))
         if t == "a" and a.get("href"): self._a = a["href"]; self._atext = a.get("aria-label", "")

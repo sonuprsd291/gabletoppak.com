@@ -570,5 +570,21 @@
   ],
   "min_words": 500,
   "max_title": 66
+ },
+ "/contract-manufacturing/": {
+  "primary": "water contract manufacturing",
+  "secondary": [
+   "contract manufacturing water",
+   "water co-packing",
+   "private label water manufacturer"
+  ],
+  "links_to": [
+   "/get-a-quote/"
+  ],
+  "schema": [
+   "FAQPage",
+   "BreadcrumbList"
+  ],
+  "min_words": 450
  }
 }
