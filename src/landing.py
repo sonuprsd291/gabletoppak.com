@@ -50,13 +50,13 @@ USE_CASES = [
     {
         "slug": "/wedding-water/", "key": "weddings", "nav": "Wedding water",
         "title": "Custom Water Bottles for Weddings | Gable Top Pak",
-        "desc": "Order custom water bottles for your wedding in printed paper cartons. Add names, monogram and date on all four sides. Get a quote from Gable Top Pak today.",
+        "desc": 'Custom water bottles for weddings in paper carton bottles. Print your names, monogram and date for every function. Request a quote from Gable Top Pak.',
         "name": "Wedding water", "crumb": "Wedding water", "word": "Wedding",
         "flood": "#b4235f", "flood2": "#8d1a4a",
         "kicker": "Use case / Weddings", "h1": "Custom water bottles for weddings",
-        "lede": "India's first gable top carton water for weddings: personalised water with your names, monogram and date, printed on all four sides of a paper carton.",
-        "answer_q": "What are customised wedding water bottles?",
-        "answer": "Customised wedding water bottles are drinking water packs printed with the couple's names, monogram, wedding date or event design. Gable Top Pak fills the water in a paper carton instead of a plastic bottle and prints your design on all four sides, so every guest holds a keepsake that matches your wedding theme. Choose 250 ml, 330 ml or 500 ml, and tell us your delivery city, quantity and date.",
+        "lede": 'Personalised paper carton bottles for your wedding, printed with your names, monogram and date. Match the design to your invitation and plan water across welcome hampers, ceremonies and receptions.',
+        "answer_q": 'How do custom water bottles for weddings work?',
+        "answer": 'Custom water bottles for weddings are personalised drinking-water packs for your guests. Ours are paperboard carton bottles rather than plastic bottles, with space for your names, date, monogram and event details. Choose a size for each function, approve the artwork and confirm the delivery venue. We handle printing, water filling and packing; first delivery typically takes 3 to 5 weeks from artwork approval.',
         "range_title": "Personalised water for every wedding event",
         "range": [
             card("Mehendi and sangeet", "Small 250 ml cartons in your function's colours, easy for guests to carry between events and dances.", WED_MEHENDI),
@@ -69,27 +69,21 @@ USE_CASES = [
             ("Approve your design", "Send your invitation artwork or ask our team for design help. All four sides of the carton can be printed."),
             ("Receive it before the event", "We fill, pack and deliver to your venue city. First delivery typically takes 3 to 5 weeks from artwork approval, so order early."),
         ],
-        "sizes": [250, 330, 500],
+        "sizes": [250, 330],
         "closing": "Your wedding, on <em>every guest's</em> table.",
         "form": "wedding",
-        "faq": [
-            ("How much notice do you need for wedding water bottles?", "First delivery typically takes 3 to 5 weeks from artwork approval, and timing depends on quantity and design. Start at least 6 weeks before the wedding so there is time to approve the design."),
-            ("What is the minimum order for customised wedding water?", "Wedding orders on our form start from 5,000 cartons. Choose the range closest to your guest list and number of events, and our team will confirm what fits."),
-            ("Which cities do you deliver wedding water to?", "Our wedding form covers Delhi, Mumbai, Pune, Hyderabad, Udaipur, Goa, Jaipur, Chennai, Bengaluru, Ahmedabad, Vadodara, Chandigarh, Amritsar and Ludhiana. For another city, mention it under special requirements and we will check."),
-            ("Can you design the carton for us?", "Yes. Send your invitation or theme and choose Need Design Assistance on the form. Our team prepares a design for your approval before anything is printed."),
-            ("Are paper cartons better than plastic bottles at a wedding?", "They replace a plastic bottle with a carton made of 74% FSC-certified paperboard, and they give you four full sides for your design. They are recyclable where carton recycling exists, and the resealable cap lets guests carry them through the event."),
-        ],
+        "faq": [['What is a wedding carton bottle?', 'A wedding carton bottle is a paperboard gable top water pack with a resealable cap, printed with your names and wedding design. Your artwork can cover four sides of the carton bottle.'], ['Which sizes can we choose for wedding water?', 'The wedding range shown here includes 250 ml and 330 ml cartons. Tell us how you will serve the water at each function and ask the team to confirm the size and quantity for your order.'], ['What is the minimum order for wedding water cartons?', 'Our wedding enquiry form starts at 5,000 cartons. Share your total requirement and the number of designs; the team will confirm the production quantity for each design in the quotation.'], ['How far ahead should we order?', 'Allow time for the design as well as production. First delivery typically takes 3 to 5 weeks from artwork approval, depending on the order. Start around six weeks before the first function and confirm the delivery date with the team.'], ['Can planners or venues order on behalf of the couple?', 'Yes. A planner, caterer or venue can coordinate the enquiry and receiving arrangements. Nominate one person to give final artwork approval so the names, dates and design are confirmed before printing.'], ['Can different functions have different designs?', 'Yes. Share the design and quantity required for each function. Each artwork needs its own approval, and the team will confirm the batch quantities and production plan.'], ['Where can wedding water be delivered?', 'Our wedding enquiry form includes Delhi, Mumbai, Pune, Hyderabad, Udaipur, Goa, Jaipur, Chennai, Bengaluru, Ahmedabad, Vadodara, Chandigarh, Amritsar and Ludhiana. For another location, include the venue details so supply can be checked.']],
     },
     {
         "slug": "/hotel-water/", "key": "hotels", "nav": "Hotel water",
         "title": "Custom Water Bottles for Hotels in India | Gable Top Pak",
-        "desc": "Custom branded water bottles for hotels and resorts, in eco-friendly paper cartons. Your logo on four sides, with filling and delivery handled. Get a quote.",
+        "desc": 'Custom water bottles for hotels in branded paper carton bottles. Plan sizes for rooms, restaurants and banquets with Gable Top Pak. Request a quote.',
         "name": "Hotel water", "crumb": "Hotel water", "word": "Hotels",
         "flood": "#0f6b5f", "flood2": "#0b5148",
         "kicker": "Use case / Hotels and resorts", "h1": "Custom water bottles for hotels",
-        "lede": "Hotel branded water in a paper carton: your logo in every room, restaurant and banquet, without running a bottling line or adding more plastic to your operation.",
-        "answer_q": "How can a hotel get its own branded water?",
-        "answer": "A hotel gets its own branded water through a white label supplier. Gable Top Pak sources and fills natural mineral, packaged drinking or alkaline water, prints your hotel's design on all four sides of a paper carton and delivers it. You approve the artwork and place the order. There is no plant to run, and first delivery typically takes 3 to 5 weeks from artwork approval.",
+        "lede": 'Branded paper carton bottles for hotel rooms, restaurants, banquets and spa service. Serve your own water in a resealable gable top carton bottle that carries your property identity.',
+        "answer_q": 'What should hotels consider when ordering branded water?',
+        "answer": 'Custom water bottles for hotels can be supplied as printed gable top carton bottles carrying your property name, logo and guest information. Plan separately for rooms, restaurants, meetings and banquets: each setting may need a different size or replenishment schedule. Gable Top Pak handles sourcing, carton printing, filling and delivery, while you approve the water type, artwork and order volume.',
         "range_title": "Where hotels use branded water",
         "range": [
             card("In-room welcome", "A premium 500 ml or 750 ml carton on the bedside table, with a QR code for room service or your loyalty programme.", HOTEL_ROOM),
@@ -104,23 +98,18 @@ USE_CASES = [
         ],
         "sizes": [330, 500, 750],
         "closing": "Make the water in the room <em>part of the stay.</em>",
-        "faq": [
-            ("What sizes suit hotel rooms?", "White label water cartons come in 330 ml, 500 ml and 750 ml. Hotels often choose 500 ml or 750 ml for rooms and 330 ml for banquets and meetings. Our team can suggest a mix for your occupancy and outlets."),
-            ("Can a hotel group use one design across properties?", "Yes. You can run one group design, or change the artwork for each property. Tell us your properties and volumes on the quote form, and we will advise how to plan the orders."),
-            ("Which water types can a hotel choose?", "Natural mineral water, packaged drinking water and alkaline water. Availability depends on the plant closest to your property."),
-            ("Is carton water safe for guests?", "Yes. The water touches only a food-grade inner layer, and the cartons are BPA-free. The layers keep out moisture, light and outside contaminants, and our plants maintain the necessary licences and quality-testing labs."),
-        ],
+        "faq": [['Which water types can a hotel choose?', 'Our current range includes natural mineral water, packaged drinking water and alkaline water. Ask the team to confirm availability for your property, chosen carton and order volume.'], ['Which sizes suit rooms and banquets?', 'The hotel range includes 330 ml, 500 ml and 750 ml. Plan the size around your serving style: a meeting place setting, an in-room welcome and restaurant service may need different quantities.'], ['Can a hotel group use one design across properties?', 'Yes. Share the properties, delivery locations and quantities. You can discuss one group design or property-specific artwork, with production quantities confirmed for each design.'], ['Can we print guest service QR codes?', 'Yes. Link to your guest directory, dining page or booking service. Check the destination and scan the code on the proof before approving production.'], ['How should we plan recurring hotel orders?', 'Estimate normal usage separately from banquets and seasonal peaks. Share the forecast, receiving arrangements and storage capacity so the team can discuss order quantities and delivery planning.'], ['How long does the first hotel water order take?', 'First delivery typically takes 3 to 5 weeks from artwork approval. Confirm the schedule for your volume and delivery location before tying it to a property opening or major event.']],
     },
     {
         "slug": "/restaurant-water/", "key": "restaurants", "nav": "Restaurant water",
         "title": "Custom Branded Water Bottles for Restaurants | Gable Top Pak",
-        "desc": "Custom branded water bottles for restaurants, in paper cartons with your logo and menu QR on four sides. Private label water, filled and delivered. Get a quote.",
+        "desc": 'Custom branded water bottles for restaurants in paper carton bottles. Add your logo and menu QR for table service and takeaway. Request a quote.',
         "name": "Restaurant water", "crumb": "Restaurant water", "word": "Dining",
         "flood": "#c2410c", "flood2": "#9a3412",
         "kicker": "Use case / Restaurants", "h1": "Custom branded water bottles for restaurants",
-        "lede": "Private label water for restaurants: your logo at the table and on every delivery, in an eco-friendly water carton that does the work of a menu card.",
-        "answer_q": "Why should a restaurant serve its own branded water?",
-        "answer": "A restaurant that serves its own branded water puts its logo on the one item nearly every table orders. With Gable Top Pak, your design and a QR code to your menu or loyalty programme go on all four sides of a paper carton. We source and fill the water and deliver it, so you can offer your own water without any bottling equipment.",
+        "lede": 'Your restaurant’s water, in branded paper carton bottles for table service, takeaway and delivery. Print your identity and a menu QR code on four panels, with a resealable cap for pouring.',
+        "answer_q": 'How can restaurants introduce their own branded water?',
+        "answer": 'Custom branded water bottles for restaurants let your house identity carry through to the water served with a meal. Our format is a resealable paperboard carton bottle with four printable sides for your restaurant name, design and menu QR code. Plan the carton size around table service or takeaway, and share your expected monthly usage so the team can prepare an order and replenishment proposal.',
         "range_title": "Ways restaurants use branded water",
         "range": [
             card("Table service", "A 330 ml or 500 ml carton in your colours, part of how your table looks.", REST_TABLE),
@@ -133,25 +122,20 @@ USE_CASES = [
             ("Make the table look like you", "Four printable sides, in your brand colours, instead of another company's logo on the table."),
             ("Show customers you care", "Move away from plastic bottles with a carton that is 74% FSC-certified paperboard."),
         ],
-        "sizes": [330, 500, 750],
+        "sizes": [500, 750],
         "closing": "The next thing on the table <em>is your brand.</em>",
-        "faq": [
-            ("Can a single restaurant order, or only chains?", "Both. Our packaging is designed for independent businesses and established brands. Share your outlets and expected monthly volume on the quote form and we will advise on the right starting point."),
-            ("What can we print on the carton?", "Your logo, colours, messaging, social handles and QR codes that link to menus or loyalty programmes. All four sides are printable, and our design team can help."),
-            ("How long does the first order take?", "First delivery typically takes 3 to 5 weeks from artwork approval. It depends on the order volume and the complexity of the design."),
-            ("Do we need a licence to serve our own branded water?", "We identify the water source and maintain the licences for production. Ask our team what applies to your brand and market when you request a quote."),
-        ],
+        "faq": [['Can an independent restaurant order branded water?', 'Yes. Independent restaurants and chains can enquire. Share your expected quantity and the number of designs so the team can confirm the production requirement and commercial terms.'], ['What is a restaurant carton bottle?', 'A restaurant carton bottle is a paperboard gable top water pack with a resealable cap. Your restaurant design is printed on four sides, with space for a menu QR code and product information.'], ['Can we include a menu QR code?', 'Yes. Supply the final menu, reservation or ordering link with the artwork. Check that the printed code is readable on the proof and keep the destination page current.'], ['Can branches use different artwork?', 'Share the design and volume for each branch. Separate artwork needs its own approval and production quantity; the team will confirm how to plan the batches.'], ['What affects the restaurant water quote?', 'The water type, carton size, total quantity, number of artworks and delivery addresses all affect the proposal. Send these together so pricing covers the intended order.'], ['How soon can we receive the first order?', 'First delivery typically takes 3 to 5 weeks from artwork approval, subject to the order and delivery plan. Include any opening or menu-launch date in the enquiry.']],
     },
     {
         "slug": "/cafe-water/", "key": "cafes", "nav": "Cafe water",
         "title": "Branded Water Bottles for Cafes | Gable Top Pak",
-        "desc": "Branded water bottles for cafes in paper cartons people photograph. Your logo, colours and QR code on all four sides, in 330 to 750 ml. Get a quote today.",
+        "desc": 'Branded water bottles for cafes in printed paper carton bottles. Add your logo and menu QR for counter and takeaway service. Request a quote.',
         "name": "Cafe water", "crumb": "Cafe water", "word": "Cafes",
         "flood": "#6d4c2f", "flood2": "#553a23",
         "kicker": "Use case / Cafes", "h1": "Branded water bottles for cafes",
-        "lede": "White label water for cafes: a carton as considered as your coffee, in your own colours, on the counter and in every customer's photos.",
-        "answer_q": "What is white label water for cafes?",
-        "answer": "White label water for cafes is drinking water sold under the cafe's own name. Gable Top Pak sources and fills the water, prints your design on all four sides of a paper carton and delivers it to you. It gives you a counter product that carries your brand, and customers take it with them when they leave.",
+        "lede": 'Paper carton bottles that match your cafe’s counter, takeaway bags and visual identity. Serve branded water with your logo, social handle or menu QR code across four printable sides.',
+        "answer_q": 'How do branded water bottles for cafes fit the counter?',
+        "answer": 'Branded water bottles for cafes can be made as gable top paper carton bottles for counter sales, dine-in service and takeaway orders. Use the print space for your cafe identity, menu link or loyalty programme, while keeping product information easy to read. Share your expected usage, available storage and preferred size so the team can help plan a practical first order.',
         "range_title": "What a branded carton does for a cafe",
         "range": [
             card("On the counter", "A shelf of cartons in your colours adds a grab-and-go product that looks like it belongs in your cafe.", CAFE_COUNTER),
@@ -164,25 +148,20 @@ USE_CASES = [
             ("Approve the design", "See your artwork across the four sides of the carton before production starts."),
             ("Stock your counter", "We fill and deliver. First delivery typically takes 3 to 5 weeks from artwork approval."),
         ],
-        "sizes": [330, 500, 750],
+        "sizes": [250, 330],
         "closing": "Give your regulars something <em>to carry out.</em>",
-        "faq": [
-            ("Is this suitable for one small cafe?", "Yes. Our packaging is designed for entrepreneurial companies as well as established brands. Share your expected volume on the quote form and we will advise on the right starting point."),
-            ("Which size sells best at a cafe counter?", "Most cafes look at 330 ml and 500 ml for grab-and-go, and 750 ml for customers staying longer. Our team can help you choose based on your space and customers."),
-            ("Can we change the design for seasons or events?", "Yes. All four sides are printable, so you can plan a new design with a future order. Tell us what you have in mind when you ask for a quote."),
-            ("Can you pack iced coffee or other drinks as well?", "Yes, gable top cartons also suit products such as iced coffee and flavoured dairy. See <a href=\"/dairy-in-gabletop-pak/\">dairy in Gable Top Pak</a> or ask our team about your recipe."),
-        ],
+        "faq": [['Can a single cafe order its own branded water?', 'Yes. Share your expected usage, preferred size and delivery location. The team will confirm the suitable order quantity and pricing; a small serving size does not mean a short printing run.'], ['Which sizes are shown in the cafe range?', 'This page features 250 ml and 330 ml paper cartons. If you need another size, include it in the enquiry so the team can confirm options for your water type and order.'], ['Can we add a loyalty or menu QR code?', 'Yes. Provide a link you control and check the code on the proof. A maintained destination lets you update the menu or loyalty information without changing the printed link.'], ['Can we change the artwork for another season?', 'Yes. Discuss the new design when planning the next order. Printing quantity, proof approval and production timing need to be confirmed for each artwork.'], ['Does carton water also suit takeaway service?', 'A resealable cap makes the format suitable to consider for takeaway. Share the size and expected volume so the team can assess the order alongside your storage and serving needs.'], ['Can you help with packaging for a dairy-based cafe drink?', 'Gable top cartons are also used for refrigerated dairy drinks. See <a href="/dairy-in-gabletop-pak/">milk carton packaging</a> and send the formulation, filling and cold-chain requirements for a separate assessment.']],
     },
     {
         "slug": "/corporate-water/", "key": "offices", "nav": "Corporate water",
         "title": "Corporate Branded Water Bottles with Logo | Gable Top Pak",
-        "desc": "Corporate branded water bottles with your company logo, in paper cartons. For offices, conferences, gifting and CSR, with printing and delivery handled.",
+        "desc": 'Corporate branded water bottles in paper carton bottles with your company logo. Plan water for offices, conferences and launches. Request a quote.',
         "name": "Corporate water", "crumb": "Corporate water", "word": "Corporate",
         "flood": "#1e3a8a", "flood2": "#172c6b",
         "kicker": "Use case / Offices and events", "h1": "Corporate branded water bottles",
-        "lede": "Company logo water bottles for offices, conferences and client gifting, in custom printed water cartons that show your plastic-reduction efforts in every meeting.",
-        "answer_q": "What are corporate branded water bottles?",
-        "answer": "Corporate branded water bottles are drinking water packs printed with a company's logo and message. Gable Top Pak makes them as paper cartons, with your design on all four sides and a QR code to any page you choose. Use them in offices, meetings, conferences, product launches and CSR programmes, while we handle the sourcing, filling and delivery.",
+        "lede": 'Company-branded paper carton bottles for meeting rooms, conferences and product launches. Put your logo, event identity and useful QR links on resealable water packs.',
+        "answer_q": 'What should corporate branded water bottles include?',
+        "answer": 'Corporate branded water bottles are water packs printed with your company or event identity. Gable Top Pak supplies them as paperboard carton bottles, with space for a logo, message and QR code. Use a reusable company design for regular office supply or an event-specific design for a conference or launch. Confirm the delivery site, serving date, carton size and quantity when requesting a quote.',
         "range_title": "Where companies use their own water",
         "range": [
             card("Offices and meeting rooms", "A daily reminder of your brand and values, at every desk and client meeting.", CORP_OFFICE),
@@ -195,25 +174,20 @@ USE_CASES = [
             ("A visible sustainability choice", "74% FSC-certified paperboard and BPA-free, for teams working to reduce single-use plastic."),
             ("Measurable events", "Use a separate QR code for each event or message to see which ones people respond to."),
         ],
-        "sizes": [330, 500, 750],
+        "sizes": [330, 500],
         "closing": "Put your brand <em>in every meeting.</em>",
-        "faq": [
-            ("Can we print a different design for one event?", "Yes. Tell us the event, quantity and date on the quote form. First delivery typically takes 3 to 5 weeks from artwork approval, so plan ahead for event dates."),
-            ("Can we use branded water as a marketing campaign?", "Yes. A <a href=\"/free-water-campaign/\">free water campaign</a> hands out cartons carrying your ad at high-footfall places, and QR codes let you measure the response."),
-            ("Are the cartons recyclable?", "Yes, where carton recycling exists. Recycling separates the paper fibre from the plastic and aluminium layers so the fibre can become new paper products."),
-            ("Can you deliver to more than one office?", "Share your office locations and volumes on the quote form. Plants across India help keep logistics cost down, and our team will plan the delivery with you."),
-        ],
+        "faq": [['Can we order company logo water for everyday office use?', 'Yes. Share estimated monthly usage, preferred size and delivery addresses. Discuss a reusable company design for repeat orders and keep event-specific requirements separate.'], ['Can we create artwork for one conference or launch?', 'Yes. Share the date, attendee estimate and event artwork early. Confirm the printing quantity for that design and the delivery schedule before approving production.'], ['Can several offices receive the same design?', 'List each office address, quantity and receiving contact. The team will assess the delivery arrangement and confirm whether a shared production order suits your requirements.'], ['Can the cartons be used in a sponsored water campaign?', 'Yes. For water distributed free to recipients with advertiser-funded artwork, see our <a href="/free-water-campaign/">free water advertising service</a>. Confirm the campaign and distribution responsibilities separately.'], ['How does the planting programme relate to our order?', 'Under the Grow Billion Trees programme, every 1,000 Gable Top Pak cartons plant ten trees. See <a href="/sustainability/">the sustainability programme</a> for the calculator and information about planting and monitoring.'], ['What should a corporate procurement enquiry include?', 'Send the company name, use case, water type, carton size, quantity and delivery locations. Include the artwork status, event date if relevant, and the person coordinating the approval.']],
     },
     {
         "slug": "/events-water/", "key": "events", "nav": "Event water",
-        "title": "Branded Water for Events, Marathons and Festivals | Gable Top Pak",
-        "desc": "Branded water for events: 250 and 330 ml paper cartons printed with your event and sponsor panels, for marathons, festivals, concerts and expos.",
+        "title": 'Branded Water for Events & Sponsors | Gable Top Pak',
+        "desc": 'Branded water for events in paper carton bottles. Plan event artwork, sponsor panels and venue delivery with Gable Top Pak. Request a quote.',
         "name": "Event water", "crumb": "Event water", "word": "Events",
         "flood": "#1bb1ad", "flood2": "#0b6f6f",
         "kicker": "Use case / Events and sport", "h1": "Branded water for events and marathons",
-        "lede": "At an event, water is the one thing everyone takes. Print it with your event, your sponsors and your QR codes, and thousands of people carry your brand around the venue.",
-        "answer_q": "How does branded event water work?",
-        "answer": "Branded event water is drinking water in cartons printed with the event's identity and, often, sponsor messages. Gable Top Pak designs the artwork, prints and fills 250 or 330 ml paperboard cartons and delivers them for aid stations, hospitality areas and giveaways. Sponsors can share the printed panels to offset the cost.",
+        "lede": 'Branded paper carton bottles for conferences, festivals, sports and sponsor activations. Plan the artwork, serving points and delivery schedule around your event audience.',
+        "answer_q": 'How do you plan branded water for events?',
+        "answer": 'Branded water for events combines drinking water with the event identity on a printed paperboard carton bottle. Use the panels for the event name, sponsor artwork and a QR code to the programme or venue map. Confirm the attendee estimate, distribution points and delivery deadline early. For sports events, choose the pack size and serving method with the organiser rather than assuming one format suits every station.',
         "range_title": "Where events use branded water",
         "range": [
             card("Marathons and runs", "Light 250 ml cartons for aid stations, with the race, the date and a sponsor panel.", EVT_RUN),
@@ -228,22 +202,18 @@ USE_CASES = [
         ],
         "sizes": [250, 330],
         "closing": "Hand out water. <em>Hand out your brand.</em>",
-        "faq": [
-            ("Can sponsors share the space on event water cartons?", "Yes. A carton has several printable panels, so the event and non-competing sponsors can share it. This is the model behind the Gable Top Pak free water campaign."),
-            ("Can you supply water cartons for a marathon?", "Yes. 250 and 330 ml cartons suit aid stations because they are light and easy to grab. Share the event date, expected participants and delivery points and the team will plan quantities."),
-            ("What is a free water advertising campaign?", "It is water handed out free in cartons that carry a brand's advertising, paid for by the sponsors on the carton. See the free water campaign page for how it works."),
-        ],
+        "faq": [['Can sponsors share the event water carton artwork?', 'Yes. Agree the sponsor identities and printable panel allocations in the brief. The final design must also leave room for required product information, and each stakeholder should approve it before printing.'], ['Can we order water for a marathon or sports event?', 'Share the route or venue, participant estimate, serving points and deadline. Discuss the pack size and handout method with the organiser so the carton format suits the event plan.'], ['Are QR scan reports included with the cartons?', 'Printing a QR code does not automatically provide reporting. Use a destination or tracking service you manage, and agree the measurement setup before including scan reporting in a sponsor proposal.'], ['Is branded event water always free to the recipient?', 'No. It can be supplied for guest service, sale or sponsored handouts. In a <a href="/free-water-campaign/">free water advertising campaign</a>, the advertiser or sponsor funds the agreed costs and the recipient receives the water free.'], ['How much lead time does event water need?', 'First delivery typically takes 3 to 5 weeks from artwork approval. Allow additional time to collect sponsor approvals, and confirm the required delivery date with the team before committing to the event.'], ['What should we include in an event water enquiry?', 'Send the date, venue, estimated audience, carton size, quantity and delivery points. Add sponsor artwork requirements and the name of the person who can approve the final design.']],
     },
     {
         "slug": "/private-label-water/", "key": "water brands", "nav": "Private label water",
         "title": "Private Label Water Manufacturer in India | Gable Top Pak",
-        "desc": "Private label water manufacturer for brands in India. Create your own water brand in paper cartons, with sourcing, filling, printing and delivery handled.",
+        "desc": 'Private label water manufacturer for branded paper carton bottles. Plan your water type, artwork, filling and delivery with Gable Top Pak. Get a quote.',
         "name": "Private label water", "crumb": "Private label water", "word": "Private",
         "flood": "#0e7490", "flood2": "#0b5c72",
         "kicker": "Use case / Your own water brand", "h1": "Private label water manufacturer in India",
-        "lede": "India's only manufacturer of custom-branded drinking water in gable top cartons. Create your own water brand, without building a plant or a bottling line.",
-        "answer_q": "What does a private label water manufacturer do?",
-        "answer": "A private label water manufacturer produces water that you sell under your own brand. Gable Top Pak sources natural mineral, packaged drinking or alkaline water, fills it into paper cartons, prints your design on all four sides, checks quality and delivers. You own the brand and the customers. First delivery typically takes 3 to 5 weeks from artwork approval.",
+        "lede": 'Launch your own water brand in printed paper carton bottles. Choose the water type, pack size and route to market while we coordinate sourcing, printing, filling and delivery.',
+        "answer_q": 'What does a private label water manufacturer handle?',
+        "answer": 'A private label water manufacturer produces water for sale under your own brand. Gable Top Pak coordinates water sourcing, printed paperboard carton bottles, filling, quality checks and delivery. You decide the brand identity, target customer and sales channel. Start with the intended market, water type, carton size and launch volume so the team can prepare a production proposal without you setting up a filling plant.',
         "range_title": "Choose the water for your brand",
         "range": [
             card("Natural mineral water", "From the foothills of the Himalayas, for a premium positioning with nothing added to enhance the taste.", MINERAL),
@@ -258,13 +228,7 @@ USE_CASES = [
         ],
         "sizes": [330, 500, 750],
         "closing": "Launch the water brand <em>nobody can ignore.</em>",
-        "faq": [
-            ("What is the difference between private label and OEM water?", "With private label, a manufacturer makes the product and you sell it under your own brand. OEM usually means the product is made to your own specification. Gable Top Pak supports both, so tell us how much you want to specify yourself."),
-            ("Is private label different from white label water?", "They are closely related. In both, you sell under your own brand while the manufacturer produces the water. See our <a href=\"/white-labeling-services/\">white label water bottle service</a> for how we work."),
-            ("Can a new brand start with you?", "Yes. Our packaging solutions are designed for both entrepreneurial companies and established brands. Share your product and expected volume, and we will advise on the right starting point."),
-            ("Where is the water produced?", "Natural mineral water is produced in Haryana, Maharashtra and Uttarakhand, and packaged drinking water in Coimbatore. More locations are coming soon, including Himachal Pradesh, West Bengal, Assam and Karnataka."),
-            ("Do you make plastic private label water bottles?", "No. We specialise in gable top paper cartons, which gives your brand four sides of print space and stands apart on a shelf full of plastic bottles."),
-        ],
+        "faq": [['What does a private label water manufacturer provide?', 'Gable Top Pak coordinates water sourcing, custom-printed paperboard cartons, filling, quality checks and delivery for water sold under your brand. You develop the brand, sales channels and customer relationships.'], ['How is private label water different from white label water?', 'Both involve water supplied under your brand. The terms can overlap; a private label brief often focuses on developing a retail range, while white label orders also include branded water for hospitality and events. Agree the exact water, packaging and production requirements in your proposal.'], ['Can we start a water brand without owning a filling plant?', 'Yes. You can discuss a production arrangement with Gable Top Pak rather than setting up your own filling line. Share your market, water type and expected volume so the team can assess a practical starting order.'], ['Which water types and carton sizes can we discuss?', 'Our existing range includes natural mineral, packaged drinking and alkaline water. This page shows 250 ml, 330 ml, 500 ml and 750 ml cartons. Confirm the available water and size combination for your production order.'], ['What determines the minimum order and price?', 'The chosen water, carton size, total quantity, number of artworks and delivery plan affect the proposal. Ask for the confirmed production quantity per design and full commercial terms for your intended range.'], ['Can we use our own specifications and artwork?', 'Send your proposed requirements and artwork for assessment. Finalise the available water specifications, product information, carton format and production responsibilities with the team before approving the pack.'], ['How long does it take to receive the first order?', 'First delivery typically takes 3 to 5 weeks from artwork approval. Brand development, specification discussions and artwork preparation take place before that point, so include them in the launch schedule.']],
     },
 ]
 
@@ -273,122 +237,82 @@ CITIES = [
     {
         "city": "Goa", "state": "Goa", "slug": "goa", "word": "Goa", "flood": "#0f766e", "flood2": "#0b5a54",
         "plant": "Maharashtra",
-        "hook": "Goa runs on hospitality: beach resorts, boutique stays, restaurants and destination weddings. Branded carton water gives each of them a way to carry their name to the beach and back.",
-        "why": "Guests in Goa carry water everywhere they go, so a printed carton keeps your name in view all day. It also replaces a plastic bottle in a place where visitors notice how much plastic gets left behind.",
+        "hook": 'Custom water supplier in Goa for resorts, beachside restaurants and destination weddings. Order your own branded paper water cartons, with artwork and delivery planned around your property or event.',
+        "why": 'For a Goa resort, separate regular room and restaurant demand from wedding and banquet orders. Give the team the property address, storage arrangements and event dates so the quote can account for delivery as well as carton production.',
         "uses": ["hotels", "weddings", "restaurants"],
-        "faq": [
-            ("Do you supply branded water for Goa resorts and hotels?", "Yes. We print your design on paper cartons, fill the water and deliver for hotels and resorts in Goa. Share your property and expected volume on the quote form."),
-            ("Do you supply wedding water in Goa?", "Yes, Goa is covered by our <a href=\"/wedding-water/\">wedding water</a> form. Start early, because first delivery typically takes 3 to 5 weeks from artwork approval."),
-            ("Where would water for Goa come from?", "Our closest natural mineral water plant is in Maharashtra. The final plant depends on your water type and volume."),
-        ],
+        "faq": [('Do you supply branded water for Goa resorts and hotels?', 'Yes. We print your design on paper cartons, fill the water and deliver for hotels and resorts in Goa. Share your property and expected volume on the quote form.'), ('Do you supply wedding water in Goa?', 'Yes, Goa is covered by our <a href="/wedding-water/">wedding water</a> form. Start early, because first delivery typically takes 3 to 5 weeks from artwork approval.'), ('Where would water for Goa come from?', 'The production site depends on the water type, available capacity and delivery location. Our team will confirm the filling plant and supply plan in your quotation.'), ('How should a Goa destination wedding plan its water order?', 'Confirm the venue and delivery contact before artwork approval. Include room hampers, transfers and each function in your quantity estimate. Share the first serving date so the team can check production and delivery timing.')],
     },
     {
         "city": "Hyderabad", "state": "Telangana", "slug": "hyderabad", "word": "Hyderabad", "flood": "#7c2d92", "flood2": "#612373",
         "plant": "Coimbatore",
-        "hook": "From business hotels and tech campuses to big-format restaurants and grand weddings, Hyderabad gives branded water plenty of places to be seen.",
-        "why": "Offices and conferences in Hyderabad get through a lot of water every day, and each carton can carry a logo or QR code to a people-heavy event. Hotels and restaurants can use the same idea at the table.",
+        "hook": 'Custom water supplier in Hyderabad for business hotels, corporate campuses, conferences and weddings. Put your logo on paper water cartons and plan supply around your serving schedule.',
+        "why": 'A conference order and recurring office supply need different plans. For Hyderabad, share the delivery sites, monthly office usage or conference attendance, and whether the cartons need company artwork or a one-off event design.',
         "uses": ["corporate", "hotels", "weddings"],
-        "faq": [
-            ("Do you supply corporate branded water in Hyderabad?", "Yes. We print your logo on paper cartons for offices, conferences and events in Hyderabad. Share your quantity and date on the quote form."),
-            ("Do you deliver wedding water to Hyderabad?", "Yes, Hyderabad is covered by our <a href=\"/wedding-water/\">wedding water</a> form."),
-            ("Which water can I order in Hyderabad?", "Natural mineral, packaged drinking and alkaline water are available, depending on the plant that serves your order. Packaged drinking water is produced in Coimbatore, and our team will confirm the right plant."),
-        ],
+        "faq": [('Do you supply corporate branded water in Hyderabad?', 'Yes. We print your logo on paper cartons for offices, conferences and events in Hyderabad. Share your quantity and date on the quote form.'), ('Do you deliver wedding water to Hyderabad?', 'Yes, Hyderabad is covered by our <a href="/wedding-water/">wedding water</a> form.'), ('Which water can I order in Hyderabad?', 'Natural mineral, packaged drinking and alkaline water are available, depending on the plant that serves your order. Packaged drinking water is produced in Coimbatore, and our team will confirm the right plant.'), ('Can we plan corporate water for several Hyderabad offices?', 'List each delivery address and the expected quantity per site. Confirm whether every office will use the same design and ask the team to quote the delivery arrangement alongside production.')],
     },
     {
         "city": "Chennai", "state": "Tamil Nadu", "slug": "chennai", "word": "Chennai", "flood": "#be123c", "flood2": "#9a0f31",
         "plant": "Coimbatore",
-        "hook": "Chennai's hotels, restaurants, IT offices and wedding halls all serve water at scale. With a packaged drinking water plant in Tamil Nadu, your own branded carton is well within reach.",
-        "why": "Being in the same state as our Coimbatore plant can help with planning and logistics for packaged drinking water. Your design goes on all four sides, so your carton looks nothing like the plastic bottles beside it.",
+        "hook": 'Custom water supplier in Chennai for restaurants, corporate offices, wedding venues and hospitality brands. Order printed paper cartons with your own branding and a delivery plan for your business.',
+        "why": 'For Chennai restaurants and wedding venues, plan around how water is served: individual settings, takeaway orders or function counters. Send the preferred carton size, venue details and expected usage so production and delivery can be quoted together.',
         "uses": ["restaurants", "corporate", "weddings"],
-        "faq": [
-            ("Is your water plant close to Chennai?", "Our packaged drinking water plant is in Coimbatore, Tamil Nadu. Our team will confirm the plant and delivery plan for your order."),
-            ("Do you supply wedding water in Chennai?", "Yes, Chennai is covered by our <a href=\"/wedding-water/\">wedding water</a> form."),
-            ("Can a Chennai restaurant order its own branded water?", "Yes. See <a href=\"/restaurant-water/\">water for restaurants</a> or share your expected volume on the quote form."),
-        ],
+        "faq": [('Is your water plant close to Chennai?', 'The production site depends on the water type, available capacity and delivery location. Our team will confirm the filling plant and supply plan in your quotation.'), ('Do you supply wedding water in Chennai?', 'Yes, Chennai is covered by our <a href="/wedding-water/">wedding water</a> form.'), ('Can a Chennai restaurant order its own branded water?', 'Yes. See <a href="/restaurant-water/">water for restaurants</a> or share your expected volume on the quote form.'), ('What should a Chennai restaurant share before ordering?', 'Share the number of outlets, expected monthly usage, carton size and delivery addresses. Include your logo and any menu QR code, and identify who will approve the design proof.')],
     },
     {
         "city": "Coimbatore", "state": "Tamil Nadu", "slug": "coimbatore", "word": "Coimbatore", "flood": "#15803d", "flood2": "#116331",
         "plant": "Coimbatore",
-        "hook": "Coimbatore is home to our packaged drinking water production, which makes it a natural place for a local business to launch its own branded water.",
-        "why": "Businesses, colleges, hospitals and events here can order printed cartons filled in their own city. That is a simple local story to tell, and it can help keep logistics simple too.",
+        "hook": 'Custom water supplier in Coimbatore for hospitality, corporate teams and private label brands. Launch or serve water in paper cartons printed with your own identity.',
+        "why": 'Coimbatore businesses can use one design for regular corporate or hospitality supply, or develop a separate private label retail range. Explain whether the cartons will be served to guests or sold through a channel so the team can assess the packaging brief.',
         "uses": ["private", "corporate", "hotels"],
-        "faq": [
-            ("Do you produce water in Coimbatore?", "Yes. Our packaged drinking water is produced in Coimbatore."),
-            ("Can I start a private label water brand in Coimbatore?", "Yes. See <a href=\"/private-label-water/\">private label water</a>. We handle sourcing, filling, printing and delivery, so you do not need your own plant."),
-            ("Can I get natural mineral water in Coimbatore?", "Natural mineral water is produced in Haryana, Maharashtra and Uttarakhand. Ask our team about supply and planning for your volume."),
-        ],
+        "faq": [('Do you produce water in Coimbatore?', 'The production site depends on the water type, available capacity and delivery location. Our team will confirm the filling plant and supply plan in your quotation.'), ('Can I start a private label water brand in Coimbatore?', 'Yes. See <a href="/private-label-water/">private label water</a>. We handle sourcing, filling, printing and delivery, so you do not need your own plant.'), ('Can I get natural mineral water in Coimbatore?', 'The production site depends on the water type, available capacity and delivery location. Our team will confirm the filling plant and supply plan in your quotation.'), ('What does a Coimbatore private label enquiry need?', 'Send the intended sales channel, water type, carton size, first-order quantity and artwork status. Ask for the production and delivery arrangements to be confirmed before planning your launch.')],
     },
     {
         "city": "Gurgaon", "state": "Haryana", "slug": "gurgaon", "word": "Gurgaon", "flood": "#1d4ed8", "flood2": "#173fae",
         "plant": "Haryana",
-        "hook": "Gurgaon is full of corporate offices, business hotels and busy restaurants. With natural mineral water production and our packaging unit in Haryana, branded water here starts close to home.",
-        "why": "A company's logo on a carton in the meeting room is a small touch that clients notice. Offices in Gurgaon can use QR codes to link to a campaign, a careers page or a product launch.",
+        "hook": 'Custom water supplier in Gurgaon for offices, business hotels, restaurants and company events. Serve your own branded water in paper cartons with room for your logo and campaign message.',
+        "why": 'For Gurgaon office supply, estimate recurring meeting-room and visitor use separately from conferences or launches. A company design can support repeat orders; event-specific artwork needs its own approval and quantity plan.',
         "uses": ["corporate", "hotels", "restaurants"],
-        "faq": [
-            ("Is your plant close to Gurgaon?", "Yes, it is in the same state. Natural mineral water is produced in Haryana, and our packaging unit is also there."),
-            ("Do you supply corporate water bottles with logo in Gurgaon?", "Yes. See <a href=\"/corporate-water/\">corporate branded water</a> or share your quantity on the quote form."),
-            ("How soon can a Gurgaon office receive its first order?", "First delivery typically takes 3 to 5 weeks from artwork approval, depending on quantity and design."),
-        ],
+        "faq": [('Is your plant close to Gurgaon?', 'The production site depends on the water type, available capacity and delivery location. Our team will confirm the filling plant and supply plan in your quotation.'), ('Do you supply corporate water bottles with logo in Gurgaon?', 'Yes. See <a href="/corporate-water/">corporate branded water</a> or share your quantity on the quote form.'), ('How soon can a Gurgaon office receive its first order?', 'First delivery typically takes 3 to 5 weeks from artwork approval, depending on quantity and design.'), ('Can Gurgaon offices use the same artwork for repeat orders?', 'Yes. Keep a record of the approved artwork and share your next required quantity and delivery date. The team will confirm the current production schedule and commercial terms for the repeat order.')],
     },
     {
         "city": "Chandigarh", "state": "Chandigarh", "slug": "chandigarh", "word": "Chandigarh", "flood": "#a16207", "flood2": "#7f4d05",
         "plant": "Haryana",
-        "hook": "Chandigarh's hotels, cafes and wedding venues serve guests from across the Tricity and the hills beyond. A carton in your own colours gets your name in front of all of them.",
-        "why": "Cafes and restaurants here care about how things look. A printed paper carton gives them a house water that matches their style, while hotels and venues can use it as a welcome for guests.",
+        "hook": 'Custom water supplier in Chandigarh for cafes, hotels, wedding planners and venues. Choose paper water cartons with artwork that fits your business or celebration.',
+        "why": 'A Chandigarh cafe may need a house design for daily service, while a wedding planner needs names, dates and venue coordination. Define that purpose in the enquiry, then confirm the exact delivery address and required quantity.',
         "uses": ["cafes", "weddings", "hotels"],
-        "faq": [
-            ("Do you supply wedding water in Chandigarh?", "Yes, Chandigarh is covered by our <a href=\"/wedding-water/\">wedding water</a> form."),
-            ("Where would water for Chandigarh come from?", "Our closest natural mineral water plant is in neighbouring Haryana. The final plant depends on your water type and volume."),
-            ("Can a Chandigarh cafe get its own branded water?", "Yes. See <a href=\"/cafe-water/\">water for cafes</a> and share your expected volume on the quote form."),
-        ],
+        "faq": [('Do you supply wedding water in Chandigarh?', 'Yes, Chandigarh is covered by our <a href="/wedding-water/">wedding water</a> form.'), ('Where would water for Chandigarh come from?', 'The production site depends on the water type, available capacity and delivery location. Our team will confirm the filling plant and supply plan in your quotation.'), ('Can a Chandigarh cafe get its own branded water?', 'Yes. See <a href="/cafe-water/">water for cafes</a> and share your expected volume on the quote form.'), ('How can Chandigarh wedding planners coordinate artwork?', 'Nominate one person to collect the couple’s names, dates, monogram and design feedback. Confirm who can give final print approval, and share the venue receiving contact before production is scheduled.')],
     },
     {
         "city": "Punjab", "state": "Punjab", "slug": "punjab", "word": "Punjab", "flood": "#c2410c", "flood2": "#9a3412",
         "plant": "Haryana",
-        "hook": "Across Punjab, big weddings, banquet halls and family restaurants mean water in very large numbers. Each one is a chance to put your name in every guest's hand.",
-        "why": "Weddings and banquets in Ludhiana, Amritsar and across the state can print names and a monogram on every carton. Banquet halls and restaurants can also make the carton their own house brand.",
+        "hook": 'Custom water supplier in Punjab for weddings, banquet venues, hotels and restaurants. Print your venue identity or wedding design on paper cartons and confirm supply for your city.',
+        "why": 'For Punjab wedding and banquet orders, give the actual delivery city rather than only the state. Include the number of functions, guest estimates and venue contact so artwork quantities and delivery can be assessed together.',
         "uses": ["weddings", "restaurants", "hotels"],
-        "faq": [
-            ("Do you deliver wedding water in Punjab?", "Yes. Our <a href=\"/wedding-water/\">wedding water</a> form covers Amritsar and Ludhiana. For another city, mention it under special requirements and we will check."),
-            ("Where would water for Punjab come from?", "Our closest natural mineral water plant is in neighbouring Haryana. The final plant depends on your water type and volume."),
-            ("Can a banquet hall have its own branded water?", "Yes. Your venue's name and QR code can go on all four sides of the carton. Share your expected volume on the quote form."),
-        ],
+        "faq": [('Do you deliver wedding water in Punjab?', 'Yes. Our <a href="/wedding-water/">wedding water</a> form covers Amritsar and Ludhiana. For another city, mention it under special requirements and we will check.'), ('Where would water for Punjab come from?', 'The production site depends on the water type, available capacity and delivery location. Our team will confirm the filling plant and supply plan in your quotation.'), ('Can a banquet hall have its own branded water?', "Yes. Your venue's name and QR code can go on all four sides of the carton. Share your expected volume on the quote form."), ('What details are needed for a banquet order in Punjab?', 'Share the city, venue address, event dates and approximate guest count per function. Mention whether the artwork belongs to the venue or to an individual wedding, and ask the team to confirm supply for that location.')],
     },
     {
         "city": "Indore", "state": "Madhya Pradesh", "slug": "indore", "word": "Indore", "flood": "#b91c1c", "flood2": "#931616",
         "plant": "Maharashtra",
-        "hook": "Indore is known for its food and for its focus on cleanliness. A paper carton in place of another plastic bottle fits both, whether you run a restaurant, hotel or event.",
-        "why": "In a city that takes pride in keeping clean, restaurants and event organisers can show customers they are moving away from plastic bottles, and they get four sides of print for their brand as well.",
+        "hook": 'Custom water supplier in Indore for restaurants, cafes, conferences and company events. Serve water in printed paper cartons carrying your business identity and a menu or event link.',
+        "why": 'For an Indore restaurant or cafe, decide whether the carton is for table service, counter sales or delivery. Choose artwork that works at the point of use and include a menu QR code only if you can keep its destination up to date.',
         "uses": ["restaurants", "cafes", "corporate"],
-        "faq": [
-            ("Do you supply branded water in Indore?", "Yes. Share your business, quantity and delivery location on the quote form, and our team will plan supply for you."),
-            ("Where would water for Indore come from?", "Our closest natural mineral water plant is in Maharashtra. The final plant depends on your water type and volume."),
-            ("Can an Indore restaurant print a menu QR code?", "Yes. All four sides are printable, including QR codes that link to menus or loyalty programmes. See <a href=\"/restaurant-water/\">water for restaurants</a>."),
-        ],
+        "faq": [('Do you supply branded water in Indore?', 'Yes. Share your business, quantity and delivery location on the quote form, and our team will plan supply for you.'), ('Where would water for Indore come from?', 'The production site depends on the water type, available capacity and delivery location. Our team will confirm the filling plant and supply plan in your quotation.'), ('Can an Indore restaurant print a menu QR code?', 'Yes. All four sides are printable, including QR codes that link to menus or loyalty programmes. See <a href="/restaurant-water/">water for restaurants</a>.'), ('Can an Indore cafe use cartons for takeaway orders?', 'Share the expected takeaway volume and preferred size with the team. Confirm the carton and closure option, storage space and first delivery requirement before finalising the order.')],
     },
     {
         "city": "Gujarat", "state": "Gujarat", "slug": "gujarat", "word": "Gujarat", "flood": "#c026d3", "flood2": "#9b1fab",
         "plant": "Maharashtra",
-        "hook": "From business conferences in Ahmedabad to weddings in Vadodara and retail brands across the state, Gujarat is a strong market for a brand-new kind of water pack.",
-        "why": "Entrepreneurs in Gujarat can launch a private label water brand without building a plant, while companies and families can order printed cartons for events and weddings.",
+        "hook": 'Custom water supplier in Gujarat for private label brands, corporate events and weddings. Order printed paper water cartons with production and delivery planned for your city.',
+        "why": 'A Gujarat private label launch needs a different brief from a one-day event. Share the intended retail or hospitality channel for a brand launch; for weddings and conferences, give the serving date and venue. Include the actual delivery city in either case.',
         "uses": ["private", "weddings", "corporate"],
-        "faq": [
-            ("Can I start a private label water brand in Gujarat?", "Yes. See <a href=\"/private-label-water/\">private label water</a>. We handle sourcing, filling, printing and delivery, so you can focus on selling."),
-            ("Do you deliver wedding water in Gujarat?", "Yes. Our <a href=\"/wedding-water/\">wedding water</a> form covers Ahmedabad and Vadodara. For another city, mention it under special requirements."),
-            ("Where would water for Gujarat come from?", "Our closest natural mineral water plant is in Maharashtra. The final plant depends on your water type and volume."),
-        ],
+        "faq": [('Can I start a private label water brand in Gujarat?', 'Yes. See <a href="/private-label-water/">private label water</a>. We handle sourcing, filling, printing and delivery, so you can focus on selling.'), ('Do you deliver wedding water in Gujarat?', 'Yes. Our <a href="/wedding-water/">wedding water</a> form covers Ahmedabad and Vadodara. For another city, mention it under special requirements.'), ('Where would water for Gujarat come from?', 'The production site depends on the water type, available capacity and delivery location. Our team will confirm the filling plant and supply plan in your quotation.'), ('Can we request supply to more than one city in Gujarat?', 'List the cities, receiving addresses and quantities for each location. Tell the team whether delivery dates differ and whether the same artwork will be used, so the proposal can cover the full order.')],
     },
     {
         "city": "Himachal Pradesh", "state": "Himachal Pradesh", "slug": "himachal-pradesh", "word": "Himachal", "flood": "#0369a1", "flood2": "#02537f",
         "plant": "Uttarakhand",
-        "hook": "Hill stations such as Shimla and Manali depend on visitors, and on keeping their mountains clean. Water in a paper carton lets hotels and homestays offer both a welcome and a cleaner choice.",
-        "why": "Natural mineral water from the foothills of the Himalayas has a story guests understand straight away. A mineral water plant in Himachal Pradesh is also coming soon, which could bring production closer still.",
+        "hook": 'Custom water supplier in Himachal Pradesh for hotels, cafes, homestays and private label brands. Plan branded paper water cartons around your property location, storage and delivery needs.',
+        "why": 'For a hill property, the delivery address and receiving arrangements are part of the packaging brief. Share the town, access details and seasonal demand estimate. Check which carton collections your local waste service accepts before making recycling claims to guests.',
         "uses": ["hotels", "cafes", "private"],
-        "faq": [
-            ("Do you have a water plant in Himachal Pradesh?", "A natural mineral water plant in Himachal Pradesh is coming soon. Today, natural mineral water is produced in Haryana, Maharashtra and Uttarakhand."),
-            ("Can a homestay or small hotel order branded water?", "Yes. Our packaging is designed for small businesses as well as established brands. Share your expected volume on the quote form and we will advise on a starting point."),
-            ("Are the cartons suitable for a hill station's sustainability goals?", "Each carton is 74% FSC-certified paperboard and recyclable where carton recycling exists. Ask your local collection service what it accepts."),
-        ],
+        "faq": [('Do you have a water plant in Himachal Pradesh?', 'The production site depends on the water type, available capacity and delivery location. Our team will confirm the filling plant and supply plan in your quotation.'), ('Can a homestay or small hotel order branded water?', 'Yes. Our packaging is designed for small businesses as well as established brands. Share your expected volume on the quote form and we will advise on a starting point.'), ("Are the cartons suitable for a hill station's sustainability goals?", 'Each carton is 74% FSC-certified paperboard and recyclable where carton recycling exists. Ask your local collection service what it accepts.'), ('What delivery details should a Himachal property provide?', 'Send the town, full property address, receiving contact and any vehicle access or unloading restrictions. Include your required date and storage capacity so the team can assess a suitable supply plan.')],
     },
 ]
 
@@ -467,7 +391,7 @@ def city_entry(c):
         "steps": [
             ("Consult", f"Tell us about your business in {name}, the carton size you need and your expected volume."),
             ("Design", "Send your logo or work with our design team. All four sides of the carton are printable."),
-            ("Deliver", f"We fill, check and deliver. Our closest plant for mineral or drinking water is in {c['plant']}, and the final choice depends on your order."),
+            ("Deliver", f"We confirm the water type, filling plant and delivery plan for your order in {name} before scheduling production."),
         ],
         "sizes": [330, 500, 750], "stat": STAT, "extra": "", "extra_html": extra,
         "closing": f"Put your brand <em>on the water in {name}.</em>",
@@ -516,7 +440,7 @@ def _wl_body(entry):
     hub = f"""
   <section class="qa" aria-labelledby="hub-title">
     <h2 id="hub-title" data-split>{HUB_H2.get(u["slug"], "Part of our white label service")}</h2>
-    <p class="answer" data-reveal>Water for {u['key']} is one part of our {HUB_ANCHOR}. Each carton is 74% FSC-certified paperboard and BPA-free, with a resealable cap. Read more about <a href="/water-in-gabletop-pak/">water in Gable Top Pak</a> and <a href="/sustainability/">sustainable water packaging</a>.</p>
+    <p class="answer" data-reveal>{wl['hub_copy']}</p>
   </section>"""
     return f"""
   <section class="qa" aria-labelledby="qa-title">
@@ -524,19 +448,19 @@ def _wl_body(entry):
     <p class="answer answer--lg" data-reveal>{wl['qa_a']}</p>
   </section>
   <section class="band band--paper2" aria-labelledby="uses-title">
-    <h2 id="uses-title" data-split>Where it works</h2>
+    <h2 id="uses-title" data-split>{wl['uses_title']}</h2>
     <ul class="tag-wall" data-reveal-group>{tags}</ul>
   </section>
   <section class="band" aria-labelledby="prints-title">
-    <h2 id="prints-title" data-split>What to print on it</h2>
+    <h2 id="prints-title" data-split>{wl['prints_title']}</h2>
     <ul class="wlgrid" data-reveal-group>{prints}</ul>
   </section>
   <section class="range" aria-labelledby="sizes-title">
-    <h2 id="sizes-title" data-split>Sizes that fit</h2>
+    <h2 id="sizes-title" data-split>{wl['sizes_title']}</h2>
     <div class="range__grid range__grid--{2 if n == 2 else 4 if n == 4 else 3}" data-reveal-group>{sizes}</div>
   </section>
   <section class="band band--ink" aria-labelledby="how-title">
-    <h2 id="how-title" data-split>Done for you, in four steps</h2>
+    <h2 id="how-title" data-split>{wl['steps_title']}</h2>
     <ol class="howsteps">{steps}</ol>
   </section>{hub}{_form_section(u.get("form", ""))}
   <section class="closing" style="--c:{u['flood2']};--t:#ffffff">

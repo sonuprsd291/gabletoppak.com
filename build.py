@@ -15,7 +15,7 @@ from build_wp import asset_version
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 BASE = "https://gabletoppak.com"
-MODIFIED = "2026-10-31"
+MODIFIED = "2026-11-16"
 OG = BASE + "/assets/img/og-gable-top-pak.jpg"
 LOGO = BASE + "/assets/img/logo/gable-top-pak-logo-registered-white.png"
 
@@ -218,8 +218,11 @@ def main():
     print(f"built {len(pages)} pages -> site/")
     import build_wp
     build_wp.main()
-    import sync_stage
-    sync_stage.main()
+    if "--no-stage" in sys.argv:
+        print("source-only build: skipped stage/ sync (--no-stage)")
+    else:
+        import sync_stage
+        sync_stage.main()
     for page, _ in pages:
         print(f"  {page['slug']:<42} title {len(page['title']):>3}  desc {len(page['desc']):>3}")
 
