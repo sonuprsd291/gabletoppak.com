@@ -124,6 +124,9 @@ function gtp_card_fallback() {
 
 /* Sidebar and in-article CTA matched to what the post is about */
 function gtp_post_cta() {
+    return apply_filters('gtp_post_cta', gtp_post_cta_base());
+}
+function gtp_post_cta_base() {
     // Water is the main business: other products only when the title is about them and not about water
     $txt = strtolower(get_the_title());
     $img = fn($f) => '/assets/img/cartons/' . $f . '.webp';
@@ -156,3 +159,68 @@ add_action('wp_enqueue_scripts', function () {
     $file = get_stylesheet_directory() . '/js/article.js';
     wp_enqueue_script('gtp-article', get_stylesheet_directory_uri() . '/js/article.js', [], file_exists($file) ? filemtime($file) : null, ['in_footer' => true, 'strategy' => 'defer']);
 }, 30);
+
+/*
+ * Quick wins from the growth plan: posts with many impressions and a weak click-through rate get a sharper
+ * title and description. Done here so the change is in git and needs no edit in Rank Math. Keyed by slug.
+ */
+function gtp_seo_override() {
+    if (!is_singular('post')) return null;
+    $o = [
+        'water-in-a-sustainable-box-the-future-of-eco-friendly-hydration' => [
+            'title' => 'Water in a Box: Eco-Friendly Paper Carton Water | Gable Top Pak',
+            'desc'  => 'Water in a sustainable box: how paper cartons replace plastic bottles, what they are made of, and how to launch boxed water under your own brand.',
+        ],
+    ];
+    return $o[get_post_field('post_name', get_queried_object_id())] ?? null;
+}
+foreach (['rank_math/frontend/title', 'rank_math/opengraph/facebook/og_title', 'rank_math/opengraph/twitter/title', 'pre_get_document_title'] as $hook) {
+    add_filter($hook, function ($v) { $o = gtp_seo_override(); return $o ? $o['title'] : $v; }, 99);
+}
+foreach (['rank_math/frontend/description', 'rank_math/opengraph/facebook/og_description', 'rank_math/opengraph/twitter/description'] as $hook) {
+    add_filter($hook, function ($v) { $o = gtp_seo_override(); return $o ? $o['desc'] : $v; }, 99);
+}
+
+/*
+ * Growth plan linking rule: every post links to the white label hub and to one service page that fits it.
+ * Added after the article text (city posts already carry their own block with the hub link).
+ */
+function gtp_post_service() {
+    $t = strtolower(get_the_title());
+    $map = [
+        '/(wedding|shaadi|marriage)/' => ['/wedding-water/', 'Custom water bottles for weddings'],
+        '/(hotel|resort)/' => ['/hotel-water/', 'Custom water bottles for hotels'],
+        '/(restaurant)/' => ['/restaurant-water/', 'Branded water for restaurants'],
+        '/(cafe|caf\x{e9}|coffee)/u' => ['/cafe-water/', 'Branded water for cafes'],
+        '/(corporate|office|gift)/' => ['/corporate-water/', 'Corporate branded water bottles'],
+        '/(event|marathon|festival|concert)/' => ['/events-water/', 'Branded water for events'],
+        '/(free water|advertis)/' => ['/free-water-campaign/', 'Free water advertising'],
+        '/(private label|own brand|own water brand|oem)/' => ['/private-label-water/', 'Private label water manufacturer'],
+        '/(sustainab|eco|plastic|biodegrad|recycl|green)/' => ['/sustainability/', 'Sustainable water packaging'],
+    ];
+    $water = preg_match('/(water|bottle|mineral|alkaline|hydration)/', $t);
+    if (!$water) {
+        if (preg_match('/(milk|dairy|cream)/', $t)) return ['/dairy-in-gabletop-pak/', 'Milk carton packaging'];
+        if (preg_match('/(oil)/', $t)) return ['/edible-oil-in-gabletop-pak/', 'Edible oil carton packaging'];
+        if (preg_match('/(soap|detergent|shampoo)/', $t)) return ['/liquid-soap-packaging-solutions/', 'Liquid soap packaging'];
+    }
+    foreach ($map as $re => $s) if (preg_match($re, $t)) return $s;
+    return ['/water-in-gabletop-pak/', 'Water in gable top cartons'];
+}
+add_filter('the_content', function ($content) {
+    if (!is_singular('post') || !in_the_loop() || !is_main_query() || gtp_city_post()) return $content;
+    [$url, $label] = gtp_post_service();
+    return $content . '<aside class="bnext" aria-label="Our services"><p class="mono">Put this into practice</p><ul>'
+        . '<li><a href="' . esc_url($url) . '">' . esc_html($label) . '</a></li>'
+        . '<li><a href="/white-labeling-services/">White label water bottle manufacturer</a></li>'
+        . '</ul></aside>';
+}, 25);
+
+/* City posts get a city-specific sidebar card */
+add_filter('gtp_post_cta', function ($cta) {
+    $c = gtp_city_post();
+    if (!$c) return $cta;
+    return ['topic' => 'branded water in ' . $c['city'], 'eye' => 'Supply / ' . $c['city'], 'h' => 'Your water brand <em>in ' . esc_html($c['city']) . '</em>',
+        'points' => ['Mineral, drinking or alkaline water', 'Your design on all four sides', 'First delivery in 3 to 5 weeks'],
+        'img' => '/assets/img/cartons/private-label-water-carton.webp', 'c' => '#0e9fd8'];
+});

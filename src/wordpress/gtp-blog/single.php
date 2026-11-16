@@ -12,6 +12,7 @@ $builder = get_post_meta(get_the_ID(), '_elementor_edit_mode', true) === 'builde
     <p class="bhero__meta mono">
       <time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(get_the_date('j M Y')); ?></time>
       <span aria-hidden="true">/</span> <?php echo gtp_reading_time(); ?> min read
+      <span aria-hidden="true">/</span> By the Gable Top Pak team
     </p>
   </section>
   <div class="after">
@@ -26,6 +27,7 @@ $builder = get_post_meta(get_the_ID(), '_elementor_edit_mode', true) === 'builde
           <div class="wpc prose" data-toc-src><?php echo gtp_inline_cta(apply_filters('the_content', get_the_content()), $cta); ?></div>
           <?php get_template_part('parts/aside', null, ['cta' => $cta]); ?>
         </div>
+        <?php get_template_part('parts/author'); ?>
       <?php endif; ?>
     </article>
     <?php get_template_part('parts/cta'); ?>

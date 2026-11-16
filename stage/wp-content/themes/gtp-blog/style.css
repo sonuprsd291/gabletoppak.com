@@ -96,9 +96,15 @@ body .bcta a.btn--ghost::before { background: var(--ink); }
 body .bcta a.btn--ghost:hover span { color: var(--lime); }
 
 /* City section after the Delhi, Kerala and Bengaluru articles */
-.citybox { margin-top: 48px; padding: clamp(20px, 3vw, 36px); border: 1px solid currentColor; border-radius: 16px; }
-.citybox h2 { margin-top: 0; }
-.citybox ul { padding-left: 1.2em; }
+.citybox { margin-top: 48px; padding: clamp(22px, 3vw, 40px); border-radius: 22px; background: var(--ink); color: var(--paper); }
+body .wpc.prose .citybox h2 { margin-top: 0; color: var(--paper); }
+body .wpc.prose .citybox h3 { color: var(--lime); font-family: var(--mono); font-size: 13px; font-weight: 500; margin-top: 1.6em; }
+body .wpc.prose .citybox h4 { color: var(--paper); font-size: 17px; margin: 1em 0 .25em; }
+.citybox p { color: #d9d6cc; }
+.citybox ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+body .wpc.prose .citybox ul a { display: inline-block; padding: 8px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); color: var(--paper); text-decoration: none; font-size: 15px; }
+body .wpc.prose .citybox ul a:hover { background: var(--lime); color: var(--ink); box-shadow: none; }
+body .wpc.prose .citybox .btn { --bg: var(--lime); --fg: var(--ink); color: var(--ink); text-decoration: none; }
 
 /* Sustainability pill keeps its white text on light blog pages (the nav link reset above would turn it dark) */
 body .nav a.nav__eco { color: #fff; }
@@ -135,3 +141,17 @@ body .bside a.bside__wa { display: block; text-align: center; margin-top: 10px; 
 .binline__h em { font-family: var(--serif); font-style: italic; font-weight: 300; text-transform: none; font-stretch: 100%; }
 body .binline .btn { --bg: var(--lime); --fg: var(--ink); color: var(--ink); }
 @media (max-width: 1100px) { .bpost__grid { grid-template-columns: minmax(0, 1fr); } .baside { display: none; } }
+
+/* After the article: service links and author */
+.bnext { margin-top: 44px; padding-top: 18px; border-top: 2px solid var(--ink); }
+.bnext .mono { font-size: 12px; color: var(--mute); margin-bottom: 10px; }
+.bnext ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+body .wpc.prose .bnext a { font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(24px, 2.2vw, 32px); line-height: 1; text-decoration: none; }
+body .wpc.prose .bnext a::after { content: " \2192"; }
+body .wpc.prose .bnext a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.bauthor { display: flex; gap: 18px; align-items: flex-start; max-width: 42em; margin-top: 44px; padding: 22px; border-radius: 18px; background: var(--paper2); }
+.bauthor__mark { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--lime); font: 600 13px var(--mono); }
+.bauthor__h { font-weight: 700; margin: 0 0 6px; }
+.bauthor__x { font-size: 15px; line-height: 1.5; color: var(--mute); margin: 0 0 8px; }
+.bauthor__links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 600; margin: 0; }
+body .bauthor__links a { color: inherit; text-underline-offset: 3px; }
