@@ -24,7 +24,8 @@ add_action('wp_enqueue_scripts', function () {
     $v = include __DIR__ . '/parts/asset-version.php';
     wp_enqueue_style('gtp-fonts', '/assets/css/fonts.css', [], $v);
     wp_enqueue_style('gtp-site', '/assets/css/site.css', ['gtp-fonts'], $v);
-    wp_enqueue_style('gtp-blog', get_stylesheet_uri(), ['gtp-site'], $v);
+    // the theme's own stylesheet changes on its own schedule: version it by its file time
+    wp_enqueue_style('gtp-blog', get_stylesheet_uri(), ['gtp-site'], $v . '.' . filemtime(get_stylesheet_directory() . '/style.css'));
 
     foreach ([
         'gtp-gsap'  => '/assets/vendor/gsap.min.js',
