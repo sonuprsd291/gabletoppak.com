@@ -167,6 +167,10 @@ add_action('wp_enqueue_scripts', function () {
 function gtp_seo_override() {
     if (!is_singular('post')) return null;
     $o = [
+        'what-is-a-gable-top-carton' => [
+            'title' => 'What Is a Gable Top Carton? The Complete Guide | Gable Top Pak',
+            'desc'  => 'What a gable top carton is, what it is made of, how it compares with PET, glass and Tetra Pak, the sizes available and how to put your own brand on one.',
+        ],
         'water-in-a-sustainable-box-the-future-of-eco-friendly-hydration' => [
             'title' => 'Water in a Box: Eco-Friendly Paper Carton Water | Gable Top Pak',
             'desc'  => 'Water in a sustainable box: how paper cartons replace plastic bottles, what they are made of, and how to launch boxed water under your own brand.',
