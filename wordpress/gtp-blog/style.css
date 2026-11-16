@@ -99,3 +99,10 @@ body .bcta a.btn--ghost:hover span { color: var(--lime); }
 .citybox { margin-top: 48px; padding: clamp(20px, 3vw, 36px); border: 1px solid currentColor; border-radius: 16px; }
 .citybox h2 { margin-top: 0; }
 .citybox ul { padding-left: 1.2em; }
+
+/* Sustainability pill keeps its white text on light blog pages (the nav link reset above would turn it dark) */
+body .nav a.nav__eco { color: #fff; }
+body .nav a.nav__eco:hover { color: var(--ink); }
+/* Card fallback: a carton on its brand colour */
+.bcard__img--carton { position: relative; background: var(--c); }
+.bcard__img--carton img { position: absolute; inset: 8% 0; width: 100%; height: 84%; object-fit: contain; filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .25)); }

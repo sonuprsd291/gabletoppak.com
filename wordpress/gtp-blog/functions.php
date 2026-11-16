@@ -106,3 +106,17 @@ add_filter('script_loader_tag', function ($tag, $handle, $src) {
     if (preg_match('#/plugins/(elementor|elementor-pro|jeg-elementor-kit|elementskit-lite)/#', $src)) return '';
     return $tag;
 }, 10, 3);
+
+/* Card art for posts without a featured image: one of the site's carton mockups, picked by post ID so it stays stable */
+function gtp_card_fallback() {
+    $set = [
+        ['aqua-veda-packaged-drinking-water-carton', '#0e9fd8'], ['hotel-water-carton', '#0b5148'], ['wedding-water-carton', '#e8359b'],
+        ['restaurant-water-carton', '#7a1209'], ['cafe-water-carton', '#efb90f'], ['corporate-water-carton', '#1b62e4'],
+        ['run-water-carton', '#1bb1ad'], ['private-label-water-carton', '#2f7a35'], ['nice-water-natural-mineral-water-carton', '#1b62e4'],
+        ['masala-carton', '#b8261a'],
+    ];
+    $pick = $set[get_the_ID() % count($set)];
+    $src = '/assets/img/cartons/m/' . $pick[0] . '.webp';
+    if (!file_exists(ABSPATH . ltrim($src, '/'))) $src = '/assets/img/cartons/' . $pick[0] . '.webp';
+    return ['src' => $src, 'c' => $pick[1]];
+}
