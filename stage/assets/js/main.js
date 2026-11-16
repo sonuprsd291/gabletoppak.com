@@ -168,6 +168,19 @@
 
   /* ---------- 3D boot ---------- */
   function boot3D() {
+    initTreeCalc();
+    // Sustainability: Grow Billion Trees scroll scene (its own small Three.js scene, forest.js)
+    if ($('[data-grove]')) {
+      if (!has3D) $$('[data-grove]').forEach(g => g.classList.add('grove--static'));
+      else {
+        const vf = ($('script[src*="/assets/js/main.js"]') || { src: '' }).src.split('?')[1];
+        import('./forest.js' + (vf ? '?' + vf : '')).then(m => m.boot()).catch(err => {
+          console.error('Tree scene failed, showing the static version', err);
+          $$('[data-grove]').forEach(g => g.classList.add('grove--static'));
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+        });
+      }
+    }
     if (!has3D) return;
     if (!$('[data-stage],[data-configurator]')) return;
     // stage.js gets the same version as main.js, so browsers never mix an old file with a new one.
@@ -182,6 +195,33 @@
     };
     const idle = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 800 }) : setTimeout(go, 200));
     if (d.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+  }
+
+  /* ---------- Tree calculator: 10 trees for every 1,000 paks (sustainability page) ---------- */
+  function initTreeCalc() {
+    $$('[data-tree-calc]').forEach(box => {
+      const range = $('[data-calc-range]', box), out = $('[data-calc-paks]', box), trees = $('[data-calc-trees]', box);
+      const grove = $('[data-calc-grove]', box), note = $('[data-calc-note]', box);
+      if (!range || !grove) return;
+      const ICONS = 100;
+      grove.innerHTML = Array.from({ length: ICONS }, (_, i) => `<svg viewBox="0 0 40 56" style="--d:${(i % 10) * 18 + Math.floor(i / 10) * 10}ms"><use href="#gtp-tree"/></svg>`).join('');
+      const icons = [...grove.children];
+      // slider 0..100 maps to 1,000 .. 1,000,000 paks on a log scale, snapped to whole thousands
+      const paksAt = v => Math.max(1, Math.round(Math.pow(10, 3 + (v / 100) * 3) / 1000)) * 1000;
+      const fmt = n => n.toLocaleString('en-US');
+      const update = () => {
+        const paks = paksAt(+range.value), t = Math.floor(paks / 1000) * 10;
+        out.textContent = fmt(paks);
+        trees.textContent = fmt(t);
+        const per = t <= ICONS ? 1 : Math.pow(10, Math.ceil(Math.log10(t / ICONS)));
+        const on = Math.min(ICONS, Math.ceil(t / per));
+        icons.forEach((ic, i) => ic.classList.toggle('is-on', i < on));
+        if (note) note.textContent = per === 1 ? 'Each icon is one tree.' : `Each icon is ${fmt(per)} trees.`;
+        range.setAttribute('aria-valuetext', `${fmt(paks)} paks, ${fmt(t)} trees`);
+      };
+      range.addEventListener('input', update);
+      update();
+    });
   }
 
   /* ---------- Hero text ---------- */

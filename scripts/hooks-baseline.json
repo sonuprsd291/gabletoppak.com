@@ -224,15 +224,23 @@
   "stage"
  ],
  "sustainability/index.html": [
+  "calc-grove",
+  "calc-note",
+  "calc-paks",
+  "calc-range",
+  "calc-trees",
   "circle-reveal",
   "footword",
+  "grove",
   "magnetic",
+  "marquee",
   "mbar",
   "mbar-quote",
   "nav",
   "reveal",
   "reveal-group",
-  "split"
+  "split",
+  "tree-calc"
  ],
  "thank-you/index.html": [
   "footword",
