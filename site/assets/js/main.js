@@ -435,6 +435,7 @@
       if (/wa\.me|api\.whatsapp\.com/.test(h)) track('whatsapp_click', { link_url: h, page: location.pathname });
       else if (/^tel:/.test(h)) track('phone_click', { link_url: h, page: location.pathname });
       else if (/^mailto:/.test(h)) track('email_click', { link_url: h, page: location.pathname });
+      if (a.dataset.cta) track('cta_click', { cta: a.dataset.cta, link_url: h, page: location.pathname });
     });
     // The lead counts only here, after the server accepted it. Same event_id as the CRM's Conversions API event, so Meta
     // counts it once. Removed once sent, so a refresh or a return visit does not count again.
