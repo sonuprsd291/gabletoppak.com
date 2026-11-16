@@ -27,7 +27,8 @@
       <a href="/hotel-water/">Hotels</a>
       <a href="/restaurant-water/">Restaurants</a>
       <a href="/cafe-water/">Cafes</a>
-      <a href="/corporate-water/">Offices and events</a>
+      <a href="/corporate-water/">Corporate</a>
+      <a href="/events-water/">Events and sport</a>
       <a href="/private-label-water/">Private label water</a>
     </div>
     <div>

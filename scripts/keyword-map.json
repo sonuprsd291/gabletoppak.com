@@ -549,5 +549,26 @@
    "FAQPage",
    "BreadcrumbList"
   ]
+ },
+ "/events-water/": {
+  "primary": "branded water for events",
+  "secondary": [
+   "marathon water",
+   "festival water",
+   "event water bottles"
+  ],
+  "anchor": {
+   "/white-labeling-services/": [
+    "white label",
+    "private label"
+   ]
+  },
+  "schema": [
+   "Service",
+   "FAQPage",
+   "BreadcrumbList"
+  ],
+  "min_words": 500,
+  "max_title": 66
  }
 }
