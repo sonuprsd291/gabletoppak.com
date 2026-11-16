@@ -124,7 +124,8 @@ function gtp_card_fallback() {
 
 /* Sidebar and in-article CTA matched to what the post is about */
 function gtp_post_cta() {
-    $txt = strtolower(get_the_title() . ' ' . wp_strip_all_tags(get_the_content()));
+    // Water is the main business: other products only when the title is about them and not about water
+    $txt = strtolower(get_the_title());
     $img = fn($f) => '/assets/img/cartons/' . $f . '.webp';
     $sets = [
         'dairy' => ['/(milk|dairy|cream|curd|yogurt)/', ['topic' => 'milk cartons', 'eye' => 'For dairy brands', 'h' => 'Pack your milk in <em>gable top</em> cartons', 'points' => ['300 ml to 1 litre', 'Up to 14 days shelf life chilled', 'Printed on all four sides'], 'img' => $img('milk-gable-top-carton'), 'c' => '#1b62e4']],
@@ -133,7 +134,9 @@ function gtp_post_cta() {
         'wedding' => ['/(wedding|shaadi|marriage)/', ['topic' => 'wedding water', 'eye' => 'For weddings', 'h' => 'Water with <em>your names</em> on it', 'points' => ['Names, monogram and date', '250 to 500 ml', 'Delivered to your venue city'], 'img' => $img('wedding-water-carton'), 'c' => '#e8359b']],
         'hotel' => ['/(hotel|resort|restaurant|cafe|caf\x{e9})/u', ['topic' => 'branded water for my business', 'eye' => 'For hotels and restaurants', 'h' => 'Your logo on <em>every</em> table', 'points' => ['Mineral, drinking or alkaline water', 'Design, filling and delivery done for you', 'First delivery in 3 to 5 weeks'], 'img' => $img('hotel-water-carton'), 'c' => '#0e9fd8']],
     ];
-    foreach ($sets as $s) if (preg_match($s[0], $txt)) return $s[1];
+    $water = preg_match('/(water|bottle|mineral|alkaline|hydration)/', $txt);
+    foreach (['wedding', 'hotel'] as $k) if (preg_match($sets[$k][0], $txt)) return $sets[$k][1];
+    if (!$water) foreach (['dairy', 'oil', 'soap'] as $k) if (preg_match($sets[$k][0], $txt)) return $sets[$k][1];
     return ['topic' => 'white label water', 'eye' => 'White label water', 'h' => 'Launch your <em>own</em> water brand', 'points' => ['No plant, no bottling line', 'Your design on all four sides', 'First delivery in 3 to 5 weeks'], 'img' => $img('private-label-water-carton'), 'c' => '#2f7a35'];
 }
 
