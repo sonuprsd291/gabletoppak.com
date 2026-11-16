@@ -169,6 +169,18 @@
   /* ---------- 3D boot ---------- */
   function boot3D() {
     initTreeCalc();
+    // Homepage: one pak opens and grows ten trees (bloom.js, with the procedural carton in c3d.js)
+    if ($('[data-bloom]')) {
+      if (!has3D) $$('[data-bloom]').forEach(g => g.classList.add('grove--static'));
+      else {
+        const vb = ($('script[src*="/assets/js/main.js"]') || { src: '' }).src.split('?')[1];
+        import('./bloom.js' + (vb ? '?' + vb : '')).then(m => m.boot()).catch(err => {
+          console.error('Tree scene failed, showing the static version', err);
+          $$('[data-bloom]').forEach(g => g.classList.add('grove--static'));
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+        });
+      }
+    }
     // Sustainability: Grow Billion Trees scroll scene (its own small Three.js scene, forest.js)
     if ($('[data-grove]')) {
       if (!has3D) $$('[data-grove]').forEach(g => g.classList.add('grove--static'));
