@@ -121,3 +121,35 @@ function gtp_card_fallback() {
     if (!file_exists(ABSPATH . ltrim($src, '/'))) $src = '/assets/img/cartons/' . $pick[0] . '.webp';
     return ['src' => $src, 'c' => $pick[1]];
 }
+
+/* Sidebar and in-article CTA matched to what the post is about */
+function gtp_post_cta() {
+    $txt = strtolower(get_the_title() . ' ' . wp_strip_all_tags(get_the_content()));
+    $img = fn($f) => '/assets/img/cartons/' . $f . '.webp';
+    $sets = [
+        'dairy' => ['/(milk|dairy|cream|curd|yogurt)/', ['topic' => 'milk cartons', 'eye' => 'For dairy brands', 'h' => 'Pack your milk in <em>gable top</em> cartons', 'points' => ['300 ml to 1 litre', 'Up to 14 days shelf life chilled', 'Printed on all four sides'], 'img' => $img('milk-gable-top-carton'), 'c' => '#1b62e4']],
+        'oil'   => ['/(edible oil|mustard oil|cooking oil|sunflower|sesame oil|coconut oil)/', ['topic' => 'edible oil cartons', 'eye' => 'For oil brands', 'h' => 'Edible oil in <em>light-proof</em> cartons', 'points' => ['Up to 1 litre', 'Keeps out light and air', 'Lighter than tins and PET'], 'img' => $img('mustard-oil-gable-top-carton'), 'c' => '#efb90f']],
+        'soap'  => ['/(soap|detergent|hand ?wash|shampoo|dishwash)/', ['topic' => 'liquid soap cartons', 'eye' => 'For home care brands', 'h' => 'Liquid soap in <em>paper</em> cartons', 'points' => ['Refill packs that cut plastic', 'Co-packing in Haryana', 'Your brand on four sides'], 'img' => $img('frosh-liquid-soap-carton'), 'c' => '#e8359b']],
+        'wedding' => ['/(wedding|shaadi|marriage)/', ['topic' => 'wedding water', 'eye' => 'For weddings', 'h' => 'Water with <em>your names</em> on it', 'points' => ['Names, monogram and date', '250 to 500 ml', 'Delivered to your venue city'], 'img' => $img('wedding-water-carton'), 'c' => '#e8359b']],
+        'hotel' => ['/(hotel|resort|restaurant|cafe|caf\x{e9})/u', ['topic' => 'branded water for my business', 'eye' => 'For hotels and restaurants', 'h' => 'Your logo on <em>every</em> table', 'points' => ['Mineral, drinking or alkaline water', 'Design, filling and delivery done for you', 'First delivery in 3 to 5 weeks'], 'img' => $img('hotel-water-carton'), 'c' => '#0e9fd8']],
+    ];
+    foreach ($sets as $s) if (preg_match($s[0], $txt)) return $s[1];
+    return ['topic' => 'white label water', 'eye' => 'White label water', 'h' => 'Launch your <em>own</em> water brand', 'points' => ['No plant, no bottling line', 'Your design on all four sides', 'First delivery in 3 to 5 weeks'], 'img' => $img('private-label-water-carton'), 'c' => '#2f7a35'];
+}
+
+/* One CTA band inside the article, before its third section heading (or after the 6th paragraph) */
+function gtp_inline_cta($html, $cta) {
+    $box = '<aside class="binline" style="--c:' . esc_attr($cta['c']) . '"><div><p class="mono">' . esc_html($cta['eye']) . '</p><p class="binline__h">' . $cta['h'] . '</p></div>'
+         . '<a class="btn" href="/get-a-quote/" data-cta="blog-inline"><span>Get a quote</span></a></aside>';
+    $n = 0;
+    $out = preg_replace_callback('/<h2\b/i', function ($m) use (&$n, $box) { $n++; return $n === 3 ? $box . $m[0] : $m[0]; }, $html);
+    if ($n >= 3) return $out;
+    $n = 0;
+    return preg_replace_callback('/<\/p>/i', function ($m) use (&$n, $box) { $n++; return $n === 6 ? $m[0] . $box : $m[0]; }, $html);
+}
+
+add_action('wp_enqueue_scripts', function () {
+    if (!is_singular('post')) return;
+    $file = get_stylesheet_directory() . '/js/article.js';
+    wp_enqueue_script('gtp-article', get_stylesheet_directory_uri() . '/js/article.js', [], file_exists($file) ? filemtime($file) : null, ['in_footer' => true, 'strategy' => 'defer']);
+}, 30);

@@ -19,9 +19,14 @@ $builder = get_post_meta(get_the_ID(), '_elementor_edit_mode', true) === 'builde
       <?php if (has_post_thumbnail() && !$builder) : ?>
         <figure class="bpost__img"><?php the_post_thumbnail('large', ['loading' => 'eager', 'fetchpriority' => 'high']); ?></figure>
       <?php endif; ?>
-      <div class="<?php echo $builder ? 'wpc wpc--builder' : 'wpc prose'; ?>">
-        <?php the_content(); ?>
-      </div>
+      <?php if ($builder) : ?>
+        <div class="wpc wpc--builder"><?php the_content(); ?></div>
+      <?php else : $cta = gtp_post_cta(); ?>
+        <div class="bpost__grid">
+          <div class="wpc prose" data-toc-src><?php echo gtp_inline_cta(apply_filters('the_content', get_the_content()), $cta); ?></div>
+          <?php get_template_part('parts/aside', null, ['cta' => $cta]); ?>
+        </div>
+      <?php endif; ?>
     </article>
     <?php get_template_part('parts/cta'); ?>
     <?php get_template_part('parts/related'); ?>
