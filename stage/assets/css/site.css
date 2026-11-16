@@ -883,7 +883,7 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 /* comparison: even columns, our column marked, sticky labels and a swipe hint on small screens */
 .compare header .lede { margin-top: 14px; }
 .compare__t { table-layout: fixed; }
-.compare__t .c-f { width: 16%; } .compare__t .c-us { width: 24%; }
+.compare__t .c-f { width: 19%; } .compare__t .c-us { width: 31%; }
 .compare__t td.is-us { position: relative; padding-left: 40px; }
 .compare__t td.is-us::before { content: ""; position: absolute; left: 16px; top: 19px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-5' fill='none' stroke='%23dff24b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
 .compare__t tbody tr { transition: background .2s; }
@@ -893,7 +893,7 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 .compare__hint::after { content: " \2192"; }
 @media (max-width: 860px) {
   .compare__hint { display: block; }
-  .compare__t { min-width: 720px; }
+  .compare__t { min-width: 600px; }
   .compare__t tbody th, .compare__t thead th:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 var(--line); }
 }
 /* water portfolio dots: 44 px tap targets on phones */
