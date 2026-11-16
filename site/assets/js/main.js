@@ -66,6 +66,7 @@
   initForms();
   initMockLinks();
   initTrackingEvents();
+  initWaterMap();
 
   if (!gsap || !ScrollTrigger) { root.classList.add('hero-in'); boot3D(); return; }
   gsap.registerPlugin(ScrollTrigger);
@@ -233,6 +234,35 @@
       };
       range.addEventListener('input', update);
       update();
+    });
+  }
+
+  /* ---------- Water plant map: filter tabs, linked hover, draw-in (contract manufacturing) ---------- */
+  function initWaterMap() {
+    $$('[data-wmap]').forEach(box => {
+      const pins = $$('.wmap__pin', box), rows = $$('.wmap__list li[data-pin]', box), groups = $$('.wmap__list > div', box);
+      const hot = (key, on) => {
+        pins.forEach(p => p.classList.toggle('is-hot', on && p.dataset.pin === key));
+        rows.forEach(r => r.classList.toggle('is-hot', on && r.dataset.pin === key));
+      };
+      [...pins, ...rows].forEach(el => {
+        const k = el.dataset.pin;
+        el.addEventListener('mouseenter', () => hot(k, true));
+        el.addEventListener('mouseleave', () => hot(k, false));
+        el.addEventListener('focus', () => hot(k, true));
+        el.addEventListener('blur', () => hot(k, false));
+        el.addEventListener('click', () => hot(k, !el.classList.contains('is-hot')));
+      });
+      $$('.wmap__tabs button', box).forEach(b => b.addEventListener('click', () => {
+        const kind = b.dataset.kind;
+        $$('.wmap__tabs button', box).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        pins.forEach(p => p.classList.toggle('is-dim', kind !== 'all' && p.dataset.kind !== kind));
+        groups.forEach(g => g.classList.toggle('is-dim', kind !== 'all' && g.dataset.kind !== kind));
+      }));
+      const reveal = () => { box.classList.add('is-in'); setTimeout(() => box.classList.add('is-done'), 1300 + pins.length * 120 + 800); };
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return reveal();
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { reveal(); io.disconnect(); } }, { threshold: 0.25 });
+      io.observe(box);
     });
   }
 
