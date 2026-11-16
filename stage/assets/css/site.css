@@ -904,3 +904,70 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 /* services: arrow link nudges on card hover */
 .svc__card:hover .link::after { transform: translateX(4px); }
 .page-home .foot { padding-top: 0; } .page-home .foot__grid { margin-top: 0; } .page-home .hcontact { padding-bottom: clamp(56px, 6vw, 90px); }
+
+
+/* Sustainability: Grow Billion Trees scroll scene, tree calculator, promise (ported from the client preview, 16 Nov 2026) */
+.grove { position: relative; background: var(--ink); color: var(--paper); }
+.grove__canvas, .grove__hud { display: none; }
+.grove__cap { position: relative; padding: clamp(80px, 9vw, 130px) var(--gut) 0; max-width: 1100px; }
+.grove__cap:first-of-type { padding-top: 130px; }
+.grove__cap .eyebrow { color: var(--lime); opacity: 1; }
+.grove__cap h1, .grove__cap h2 { font-size: clamp(56px, 9.6vw, 176px); line-height: .86; }
+.grove__cap h1 em, .grove__cap h2 em, .grove__big em { color: var(--lime); }
+.grove__cap .lede { margin-top: 20px; color: #d9d6cc; }
+.grove__big { font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(64px, 12vw, 220px); line-height: .84; }
+.grove__cap .btn { margin-top: 26px; }
+.grove__x { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.grove__x i { font-style: normal; color: var(--paper); opacity: .6; }
+.grove__fallback { padding: 50px var(--gut) clamp(70px, 9vw, 130px); }
+.grove__fallback svg { width: 100%; height: auto; max-height: 46vh; }
+.has-3d .grove { height: 560vh; }
+.has-3d .grove__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.has-3d .grove__pin::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(11, 13, 12, .78)), linear-gradient(90deg, rgba(11, 13, 12, .55), transparent 55%); z-index: 1; }
+.has-3d .grove__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.has-3d .grove__cap { position: absolute; z-index: 2; left: var(--gut); right: var(--gut); top: 50%; padding: 0; margin-top: -18vh; max-width: 980px; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.has-3d .grove__cap[data-gcap^="-"] { opacity: 1; visibility: visible; margin-top: -26vh; }
+.has-3d .grove__cap--low { top: auto; bottom: 14vh; margin-top: 0; }
+.has-3d .grove__hud { display: flex; position: absolute; z-index: 2; left: var(--gut); right: var(--gut); bottom: 22px; justify-content: space-between; gap: 20px; font-size: 13px; border-top: 1px solid var(--line-d); padding-top: 12px; }
+.grove__hud b { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: clamp(30px, 3.4vw, 54px); color: var(--lime); margin-right: 8px; letter-spacing: 0; }
+.has-3d .grove__fallback { display: none; }
+.grove--static { height: auto !important; }
+.grove--static .grove__pin { position: relative !important; height: auto !important; }
+.grove--static .grove__pin::after, .grove--static .grove__canvas, .grove--static .grove__hud { display: none !important; }
+.grove--static .grove__cap { position: relative !important; opacity: 1 !important; visibility: visible !important; margin: 0 !important; padding: clamp(60px, 7vw, 100px) var(--gut) 0 !important; top: auto !important; bottom: auto !important; transform: none !important; }
+.grove--static .grove__fallback { display: block !important; }
+@media (max-width: 820px) {
+  .has-3d .grove__cap { margin-top: -30vh; }
+  .has-3d .grove__cap[data-gcap^="-"] { margin-top: -36vh; }
+  .has-3d .grove__cap--low { bottom: 15vh; }
+  .grove__hud b { font-size: 30px; }
+}
+.calc__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 80px); align-items: center; margin-top: 30px; }
+.calc__paks, .calc__trees b { display: block; font-family: var(--display); font-stretch: 62%; font-weight: 800; line-height: .9; }
+.calc__paks { font-size: clamp(60px, 8vw, 132px); }
+.calc__trees { margin-top: 26px; font-size: 18px; }
+.calc__trees b { font-size: clamp(60px, 8vw, 132px); color: var(--ink); background: var(--lime); display: inline-block; padding: 4px 14px 0; border-radius: 14px; margin-bottom: 6px; }
+.calc input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; margin-top: 18px; cursor: pointer; }
+.calc input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: var(--ink); }
+.calc input[type=range]::-moz-range-track { height: 6px; border-radius: 6px; background: var(--ink); }
+.calc input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -14px; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); box-shadow: 0 6px 16px rgba(0, 0, 0, .25); }
+.calc input[type=range]::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); }
+.calc__grove { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px 6px; padding: clamp(18px, 2.4vw, 34px); background: var(--ink); border-radius: 24px; }
+.calc__grove svg { width: 100%; height: auto; color: #2a302b; transform-origin: 50% 100%; transform: scale(.55); transition: transform .5s var(--ease), color .4s; transition-delay: var(--d); }
+.calc__grove svg.is-on { color: var(--lime); transform: scale(1); }
+.calc__grove svg.is-on:nth-child(3n) { color: #9ccc4a; }
+.calc__grove svg.is-on:nth-child(7n) { color: #3f8f4f; }
+.calc__note { margin-top: 10px; color: var(--mute); }
+@media (max-width: 860px) {
+  .calc__grid { grid-template-columns: 1fr; }
+}
+.promise { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+.promise img { max-height: 76vh; width: auto; margin: auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .25)); }
+@media (max-width: 820px) {
+  .promise { grid-template-columns: 1fr; }
+  .promise img { max-height: 46vh; }
+}
+@media (max-width: 820px) {
+  .grove__hud span:nth-child(2) { display: none; }
+  .grove__hud { align-items: flex-end; }
+}
