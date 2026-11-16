@@ -2,7 +2,12 @@
 (function () {
   var toc = document.querySelector('[data-toc]'), src = document.querySelector('[data-toc-src]');
   if (!toc || !src) return;
+  // Real headings first; older posts use a bold line at the start of a paragraph instead
   var hs = [].slice.call(src.querySelectorAll('h2'));
+  if (hs.length < 2) hs = [].slice.call(src.querySelectorAll('h3'));
+  if (hs.length < 2) hs = [].slice.call(src.querySelectorAll('p > strong:first-child, p > b:first-child')).filter(function (b) {
+    var t = b.textContent.trim(); return t.length > 8 && t.length < 90 && b.parentNode.firstChild === b && !/[.:]$/.test(t);
+  });
   var list = toc.querySelector('ol'), bar = toc.querySelector('[data-read-bar]');
   if (hs.length >= 2) {
     hs.forEach(function (h, i) {
