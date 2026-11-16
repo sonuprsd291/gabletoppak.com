@@ -24,6 +24,8 @@ const SKUS = {
   restaurant:{ file: 'restaurant-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#a33510', name: 'Tandoor House', kind: 'Restaurant water' },
   cafe:     { file: 'cafe-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#4a3020', name: 'Brew Bay', kind: 'Cafe water' },
   corporate:{ file: 'corporate-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#14275f', name: 'Summit Partners', kind: 'Corporate water' },
+  run:      { file: 'run-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#0b6f6f', name: 'City Half Marathon', kind: 'Event water' },
+  fest:     { file: 'fest-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#1d1033', name: 'Neon Fields', kind: 'Festival water' },
   spa:      { file: 'spa-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#5f8a74', name: 'The Palms Spa', kind: 'Alkaline water' },
   mira:     { file: 'private-label-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#0b5c72', name: 'Mira Springs', kind: 'Private label water' },
   savora:   { file: 'savora-shampoo-carton.webp', W: 730, H: 1557, x0: 51, y0: 42, top: '#f1f1f1', name: 'Savora', kind: 'Shampoo' },

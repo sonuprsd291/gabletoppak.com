@@ -15,7 +15,6 @@
   "nav",
   "reveal",
   "reveal-group",
-  "sizes",
   "split",
   "stage"
  ],
@@ -55,7 +54,6 @@
   "nav",
   "reveal",
   "reveal-group",
-  "sizes",
   "split",
   "stage"
  ],
@@ -80,6 +78,17 @@
   "reveal",
   "reveal-group",
   "sizes",
+  "split",
+  "stage"
+ ],
+ "events-water/index.html": [
+  "footword",
+  "magnetic",
+  "mbar",
+  "mbar-quote",
+  "nav",
+  "reveal",
+  "reveal-group",
   "split",
   "stage"
  ],
@@ -129,7 +138,6 @@
   "nav",
   "reveal",
   "reveal-group",
-  "sizes",
   "split",
   "stage"
  ],
@@ -207,7 +215,6 @@
   "nav",
   "reveal",
   "reveal-group",
-  "sizes",
   "split",
   "stage"
  ],
@@ -219,7 +226,6 @@
   "nav",
   "reveal",
   "reveal-group",
-  "sizes",
   "split",
   "stage"
  ],
@@ -398,7 +404,6 @@
   "next",
   "reveal",
   "reveal-group",
-  "sizes",
   "split",
   "stage",
   "step",

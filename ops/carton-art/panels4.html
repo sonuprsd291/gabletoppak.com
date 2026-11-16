@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Archivo;src:url(Archivo-100-900.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Fraunces;src:url(Fraunces-300-500.woff2) format('woff2');font-weight:300 500;font-style:normal}
+@font-face{font-family:Fraunces;src:url(Fraunces-300-500.woff2) format('woff2');font-weight:300 500;font-style:italic}
+@font-face{font-family:Mono;src:url(DMMono-400.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Mono;src:url(DMMono-500.woff2) format('woff2');font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888}
+.p{width:780px;height:2106px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:Archivo}
+.mono{font-family:Mono;letter-spacing:.08em;text-transform:uppercase}
+.serif{font-family:Fraunces}
+.it{font-style:italic}
+.cond{font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.86}
+svg{display:block}
+</style>
+
+<!-- EVENTS: RUN -->
+<div class="p" id="run-front" style="background:#1bb1ad;color:#06302f;padding:210px 50px 110px">
+  <div class="mono" style="font-size:30px;letter-spacing:.3em;color:#ffffff">City Half Marathon</div>
+  <svg width="520" height="300" viewBox="0 0 520 300" style="margin-top:90px"><path d="M10 250 C120 250 140 120 250 120 S380 40 510 40" fill="none" stroke="#06302f" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 34"/><circle cx="510" cy="40" r="22" fill="#dff24b"/><circle cx="10" cy="250" r="16" fill="#ffffff"/></svg>
+  <div class="cond" style="font-size:300px;margin-top:70px;line-height:.82;color:#ffffff">Run<br>21K</div>
+  <div class="mono" style="font-size:34px;margin-top:60px;letter-spacing:.24em">07 · 01 · 2027</div>
+  <div style="margin-top:50px;border:4px solid #06302f;border-radius:999px;padding:18px 40px"><div class="mono" style="font-size:30px;letter-spacing:.14em">Aid station water</div></div>
+  <div style="flex:1"></div>
+  <div class="mono" style="font-size:26px">Packaged drinking water · 250 ml</div>
+</div>
+<div class="p" id="run-side" style="background:#06302f;color:#ffffff;padding:300px 70px 120px">
+  <div class="cond" style="font-size:150px;color:#dff24b">Sip.<br>Run.<br>Bin it.</div>
+  <div class="mono" style="font-size:26px;margin-top:100px;line-height:1.8">Sponsor panel</div>
+  <div style="width:100%;height:220px;margin-top:20px;border:3px dashed rgba(255,255,255,.5);border-radius:20px;display:grid;place-items:center"><div class="mono" style="font-size:26px;opacity:.7">Your logo here</div></div>
+  <div style="flex:1"></div>
+  <div class="mono" style="font-size:24px;line-height:1.7;opacity:.8">74% paperboard<br>Please recycle</div>
+</div>
+
+<!-- EVENTS: FESTIVAL -->
+<div class="p" id="fest-front" style="background:#1d1033;color:#ff5fa2;padding:210px 50px 110px">
+  <svg width="600" height="420" viewBox="0 0 600 420" style="margin-top:20px"><g fill="none" stroke-width="16"><circle cx="300" cy="300" r="260" stroke="#ff5fa2"/><circle cx="300" cy="300" r="190" stroke="#dff24b"/><circle cx="300" cy="300" r="120" stroke="#1bb1ad"/></g></svg>
+  <div class="cond" style="font-size:230px;margin-top:40px;line-height:.84;color:#ffffff">Neon<br>Fields</div>
+  <div class="mono" style="font-size:36px;margin-top:40px;letter-spacing:.4em;color:#dff24b">Festival</div>
+  <div class="mono" style="font-size:30px;margin-top:50px;letter-spacing:.2em">Goa · Dec 2027</div>
+  <div style="flex:1"></div>
+  <div class="mono" style="font-size:26px;color:#ffffff">Packaged drinking water · 330 ml</div>
+</div>
+<div class="p" id="fest-side" style="background:#ff5fa2;color:#1d1033;padding:300px 70px 120px">
+  <div class="cond" style="font-size:150px">Stay<br>hydrated.<br>Stay<br>loud.</div>
+  <svg width="300" height="300" viewBox="0 0 29 29" style="margin-top:90px;background:#ffffff;padding:2px" shape-rendering="crispEdges"><g fill="#1d1033" class="qr"></g></svg>
+  <div class="mono" style="font-size:26px;margin-top:40px">Line-up and map</div>
+  <div style="flex:1"></div>
+  <div class="mono" style="font-size:24px;line-height:1.7;opacity:.85">74% paperboard<br>Please recycle</div>
+</div>
+<script>
+document.querySelectorAll('.qr').forEach((g,n)=>{let s=31+n*7;const r=()=>{s=(s*9301+49297)%233280;return s/233280};let h='';
+const f=(x,y)=>{for(let i=0;i<7;i++)for(let j=0;j<7;j++){if(i==0||i==6||j==0||j==6||(i>1&&i<5&&j>1&&j<5))h+=`<rect x="${x+i}" y="${y+j}" width="1" height="1"/>`}};
+f(0,0);f(22,0);f(0,22);for(let i=0;i<29;i++)for(let j=0;j<29;j++){if((i<8&&j<8)||(i>20&&j<8)||(i<8&&j>20))continue;if(r()>.52)h+=`<rect x="${i}" y="${j}" width="1" height="1"/>`}g.innerHTML=h});
+</script>

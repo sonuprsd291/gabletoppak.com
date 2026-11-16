@@ -13,6 +13,8 @@ DRINKING = (IMG + "aqua-veda-packaged-drinking-water-carton.webp", "Packaged dri
 ALKALINE = (IMG + "klyn-naturally-alkaline-water-carton.webp", "Alkaline water in a printed gable top carton", "#2c2433")
 FLAVOUR = (IMG + "orange-flavoured-water-carton.webp", "Flavoured water in a printed gable top carton", "#f28c28")
 
+from whitelabel_content import WL
+
 
 def ex(file, alt, colour):
     """Example branded carton (made-up brand), from ops/carton-art."""
@@ -34,8 +36,10 @@ CAFE_TAKEAWAY = ex("takeaway", "Takeaway cafe water carton in pastel pink with t
 CORP_OFFICE = ex("corporate", "Corporate water carton with the company's logo", "#8fa3d9")
 CORP_CONF = ex("conference", "Conference water carton with the event name and an agenda QR code", "#2c4592")
 CORP_CSR = ex("csr", "Corporate gifting water carton with a partner thank-you message", "#cfd8ee")
+EVT_RUN = ex("run", "Marathon aid-station water carton with the race name, date and a sponsor panel", "#7fd6d3")
+EVT_FEST = ex("fest", "Music festival water carton with a QR code for the line-up and map", "#ff9cc6")
 BRAND = ex("private-label", "Private label water carton for a new water brand", "#7cc3d3")
-USE_ART = {"/wedding-water/": WED_MAIN, "/hotel-water/": HOTEL_ROOM, "/restaurant-water/": REST_TABLE, "/cafe-water/": CAFE_PHOTO, "/corporate-water/": CORP_OFFICE, "/private-label-water/": BRAND}
+USE_ART = {"/wedding-water/": WED_MAIN, "/hotel-water/": HOTEL_ROOM, "/restaurant-water/": REST_TABLE, "/cafe-water/": CAFE_PHOTO, "/corporate-water/": CORP_OFFICE, "/events-water/": EVT_RUN, "/private-label-water/": BRAND}
 
 
 def card(title, text, art):
@@ -170,7 +174,7 @@ USE_CASES = [
         ],
     },
     {
-        "slug": "/corporate-water/", "key": "offices and events", "nav": "Corporate water",
+        "slug": "/corporate-water/", "key": "offices", "nav": "Corporate water",
         "title": "Corporate Branded Water Bottles with Logo | Gable Top Pak",
         "desc": "Corporate branded water bottles with your company logo, in paper cartons. For offices, conferences, gifting and CSR, with printing and delivery handled.",
         "name": "Corporate water", "crumb": "Corporate water", "word": "Corporate",
@@ -198,6 +202,36 @@ USE_CASES = [
             ("Can we use branded water as a marketing campaign?", "Yes. A <a href=\"/free-water-campaign/\">free water campaign</a> hands out cartons carrying your ad at high-footfall places, and QR codes let you measure the response."),
             ("Are the cartons recyclable?", "Yes, where carton recycling exists. Recycling separates the paper fibre from the plastic and aluminium layers so the fibre can become new paper products."),
             ("Can you deliver to more than one office?", "Share your office locations and volumes on the quote form. Plants across India help keep logistics cost down, and our team will plan the delivery with you."),
+        ],
+    },
+    {
+        "slug": "/events-water/", "key": "events", "nav": "Event water",
+        "title": "Branded Water for Events, Marathons and Festivals | Gable Top Pak",
+        "desc": "Branded water for events: 250 and 330 ml paper cartons printed with your event and sponsor panels, for marathons, festivals, concerts and expos.",
+        "name": "Event water", "crumb": "Event water", "word": "Events",
+        "flood": "#1bb1ad", "flood2": "#0b6f6f",
+        "kicker": "Use case / Events and sport", "h1": "Branded water for events and marathons",
+        "lede": "At an event, water is the one thing everyone takes. Print it with your event, your sponsors and your QR codes, and thousands of people carry your brand around the venue.",
+        "answer_q": "How does branded event water work?",
+        "answer": "Branded event water is drinking water in cartons printed with the event's identity and, often, sponsor messages. Gable Top Pak designs the artwork, prints and fills 250 or 330 ml paperboard cartons and delivers them for aid stations, hospitality areas and giveaways. Sponsors can share the printed panels to offset the cost.",
+        "range_title": "Where events use branded water",
+        "range": [
+            card("Marathons and runs", "Light 250 ml cartons for aid stations, with the race, the date and a sponsor panel.", EVT_RUN),
+            card("Festivals and concerts", "330 ml cartons in the festival's colours, with a QR code for the line-up and the venue map.", EVT_FEST),
+            card("Conferences and expos", "Water on every seat with the event name and an agenda QR code.", CORP_CONF),
+        ],
+        "steps_title": "How it works",
+        "steps": [
+            ("Share the event", "Tell us the date, expected attendance, delivery points and carton size."),
+            ("Approve the design", "Send your event identity and sponsor logos, or ask our team to lay them out."),
+            ("Delivered for the day", "We fill, pack and deliver. First delivery typically takes 3 to 5 weeks from artwork approval."),
+        ],
+        "sizes": [250, 330],
+        "closing": "Hand out water. <em>Hand out your brand.</em>",
+        "faq": [
+            ("Can sponsors share the space on event water cartons?", "Yes. A carton has several printable panels, so the event and non-competing sponsors can share it. This is the model behind the Gable Top Pak free water campaign."),
+            ("Can you supply water cartons for a marathon?", "Yes. 250 and 330 ml cartons suit aid stations because they are light and easy to grab. Share the event date, expected participants and delivery points and the team will plan quantities."),
+            ("What is a free water advertising campaign?", "It is water handed out free in cartons that carry a brand's advertising, paid for by the sponsors on the carton. See the free water campaign page for how it works."),
         ],
     },
     {
@@ -399,9 +433,10 @@ def use_case_entry(u):
         + _form_section(u.get("form", ""))
         + links_section("Branded water for other businesses", others, "more-uses")
     )
-    sku = {"/wedding-water/": "wedding", "/hotel-water/": "hotel", "/restaurant-water/": "restaurant", "/cafe-water/": "cafe", "/corporate-water/": "corporate", "/private-label-water/": "mira"}[u["slug"]]
+    sku = {"/wedding-water/": "wedding", "/hotel-water/": "hotel", "/restaurant-water/": "restaurant", "/cafe-water/": "cafe", "/corporate-water/": "corporate", "/events-water/": "run", "/private-label-water/": "mira"}[u["slug"]]
     file = {"mira": "private-label"}.get(sku, sku)
-    return dict(u, ink="#ffffff", cartons=f"{sku},nice,klyn", image=f"{IMG}{file}-water-carton.webp", stat=STAT, extra="", extra_html=extra)
+    wl = WL.get(u["slug"], {})
+    return dict(u, ink="#ffffff", cartons=f"{sku},nice,klyn", kicker=wl.get("eyebrow", u["kicker"]), image=f"{IMG}{file}-water-carton.webp", stat=STAT, extra="", extra_html=extra)
 
 
 def city_entry(c):
@@ -442,6 +477,7 @@ def city_entry(c):
 
 def _use_line(u, city):
     return {
+        "events": f"Water for marathons, festivals and expos in {city}, with room for sponsors.",
         "wedding": f"Personalised cartons with names and monogram for weddings and events in {city}.",
         "hotel": f"Your property's logo in rooms, restaurants and banquets in {city}.",
         "restaurant": f"Your own water at the table, with a QR code that links to your menu, for {city} restaurants.",
@@ -449,6 +485,69 @@ def _use_line(u, city):
         "corporate": f"Company logo water for offices, conferences and client gifting in {city}.",
         "private": f"Launch your own water brand from {city}, without building a plant.",
     }[u["slug"].strip("/").split("-")[0]]
+
+
+
+HUB_H2 = {
+    "/wedding-water/": "Wedding water bottles, part of our white label service",
+    "/hotel-water/": "Hotel branded water, part of our white label service",
+    "/restaurant-water/": "Restaurant water branding, part of our white label service",
+    "/cafe-water/": "Cafe water branding, part of our white label service",
+    "/corporate-water/": "Corporate branded water bottles, part of our white label service",
+    "/events-water/": "Event water bottles, part of our white label service",
+    "/private-label-water/": "Create your own water brand with our white label service",
+}
+
+
+def _wl_body(entry):
+    """White labeling sub-page sections, in the client's preview order, with our cartons."""
+    u, wl = entry, WL[entry["slug"]]
+    arts = [r[2:] for r in u["range"]]  # (img, alt, colour) of this page's cartons
+    tags = "".join(f"<li>{t}</li>" for t in wl["tags"])
+    prints = "".join(f'<li><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{d}</p></li>' for i, (h, d) in enumerate(wl["prints"]))
+    n = len(wl["sizes"])
+    sizes = "".join(
+        f'<article class="rcard" style="--c:{arts[i % len(arts)][2]}"><div class="rcard__img"><img src="{arts[i % len(arts)][0]}" alt="{h} {u["name"].lower()} carton" loading="lazy" width="700" height="1540"></div><h3>{h}</h3><p>{d}</p></article>'
+        for i, (h, d) in enumerate(wl["sizes"]))
+    steps = "".join(f'<li data-reveal><span class="n">0{i + 1}</span><div><h3>{h}</h3><p>{d}</p></div></li>' for i, (h, d) in enumerate(wl["steps"]))
+    more = "".join(
+        f'<article class="rcard" style="--c:{USE_ART[o["slug"]][2]}"><a class="rcard__img" href="{o["slug"]}"><img src="{USE_ART[o["slug"]][0]}" alt="" loading="lazy" width="700" height="1540"></a><h3><a href="{o["slug"]}">{o["nav"]}</a></h3><p>{WL[o["slug"]]["closing"]}</p></article>'
+        for o in USE_CASES if o["slug"] != u["slug"])
+    hub = f"""
+  <section class="qa" aria-labelledby="hub-title">
+    <h2 id="hub-title" data-split>{HUB_H2.get(u["slug"], "Part of our white label service")}</h2>
+    <p class="answer" data-reveal>Water for {u['key']} is one part of our {HUB_ANCHOR}. Each carton is 74% FSC-certified paperboard and BPA-free, with a resealable cap. Read more about <a href="/water-in-gabletop-pak/">water in Gable Top Pak</a> and <a href="/sustainability/">sustainable water packaging</a>.</p>
+  </section>"""
+    return f"""
+  <section class="qa" aria-labelledby="qa-title">
+    <h2 id="qa-title" data-split>{wl['qa_q']}</h2>
+    <p class="answer answer--lg" data-reveal>{wl['qa_a']}</p>
+  </section>
+  <section class="band band--paper2" aria-labelledby="uses-title">
+    <h2 id="uses-title" data-split>Where it works</h2>
+    <ul class="tag-wall" data-reveal-group>{tags}</ul>
+  </section>
+  <section class="band" aria-labelledby="prints-title">
+    <h2 id="prints-title" data-split>What to print on it</h2>
+    <ul class="wlgrid" data-reveal-group>{prints}</ul>
+  </section>
+  <section class="range" aria-labelledby="sizes-title">
+    <h2 id="sizes-title" data-split>Sizes that fit</h2>
+    <div class="range__grid range__grid--{2 if n == 2 else 4 if n == 4 else 3}" data-reveal-group>{sizes}</div>
+  </section>
+  <section class="band band--ink" aria-labelledby="how-title">
+    <h2 id="how-title" data-split>Done for you, in four steps</h2>
+    <ol class="howsteps">{steps}</ol>
+  </section>{hub}{_form_section(u.get("form", ""))}
+  <section class="closing" style="--c:{u['flood2']};--t:#ffffff">
+    <h2 data-split>{wl['closing']}</h2>
+    <a class="btn btn--lg" href="/get-a-quote/" data-magnetic><span>Talk to our team</span></a>
+  </section>
+  <section class="range" aria-labelledby="more-title" style="padding-top:clamp(70px, 9vw, 130px)">
+    <h2 id="more-title" data-split>Water for every table</h2>
+    <div class="range__grid range__grid--3" data-reveal-group>{more}</div>
+  </section>
+"""
 
 
 def render_landing(entry):
@@ -463,6 +562,11 @@ def render_landing(entry):
             "area": [{"@type": "State" if entry["state"] == entry["city_name"] else "City", "name": entry["city_name"]}],
         }
     else:
+        # client's white labeling layout: hero stays, everything up to the FAQ is rebuilt
+        a, b = main.index('<div class="after"'), main.index('  <section class="ask"')
+        a = main.index('>', a) + 1
+        main = main[:a] + _wl_body(entry) + main[b:]
+        page["crumbs"] = [{"name": "White label", "url": "/white-labeling-services/"}, {"name": entry["crumb"], "url": entry["slug"]}]
         page["service"] = {
             "name": entry["name"], "type": "White-label and private-label water in gable top cartons", "desc": entry["answer"],
         }
