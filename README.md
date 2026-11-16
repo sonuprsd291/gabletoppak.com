@@ -8,6 +8,14 @@ Python 3 only, no packages.
 
     python3 build.py
 
+For this source-only handoff (without the full WordPress `stage/` checkout), use
+`python3 build.py --no-stage`. This builds static pages and the blog theme without
+syncing a staging mirror. The normal build and deploy behavior is unchanged.
+
+After building, `python3 scripts/export_content_review.py` creates
+`content-review.html`, a page-by-page reading view with the keyword targets,
+SEO titles, descriptions and visible copy.
+
 - `src/pages/*.html`: one file per page, with SEO title, description and FAQ in the JSON header
 - `src/applications.py`: the Water, Dairy, Edible oil and Liquid soap pages (data + one template)
 - `src/partials/`: header, footer, lead form, carton configurator
