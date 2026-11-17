@@ -45,6 +45,7 @@ class Copy(HTMLParser):
 def main():
     white_label_only = '--white-label' in sys.argv
     locations_only = '--locations' in sys.argv
+    contract_only = '--contract-manufacturing' in sys.argv
     white_label_urls = {'/white-labeling-services/', '/wedding-water/', '/hotel-water/',
                         '/restaurant-water/', '/cafe-water/', '/corporate-water/',
                         '/events-water/', '/private-label-water/'}
@@ -58,6 +59,7 @@ def main():
         else: continue
         if white_label_only and slug not in white_label_urls: continue
         if locations_only and not slug.startswith('/water-supplier-'): continue
+        if contract_only and slug != '/contract-manufacturing/': continue
         parser = Copy(); parser.feed(p.read_text())
         if parser.blocks: pages.append((slug, parser))
     if locations_only:
@@ -95,11 +97,15 @@ def main():
     elif locations_only:
         html = html.replace('Gable Top Pak: SEO content review', 'Gable Top Pak: location content review')
         scope = 'Ten static location pages plus city additions for Delhi, Kerala and Bengaluru/Karnataka. The three existing WordPress articles and their SEO fields are retained; their original article bodies are not included in this preview.'
+    elif contract_only:
+        html = html.replace('Gable Top Pak: SEO content review', 'Gable Top Pak: contract manufacturing content review')
+        scope = 'Contract manufacturing: product brief, water types, carton bottle sizes, filling sites, production steps and buyer FAQs. Existing plant information is retained.'
     else:
         scope = 'WordPress city support text is updated separately in the theme source; existing article bodies are preserved.'
     html = html.replace('16 November 2026', '17 November 2026')
     html += f'<p>{len(pages)} pages. {scope}</p><nav>' + ''.join(nav) + '</nav>' + ''.join(sections) + '</main></html>'
     filename = 'location-content-review.html' if locations_only else ('white-label-content-review.html' if white_label_only else 'content-review.html')
+    if contract_only: filename = 'contract-manufacturing-content-review.html'
     out = ROOT / filename; out.write_text(html)
     print(f'Exported {len(pages)} pages to {out}')
 
