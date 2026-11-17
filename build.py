@@ -68,7 +68,7 @@ def schema_for(page, url):
     webpage = {
         "@type": page.get("pageType", "WebPage"), "@id": url + "#webpage", "url": url, "name": page["title"],
         "description": page["desc"], "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#org"},
-        "inLanguage": "en", "dateModified": MODIFIED, "primaryImageOfPage": BASE + page.get("image", "/assets/img/og-gable-top-pak.jpg"),
+        "inLanguage": "en", "dateModified": page.get("modified", MODIFIED), "primaryImageOfPage": BASE + page.get("image", "/assets/img/og-gable-top-pak.jpg"),
         "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer", "h1"]},
     }
     if crumbs:
@@ -201,15 +201,17 @@ def main():
         pages.append(render_landing(entry))
 
     urls = []
+    modified_dates = {}
     for page, body in pages:
         write(page["slug"], responsive(render(page, body)))
         if not page.get("noindex"):
             urls.append(page["slug"])
+            modified_dates[page["slug"]] = page.get("modified", MODIFIED)
     # sitemap
     prio = lambda u: "1.0" if u == "/" else ("0.9" if "white-label" in u or "quote" in u else "0.8")
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
-        sm.append(f"  <url><loc>{BASE}{u}</loc><lastmod>{MODIFIED}</lastmod><priority>{prio(u)}</priority></url>")
+        sm.append(f"  <url><loc>{BASE}{u}</loc><lastmod>{modified_dates[u]}</lastmod><priority>{prio(u)}</priority></url>")
     sm.append("</urlset>")
     open(os.path.join(OUT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
     for name in ("robots.txt", "llms.txt", ".htaccess", "_redirects"):

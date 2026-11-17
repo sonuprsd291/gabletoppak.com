@@ -47,6 +47,7 @@ def main():
     locations_only = '--locations' in sys.argv
     contract_only = '--contract-manufacturing' in sys.argv
     packaging_only = '--packaging' in sys.argv
+    sustainability_only = '--sustainability' in sys.argv
     packaging_urls = ['/water-in-gabletop-pak/', '/dairy-in-gabletop-pak/',
                       '/edible-oil-in-gabletop-pak/', '/liquid-soap-packaging-solutions/',
                       '/other-possibilities/']
@@ -65,6 +66,7 @@ def main():
         if locations_only and not slug.startswith('/water-supplier-'): continue
         if contract_only and slug != '/contract-manufacturing/': continue
         if packaging_only and slug not in packaging_urls: continue
+        if sustainability_only and slug != '/sustainability/': continue
         parser = Copy(); parser.feed(p.read_text())
         if parser.blocks: pages.append((slug, parser))
     if locations_only:
@@ -109,6 +111,9 @@ def main():
     elif packaging_only:
         html = html.replace('Gable Top Pak: SEO content review', 'Gable Top Pak: packaging content review')
         scope = 'Water, dairy, edible oil, liquid soap and dry food packaging. Product-specific copy, existing specifications, carton bottle terminology for liquids, ordering guidance and buyer FAQs.'
+    elif sustainability_only:
+        html = html.replace('Gable Top Pak: SEO content review', 'Gable Top Pak: sustainability content review')
+        scope = 'Sustainable water packaging: carton bottle materials, FSC-certified paperboard, local recycling and the confirmed Grow Billion Trees programme. Existing forest and calculator functionality retained.'
     else:
         scope = 'WordPress city support text is updated separately in the theme source; existing article bodies are preserved.'
     html = html.replace('16 November 2026', '17 November 2026')
@@ -116,6 +121,7 @@ def main():
     filename = 'location-content-review.html' if locations_only else ('white-label-content-review.html' if white_label_only else 'content-review.html')
     if contract_only: filename = 'contract-manufacturing-content-review.html'
     if packaging_only: filename = 'packaging-content-review.html'
+    if sustainability_only: filename = 'sustainability-content-review.html'
     out = ROOT / filename; out.write_text(html)
     print(f'Exported {len(pages)} pages to {out}')
 

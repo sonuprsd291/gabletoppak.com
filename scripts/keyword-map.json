@@ -184,15 +184,19 @@
   "/sustainability/": {
     "primary": "sustainable water packaging",
     "secondary": [
-      "plastic free water packaging",
-      "recyclable carton",
-      "paper based packaging"
+      "paper carton bottles",
+      "FSC-certified paperboard",
+      "carton recycling",
+      "tree planting programme"
     ],
     "links_to": [
-      "/white-labeling-services/"
+      "/white-labeling-services/",
+      "/water-in-gabletop-pak/",
+      "/get-a-quote/"
     ],
     "schema": [
-      "BreadcrumbList"
+      "BreadcrumbList",
+      "FAQPage"
     ],
     "min_words": 400
   },
