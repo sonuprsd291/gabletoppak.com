@@ -50,7 +50,9 @@
     "secondary": [
       "paper water bottle",
       "carton water",
-      "eco friendly water packaging"
+      "eco friendly water packaging",
+      "paper carton bottles",
+      "water carton packaging"
     ],
     "anchor": {
       "/white-labeling-services/": [
@@ -63,14 +65,21 @@
       "FAQPage",
       "BreadcrumbList"
     ],
-    "min_words": 500
+    "min_words": 500,
+    "links_to": [
+      "/get-a-quote/",
+      "/contract-manufacturing/",
+      "/private-label-water/"
+    ]
   },
   "/dairy-in-gabletop-pak/": {
     "primary": "milk carton packaging",
     "secondary": [
       "gable top milk carton",
       "dairy packaging",
-      "milk carton manufacturer"
+      "milk carton manufacturer",
+      "fresh dairy packaging",
+      "milk carton bottles"
     ],
     "anchor": {
       "/white-labeling-services/": [
@@ -83,13 +92,17 @@
       "FAQPage",
       "BreadcrumbList"
     ],
-    "min_words": 400
+    "min_words": 400,
+    "links_to": [
+      "/get-a-quote/"
+    ]
   },
   "/edible-oil-in-gabletop-pak/": {
     "primary": "edible oil carton packaging",
     "secondary": [
       "oil packaging carton",
-      "cooking oil carton"
+      "cooking oil carton",
+      "edible oil carton bottles"
     ],
     "anchor": {
       "/white-labeling-services/": [
@@ -102,13 +115,17 @@
       "FAQPage",
       "BreadcrumbList"
     ],
-    "min_words": 400
+    "min_words": 400,
+    "links_to": [
+      "/get-a-quote/"
+    ]
   },
   "/liquid-soap-packaging-solutions/": {
     "primary": "liquid soap packaging",
     "secondary": [
       "hand wash refill carton",
-      "liquid detergent carton"
+      "liquid detergent carton",
+      "liquid soap carton bottles"
     ],
     "anchor": {
       "/white-labeling-services/": [
@@ -121,20 +138,28 @@
       "FAQPage",
       "BreadcrumbList"
     ],
-    "min_words": 400
+    "min_words": 400,
+    "links_to": [
+      "/get-a-quote/"
+    ]
   },
   "/other-possibilities/": {
     "primary": "dry food carton packaging",
     "secondary": [
       "masala packaging",
       "rice packaging",
-      "dal packaging"
+      "dal packaging",
+      "spice carton packaging",
+      "rice and dal packaging",
+      "tea packaging"
     ],
     "links_to": [
-      "/white-labeling-services/"
+      "/white-labeling-services/",
+      "/get-a-quote/"
     ],
     "schema": [
-      "BreadcrumbList"
+      "BreadcrumbList",
+      "FAQPage"
     ],
     "min_words": 250
   },

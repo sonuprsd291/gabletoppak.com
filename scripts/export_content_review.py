@@ -46,6 +46,10 @@ def main():
     white_label_only = '--white-label' in sys.argv
     locations_only = '--locations' in sys.argv
     contract_only = '--contract-manufacturing' in sys.argv
+    packaging_only = '--packaging' in sys.argv
+    packaging_urls = ['/water-in-gabletop-pak/', '/dairy-in-gabletop-pak/',
+                      '/edible-oil-in-gabletop-pak/', '/liquid-soap-packaging-solutions/',
+                      '/other-possibilities/']
     white_label_urls = {'/white-labeling-services/', '/wedding-water/', '/hotel-water/',
                         '/restaurant-water/', '/cafe-water/', '/corporate-water/',
                         '/events-water/', '/private-label-water/'}
@@ -60,6 +64,7 @@ def main():
         if white_label_only and slug not in white_label_urls: continue
         if locations_only and not slug.startswith('/water-supplier-'): continue
         if contract_only and slug != '/contract-manufacturing/': continue
+        if packaging_only and slug not in packaging_urls: continue
         parser = Copy(); parser.feed(p.read_text())
         if parser.blocks: pages.append((slug, parser))
     if locations_only:
@@ -79,6 +84,7 @@ def main():
             pages.append((slug, parser))
     first_page = '/white-labeling-services/' if white_label_only else '/'
     pages.sort(key=lambda item: (item[0] != first_page, item[0]))
+    if packaging_only: pages.sort(key=lambda item: packaging_urls.index(item[0]))
     nav = []; sections = []
     for i, (slug, page) in enumerate(pages):
         info = keyword_map.get(slug, {})
@@ -100,12 +106,16 @@ def main():
     elif contract_only:
         html = html.replace('Gable Top Pak: SEO content review', 'Gable Top Pak: contract manufacturing content review')
         scope = 'Contract manufacturing: product brief, water types, carton bottle sizes, filling sites, production steps and buyer FAQs. Existing plant information is retained.'
+    elif packaging_only:
+        html = html.replace('Gable Top Pak: SEO content review', 'Gable Top Pak: packaging content review')
+        scope = 'Water, dairy, edible oil, liquid soap and dry food packaging. Product-specific copy, existing specifications, carton bottle terminology for liquids, ordering guidance and buyer FAQs.'
     else:
         scope = 'WordPress city support text is updated separately in the theme source; existing article bodies are preserved.'
     html = html.replace('16 November 2026', '17 November 2026')
     html += f'<p>{len(pages)} pages. {scope}</p><nav>' + ''.join(nav) + '</nav>' + ''.join(sections) + '</main></html>'
     filename = 'location-content-review.html' if locations_only else ('white-label-content-review.html' if white_label_only else 'content-review.html')
     if contract_only: filename = 'contract-manufacturing-content-review.html'
+    if packaging_only: filename = 'packaging-content-review.html'
     out = ROOT / filename; out.write_text(html)
     print(f'Exported {len(pages)} pages to {out}')
 
