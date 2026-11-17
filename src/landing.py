@@ -239,9 +239,9 @@ CITIES = [{'city': 'Goa',
   'word': 'Goa',
   'flood': '#0f766e',
   'flood2': '#0b5a54',
-  'hook': 'A custom water supplier in Goa for resorts, restaurants and destination weddings. Serve '
-          'your own brand in paper carton bottles, with the artwork, water filling and delivery '
-          'coordinated for your order.',
+  'hook': 'Custom branded water carton manufacturers serving Goa for resorts, restaurants and '
+          'destination weddings. Serve your own brand in paper carton bottles, with the artwork, '
+          'water filling and delivery coordinated for your order.',
   'why': 'A resort’s regular room supply and a destination wedding need different order plans. '
          'Estimate room and restaurant demand separately from guest hampers, ceremonies and '
          'receptions. If several venues are involved, list the quantities and receiving contact '
@@ -270,8 +270,8 @@ CITIES = [{'city': 'Goa',
            'The water type, carton bottle size, quantity, number of artworks and delivery location '
            'affect the proposal. Confirm the production quantity per design and the full delivery '
            'arrangement rather than assuming a standard minimum or freight cost.']],
-  'desc': 'Custom water supplier in Goa for resorts, restaurants and weddings. Order branded paper '
-          'carton bottles with your artwork and delivery plan. Get a quote.',
+  'desc': 'Custom branded water carton manufacturers serving Goa. Paper carton bottles for '
+          'resorts, restaurants and weddings. Request a quote.',
   'answer': 'For branded water in Goa, start with the way guests will receive it: in a resort '
             'room, at a restaurant table or across wedding functions. Gable Top Pak supplies '
             'printed paper carton bottles with a resealable cap. Share the water type, size, '
@@ -291,9 +291,9 @@ CITIES = [{'city': 'Goa',
   'word': 'Hyderabad',
   'flood': '#7c2d92',
   'flood2': '#612373',
-  'hook': 'Custom water supplier in Hyderabad for corporate offices, business hotels, conferences '
-          'and weddings. Put your identity on paper carton bottles and plan supply around regular '
-          'service or a fixed event date.',
+  'hook': 'Custom branded water carton manufacturers serving Hyderabad for corporate offices, '
+          'business hotels, conferences and weddings. Put your identity on paper carton bottles '
+          'and plan supply around regular service or a fixed event date.',
   'why': 'A company design may suit meeting rooms across several offices, while a conference needs '
          'its own theme and approval deadline. Keep those quantities separate. Hotels can also '
          'separate normal guest-room usage from banquet requirements so a large event does not '
@@ -320,8 +320,8 @@ CITIES = [{'city': 'Goa',
            'The water type, carton bottle size, quantity, number of artworks and delivery location '
            'affect the proposal. Confirm the production quantity per design and the full delivery '
            'arrangement rather than assuming a standard minimum or freight cost.']],
-  'desc': 'Custom water supplier in Hyderabad for offices, hotels and weddings. Plan branded paper '
-          'carton bottles, artwork and delivery with Gable Top Pak. Get a quote.',
+  'desc': 'Custom branded water carton manufacturers serving Hyderabad. Paper carton bottles for '
+          'offices, hotels and events. Request a quote.',
   'answer': 'Branded carton bottle water can serve two different needs in Hyderabad: recurring '
             'office and hotel demand, or a one-off conference, launch or wedding. Share the '
             'purpose and the expected quantity for each site. We coordinate artwork, water '
@@ -342,9 +342,9 @@ CITIES = [{'city': 'Goa',
   'word': 'Chennai',
   'flood': '#be123c',
   'flood2': '#9a0f31',
-  'hook': 'Custom water supplier in Chennai for restaurant tables, office meetings and wedding '
-          'venues. Order branded paper carton bottles with the size, artwork and delivery '
-          'requirements set out in one brief.',
+  'hook': 'Custom branded water carton manufacturers serving Chennai for restaurant tables, office '
+          'meetings and wedding venues. Order branded paper carton bottles with the size, artwork '
+          'and delivery requirements set out in one brief.',
   'why': 'For a restaurant group, specify the quantity for each outlet and whether one design will '
          'cover all locations. For weddings, count welcome kits and separate functions as well as '
          'table service. A clear serving plan helps you choose a practical size and first-order '
@@ -371,8 +371,8 @@ CITIES = [{'city': 'Goa',
            'The water type, carton bottle size, quantity, number of artworks and delivery location '
            'affect the proposal. Confirm the production quantity per design and the full delivery '
            'arrangement rather than assuming a standard minimum or freight cost.']],
-  'desc': 'Custom water supplier in Chennai for restaurants, offices and weddings. Order branded '
-          'paper carton bottles with artwork and delivery planning. Get a quote.',
+  'desc': 'Custom branded water carton manufacturers serving Chennai. Paper carton bottles for '
+          'restaurants, offices and weddings. Request a quote.',
   'answer': 'A Chennai restaurant may need water for dine-in service and delivery orders, while a '
             'wedding venue needs quantities tied to a date and guest count. Tell us how the water '
             'will be served. Gable Top Pak prints and fills paper carton bottles under your brand, '
@@ -392,9 +392,9 @@ CITIES = [{'city': 'Goa',
   'word': 'Coimbatore',
   'flood': '#15803d',
   'flood2': '#116331',
-  'hook': 'Custom water supplier in Coimbatore for hospitality, offices and private label brands. '
-          'Serve or sell your own water in paper carton bottles with sourcing, filling, artwork '
-          'and delivery support.',
+  'hook': 'Custom branded water carton manufacturers serving Coimbatore for hospitality, offices '
+          'and private label brands. Serve or sell your own water in paper carton bottles with '
+          'sourcing, filling, artwork and delivery support.',
   'why': 'Coimbatore is included in our existing packaged drinking water production information. '
          'Confirm the filling site and available water for your specific order rather than '
          'assuming every water type comes from the same plant. For a new brand, plan the first '
@@ -422,8 +422,8 @@ CITIES = [{'city': 'Goa',
            'The water type, carton bottle size, quantity, number of artworks and delivery location '
            'affect the proposal. Confirm the production quantity per design and the full delivery '
            'arrangement rather than assuming a standard minimum or freight cost.']],
-  'desc': 'Custom water supplier in Coimbatore for hotels, offices and private label brands. Plan '
-          'printed paper carton bottles and production with Gable Top Pak.',
+  'desc': 'Custom branded water carton manufacturers serving Coimbatore. Paper carton bottles for '
+          'hotels and private label brands. Request a quote.',
   'answer': 'For water in Coimbatore, first decide whether the order is for guest service or for a '
             'brand you plan to sell. A hotel or office needs a usage forecast; a private label '
             'launch needs a market and sales-channel brief. Gable Top Pak coordinates the printed '
@@ -443,9 +443,9 @@ CITIES = [{'city': 'Goa',
   'word': 'Gurgaon',
   'flood': '#1d4ed8',
   'flood2': '#173fae',
-  'hook': 'Custom water supplier in Gurgaon, also known as Gurugram, for corporate offices, '
-          'business hotels and restaurants. Serve your own branded water in resealable paper '
-          'carton bottles.',
+  'hook': 'Custom branded water carton manufacturers serving Gurgaon, also known as Gurugram, for '
+          'corporate offices, business hotels and restaurants. Serve your own branded water in '
+          'resealable paper carton bottles.',
   'why': 'A reusable company design can support repeat office orders, while a one-day launch needs '
          'a separate artwork deadline. If your business uses more than one receiving site, list '
          'the quantities and contacts for each. Hotels and restaurants can follow the same '
@@ -471,8 +471,8 @@ CITIES = [{'city': 'Goa',
            'The water type, carton bottle size, quantity, number of artworks and delivery location '
            'affect the proposal. Confirm the production quantity per design and the full delivery '
            'arrangement rather than assuming a standard minimum or freight cost.']],
-  'desc': 'Custom water supplier in Gurgaon for offices, hotels and restaurants. Order branded '
-          'paper carton bottles for Gurugram business and event use. Get a quote.',
+  'desc': 'Custom branded water carton manufacturers serving Gurgaon. Paper carton bottles for '
+          'offices, hotels and events. Request a quote.',
   'answer': 'For corporate branded water in Gurgaon, separate regular meeting-room use from '
             'conferences, visitor events and product launches. Share the expected volume and the '
             'delivery sites for each requirement. Our team coordinates the carton bottle artwork, '
@@ -493,9 +493,9 @@ CITIES = [{'city': 'Goa',
   'word': 'Chandigarh',
   'flood': '#a16207',
   'flood2': '#7f4d05',
-  'hook': 'Custom water supplier in Chandigarh for cafes, hotels, wedding venues and planners. '
-          'Print your identity on paper carton bottles for daily service or a celebration with its '
-          'own design.',
+  'hook': 'Custom branded water carton manufacturers serving Chandigarh for cafes, hotels, wedding '
+          'venues and planners. Print your identity on paper carton bottles for daily service or a '
+          'celebration with its own design.',
   'why': 'For a wedding or hotel event, name one person to collect design feedback and approve the '
          'final proof. If venues in Chandigarh and nearby Tricity locations are involved, provide '
          'the exact address for each rather than assuming one delivery point covers them all. Ask '
@@ -521,8 +521,8 @@ CITIES = [{'city': 'Goa',
            'The water type, carton bottle size, quantity, number of artworks and delivery location '
            'affect the proposal. Confirm the production quantity per design and the full delivery '
            'arrangement rather than assuming a standard minimum or freight cost.']],
-  'desc': 'Custom water supplier in Chandigarh for cafes, hotels and weddings. Order personalised '
-          'paper carton bottles with artwork and delivery planning. Get a quote.',
+  'desc': 'Custom branded water carton manufacturers serving Chandigarh. Paper carton bottles for '
+          'cafes, hotels and weddings. Request a quote.',
   'answer': 'A Chandigarh cafe can use a house design for counter and table service; a wedding '
             'planner may need names, dates and several function designs. Define that purpose in '
             'the enquiry. Gable Top Pak handles the carton bottle print and water production, with '
@@ -542,8 +542,9 @@ CITIES = [{'city': 'Goa',
   'word': 'Punjab',
   'flood': '#c2410c',
   'flood2': '#9a3412',
-  'hook': 'Custom water supplier in Punjab for weddings, banquet venues, hotels and restaurants. '
-          'Choose paper carton bottles carrying your venue brand or personalised wedding design.',
+  'hook': 'Custom branded water carton manufacturers serving Punjab for weddings, banquet venues, '
+          'hotels and restaurants. Choose paper carton bottles carrying your venue brand or '
+          'personalised wedding design.',
   'why': 'Wedding functions may span more than one venue or day. Count water for welcomes, meals, '
          'transfers and receptions separately, then agree the artwork quantities. A banquet hall’s '
          'regular brand design can be planned independently from individual couples’ personalised '
@@ -570,8 +571,8 @@ CITIES = [{'city': 'Goa',
            'The water type, carton bottle size, quantity, number of artworks and delivery location '
            'affect the proposal. Confirm the production quantity per design and the full delivery '
            'arrangement rather than assuming a standard minimum or freight cost.']],
-  'desc': 'Custom water supplier in Punjab for weddings, hotels and restaurants. Plan branded '
-          'paper carton bottles and delivery for your city. Request a quote.',
+  'desc': 'Custom branded water carton manufacturers serving Punjab. Paper carton bottles for '
+          'weddings and banquet venues. Request a quote.',
   'answer': 'For a Punjab water order, the delivery city and serving occasion matter as much as '
             'the design. Tell us whether you need a venue’s house water or personalised cartons '
             'for a particular wedding. We coordinate the carton bottle artwork, water filling and '
@@ -591,8 +592,9 @@ CITIES = [{'city': 'Goa',
   'word': 'Indore',
   'flood': '#b91c1c',
   'flood2': '#931616',
-  'hook': 'Custom water supplier in Indore for restaurants, cafes and corporate events. Serve '
-          'water in paper carton bottles printed with your identity, a menu link or event artwork.',
+  'hook': 'Custom branded water carton manufacturers serving Indore for restaurants, cafes and '
+          'corporate events. Serve water in paper carton bottles printed with your identity, a '
+          'menu link or event artwork.',
   'why': 'A menu QR code can be useful for a restaurant or cafe if the destination stays current. '
          'An event design may instead need the programme or company information. Decide what the '
          'customer needs at the moment they receive the carton, then give the rest of the space to '
@@ -618,8 +620,8 @@ CITIES = [{'city': 'Goa',
            'The water type, carton bottle size, quantity, number of artworks and delivery location '
            'affect the proposal. Confirm the production quantity per design and the full delivery '
            'arrangement rather than assuming a standard minimum or freight cost.']],
-  'desc': 'Custom water supplier in Indore for restaurants, cafes and corporate events. Order '
-          'branded paper carton bottles with your logo and QR link. Get a quote.',
+  'desc': 'Custom branded water carton manufacturers serving Indore. Paper carton bottles for '
+          'restaurants, cafes and events. Request a quote.',
   'answer': 'For branded water in Indore, choose the pack around the point of service: restaurant '
             'tables, a cafe counter, takeaway orders or a company event. Gable Top Pak prints your '
             'design on paper carton bottles and coordinates water filling and delivery. Share the '
@@ -639,9 +641,9 @@ CITIES = [{'city': 'Goa',
   'word': 'Gujarat',
   'flood': '#c026d3',
   'flood2': '#9b1fab',
-  'hook': 'Custom water supplier in Gujarat for private label brands, corporate events and '
-          'weddings. Plan paper carton bottles with your own design and a supply proposal for the '
-          'delivery cities you need.',
+  'hook': 'Custom branded water carton manufacturers serving Gujarat for private label brands, '
+          'corporate events and weddings. Plan paper carton bottles with your own design and a '
+          'supply proposal for the delivery cities you need.',
   'why': 'For a water brand, split your first-order quantity by the outlets or sales channels that '
          'will receive it. For a multi-city event programme, list the addresses, dates and '
          'quantities separately. Include the actual city in the enquiry so the proposal can cover '
@@ -668,8 +670,8 @@ CITIES = [{'city': 'Goa',
            'The water type, carton bottle size, quantity, number of artworks and delivery location '
            'affect the proposal. Confirm the production quantity per design and the full delivery '
            'arrangement rather than assuming a standard minimum or freight cost.']],
-  'desc': 'Custom water supplier in Gujarat for private label brands, weddings and events. Plan '
-          'printed paper carton bottles and delivery for your city. Get a quote.',
+  'desc': 'Custom branded water carton manufacturers serving Gujarat. Paper carton bottles for '
+          'water brands and events. Request a quote.',
   'answer': 'A Gujarat private label launch needs a product and sales-channel brief; a wedding or '
             'conference needs quantities tied to a venue and date. Tell us which order you are '
             'planning. Gable Top Pak coordinates printed carton bottles, water sourcing, filling '
@@ -690,9 +692,9 @@ CITIES = [{'city': 'Goa',
   'word': 'Himachal',
   'flood': '#0369a1',
   'flood2': '#02537f',
-  'hook': 'Custom water supplier in Himachal Pradesh for hotels, cafes, homestays and private '
-          'label brands. Serve branded paper carton bottles with a delivery plan based on your '
-          'property’s location and receiving needs.',
+  'hook': 'Custom branded water carton manufacturers serving Himachal Pradesh for hotels, cafes, '
+          'homestays and private label brands. Serve branded paper carton bottles with a delivery '
+          'plan based on your property’s location and receiving needs.',
   'why': 'A seasonal property needs an order forecast that reflects when guests will arrive and '
          'how much stock can be stored. Share the first required date and any receiving '
          'restrictions. For recycling information, check what the local collection service accepts '
@@ -720,8 +722,8 @@ CITIES = [{'city': 'Goa',
            'The water type, carton bottle size, quantity, number of artworks and delivery location '
            'affect the proposal. Confirm the production quantity per design and the full delivery '
            'arrangement rather than assuming a standard minimum or freight cost.']],
-  'desc': 'Custom water supplier in Himachal Pradesh for hotels, cafes and water brands. Plan '
-          'paper carton bottles, artwork and property delivery. Request a quote.',
+  'desc': 'Custom branded water carton manufacturers serving Himachal Pradesh. Paper carton '
+          'bottles for hotels, cafes and water brands. Request a quote.',
   'answer': 'For a Himachal Pradesh property, include the town and full receiving address from the '
             'start. Access, unloading arrangements and storage capacity can affect the supply '
             'plan. Gable Top Pak coordinates branded carton bottles and water filling, with the '
@@ -798,12 +800,12 @@ def city_entry(c):
     )
     return {
         "slug": f"/water-supplier-{c['slug']}/", "city_name": name, "state": c["state"],
-        "title": f"Custom Water Supplier in {name} | Gable Top Pak",
+        "title": f"Custom Branded Water Carton Manufacturers — {name}",
         "desc": c["desc"],
         "name": f"{name} water", "crumb": f"Water supplier in {name}", "word": c["word"],
         "flood": c["flood"], "flood2": c["flood2"], "ink": "#ffffff", "cartons": "aqua,nice,klyn", "image": DRINKING[0],
-        "kicker": f"Supply / {name}", "h1": f"Custom water supplier in {name}", "lede": c["hook"],
-        "answer_q": f"How do I order custom branded water in {name}?",
+        "kicker": f"Supply / {name}", "h1": f"Custom branded water carton manufacturers serving {name}", "lede": c["hook"],
+        "answer_q": f"How do I choose custom branded water carton manufacturers for {name}?",
         "answer": c["answer"],
         "range_title": f"Who orders branded water bottles in {name}",
         "range": [card(f"{u['nav']}", f"{_use_line(u, name)}", USE_ART[u["slug"]]) for u in uses],
@@ -896,7 +898,7 @@ def render_landing(entry):
     if entry.get("is_city"):
         page.pop("product", None)
         page["service"] = {
-            "name": f"Custom branded water supply in {entry['city_name']}",
+            "name": f"Custom branded water carton manufacturing for {entry['city_name']}",
             "type": "White-label and private-label water in gable top cartons",
             "desc": entry["answer"],
             "area": [{"@type": "State" if entry["city_name"] in {"Goa", "Punjab", "Gujarat", "Himachal Pradesh"} else "City", "name": entry["city_name"]}],

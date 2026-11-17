@@ -67,13 +67,13 @@ def main():
             parser = Copy()
             parser.title = city['city'] + ': additions to the existing WordPress article'
             parser.desc = 'Existing WordPress SEO title and description retained. This preview shows only the appended city section.'
-            parser.blocks = [('h2', 'Order branded carton bottle water in ' + city['city']),
+            parser.blocks = [('h2', 'Custom branded water carton manufacturers serving ' + city['city']),
                              ('p', city['lead']), ('p', city['planning'])]
             parser.blocks += [('p', label + ' — ' + url) for label, url in city['uses']]
             parser.blocks.append(('p', 'White label water in carton bottles — /white-labeling-services/'))
             for question, answer in city['faq']:
                 parser.blocks += [('h3', question), ('p', answer)]
-            keyword_map[slug] = {'primary': city['primary']}
+            keyword_map[slug] = {'primary': city['primary'], 'secondary': city.get('secondary', [])}
             pages.append((slug, parser))
     first_page = '/white-labeling-services/' if white_label_only else '/'
     pages.sort(key=lambda item: (item[0] != first_page, item[0]))

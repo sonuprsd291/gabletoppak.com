@@ -2,8 +2,8 @@
   "white-label-water-bottles-in-delhi-build-your-own-brand-easily": {
     "city": "Delhi",
     "type": "City",
-    "primary": "white label water bottles in Delhi",
-    "lead": "White label water bottles in Delhi, supplied as paper carton bottles for weddings, hotels and corporate meetings. Gable Top Pak coordinates your artwork, water sourcing, filling and delivery so you can serve water under your own identity.",
+    "primary": "custom branded water carton manufacturers Delhi",
+    "lead": "Custom branded water carton manufacturers serving Delhi. White label water bottles in Delhi, supplied as paper carton bottles for weddings, hotels and corporate meetings. Gable Top Pak coordinates your artwork, water sourcing, filling and delivery so you can serve water under your own identity.",
     "planning": "For a Delhi wedding, count water across guest welcomes, functions and transfers. For a hotel or office, separate normal usage from banquets or conferences. Share the carton bottle size, quantity, delivery address and required date, and nominate the person who will approve the artwork. Our sales office is in Dwarka, New Delhi; the team will confirm the filling plant for your order.",
     "uses": [
       [
@@ -40,13 +40,16 @@
         "What should a Delhi office include in a branded water enquiry?",
         "Send the expected usage, preferred size, water type, artwork status and delivery addresses. Separate ongoing meeting-room supply from one-off conferences or product launches."
       ]
+    ],
+    "secondary": [
+      "white label water bottles in Delhi"
     ]
   },
   "white-label-water-bottles-in-kerala-custom-branding-private-label-packaging": {
     "city": "Kerala",
     "type": "State",
-    "primary": "white label water bottles in Kerala",
-    "lead": "White label water bottles in Kerala, made as printed paper carton bottles for resorts, houseboats, restaurants and weddings. Bring your property or event identity to the water, with sourcing, filling and delivery coordinated for the order.",
+    "primary": "custom branded water carton manufacturers Kerala",
+    "lead": "Custom branded water carton manufacturers serving Kerala. White label water bottles in Kerala, made as printed paper carton bottles for resorts, houseboats, restaurants and weddings. Bring your property or event identity to the water, with sourcing, filling and delivery coordinated for the order.",
     "planning": "For a resort, estimate guest-room and restaurant demand separately from events. If a houseboat or another site has a separate receiving arrangement, give the actual handover address and contact rather than only the property name. Include storage capacity and delivery dates in the brief. Our existing packaged drinking water information includes Coimbatore; the team will confirm the filling site for your chosen water and volume.",
     "uses": [
       [
@@ -83,13 +86,16 @@
         "Can a Kerala brand launch its own water range?",
         "Yes. Share the intended sales channels, water type, carton bottle size and first-order volume. The team will confirm production requirements, artwork planning and delivery arrangements."
       ]
+    ],
+    "secondary": [
+      "white label water bottles in Kerala"
     ]
   },
   "best-private-label-bottled-water-manufacturer-in-karnataka-for-growing-brands": {
     "city": "Bengaluru",
     "type": "City",
-    "primary": "private label water in Karnataka",
-    "lead": "Private label water in Bengaluru and Karnataka, supplied in paper carton bottles under your own brand. Gable Top Pak coordinates printed packaging, water sourcing, filling and delivery for retail brands, hospitality and office use.",
+    "primary": "custom branded water carton manufacturers Bengaluru",
+    "lead": "Custom branded water carton manufacturers serving Bengaluru. Private label water in Bengaluru and Karnataka, supplied in paper carton bottles under your own brand. Gable Top Pak coordinates printed packaging, water sourcing, filling and delivery for retail brands, hospitality and office use.",
     "planning": "For a Bengaluru office order, estimate recurring usage and specify each receiving address. For a Karnataka private label launch, define the first sales channels and the quantity each will receive. Those are different production briefs, even when they share a carton size. Send the water type, artwork status and launch or event date, and ask the team to confirm the filling site and delivery proposal.",
     "uses": [
       [
@@ -126,6 +132,9 @@
         "Which specifications should a new Karnataka water brand confirm?",
         "Discuss the available water type and existing specifications, carton bottle size, artwork and product information, production quantity and delivery plan. Finalise these in the proposal before approving the pack."
       ]
+    ],
+    "secondary": [
+      "private label water in Karnataka"
     ]
   }
 }
