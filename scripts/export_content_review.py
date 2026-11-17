@@ -44,6 +44,7 @@ class Copy(HTMLParser):
 
 def main():
     white_label_only = '--white-label' in sys.argv
+    locations_only = '--locations' in sys.argv
     white_label_urls = {'/white-labeling-services/', '/wedding-water/', '/hotel-water/',
                         '/restaurant-water/', '/cafe-water/', '/corporate-water/',
                         '/events-water/', '/private-label-water/'}
@@ -56,8 +57,24 @@ def main():
         elif rel.endswith('/index.html'): slug = '/' + rel[:-10]
         else: continue
         if white_label_only and slug not in white_label_urls: continue
+        if locations_only and not slug.startswith('/water-supplier-'): continue
         parser = Copy(); parser.feed(p.read_text())
         if parser.blocks: pages.append((slug, parser))
+    if locations_only:
+        data = json.loads((ROOT / 'src/wordpress/gtp-blog/inc/city-content.json').read_text())
+        for post_slug, city in data.items():
+            slug = '/' + post_slug + '/'
+            parser = Copy()
+            parser.title = city['city'] + ': additions to the existing WordPress article'
+            parser.desc = 'Existing WordPress SEO title and description retained. This preview shows only the appended city section.'
+            parser.blocks = [('h2', 'Order branded carton bottle water in ' + city['city']),
+                             ('p', city['lead']), ('p', city['planning'])]
+            parser.blocks += [('p', label + ' — ' + url) for label, url in city['uses']]
+            parser.blocks.append(('p', 'White label water in carton bottles — /white-labeling-services/'))
+            for question, answer in city['faq']:
+                parser.blocks += [('h3', question), ('p', answer)]
+            keyword_map[slug] = {'primary': city['primary']}
+            pages.append((slug, parser))
     first_page = '/white-labeling-services/' if white_label_only else '/'
     pages.sort(key=lambda item: (item[0] != first_page, item[0]))
     nav = []; sections = []
@@ -75,10 +92,15 @@ def main():
     if white_label_only:
         html = html.replace('Gable Top Pak: SEO content review', 'Gable Top Pak: white-label content review')
         scope = 'White-label hub and seven use-case pages. Updated ordering steps, branding options, size guidance and buyer FAQs.'
+    elif locations_only:
+        html = html.replace('Gable Top Pak: SEO content review', 'Gable Top Pak: location content review')
+        scope = 'Ten static location pages plus city additions for Delhi, Kerala and Bengaluru/Karnataka. The three existing WordPress articles and their SEO fields are retained; their original article bodies are not included in this preview.'
     else:
         scope = 'WordPress city support text is updated separately in the theme source; existing article bodies are preserved.'
-    html += f'<p>{len(pages)} static pages. {scope}</p><nav>' + ''.join(nav) + '</nav>' + ''.join(sections) + '</main></html>'
-    out = ROOT / ('white-label-content-review.html' if white_label_only else 'content-review.html'); out.write_text(html)
+    html = html.replace('16 November 2026', '17 November 2026')
+    html += f'<p>{len(pages)} pages. {scope}</p><nav>' + ''.join(nav) + '</nav>' + ''.join(sections) + '</main></html>'
+    filename = 'location-content-review.html' if locations_only else ('white-label-content-review.html' if white_label_only else 'content-review.html')
+    out = ROOT / filename; out.write_text(html)
     print(f'Exported {len(pages)} pages to {out}')
 
 if __name__ == '__main__': main()
