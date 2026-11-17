@@ -1,590 +1,600 @@
 {
- "_note": "One primary keyword per page (no two pages share one). Source: Master Growth Plan 2026 keyword map + Search Console. Used by scripts/seo_audit.py.",
- "/": {
-  "primary": "gable top packaging",
-  "secondary": [
-   "gable top cartons",
-   "gable top pak",
-   "carton water"
-  ],
-  "links_to": [
-   "/white-labeling-services/",
-   "/water-in-gabletop-pak/",
-   "/white-label-water-bottles-in-delhi-build-your-own-brand-easily/",
-   "/white-label-water-bottles-in-kerala-custom-branding-private-label-packaging/",
-   "/best-private-label-bottled-water-manufacturer-in-karnataka-for-growing-brands/"
-  ],
-  "schema": [
-   "Organization",
-   "WebSite"
-  ],
-  "min_words": 500,
-  "h1kw": "gable top cartons",
-  "max_title": 67
- },
- "/white-labeling-services/": {
-  "primary": "white label water bottle manufacturer",
-  "secondary": [
-   "private label water bottles",
-   "custom branded water bottles",
-   "white label drinking water"
-  ],
-  "links_to": [
-   "/wedding-water/",
-   "/hotel-water/",
-   "/restaurant-water/",
-   "/cafe-water/",
-   "/corporate-water/",
-   "/private-label-water/"
-  ],
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 600,
-  "max_title": 65
- },
- "/water-in-gabletop-pak/": {
-  "primary": "gable top carton water",
-  "secondary": [
-   "paper water bottle",
-   "carton water",
-   "eco friendly water packaging"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "_note": "One primary keyword per page (no two pages share one). Source: Master Growth Plan 2026 keyword map + Search Console. Used by scripts/seo_audit.py.",
+  "/": {
+    "primary": "gable top packaging",
+    "secondary": [
+      "gable top cartons",
+      "gable top pak",
+      "carton water"
+    ],
+    "links_to": [
+      "/white-labeling-services/",
+      "/water-in-gabletop-pak/",
+      "/white-label-water-bottles-in-delhi-build-your-own-brand-easily/",
+      "/white-label-water-bottles-in-kerala-custom-branding-private-label-packaging/",
+      "/best-private-label-bottled-water-manufacturer-in-karnataka-for-growing-brands/"
+    ],
+    "schema": [
+      "Organization",
+      "WebSite"
+    ],
+    "min_words": 500,
+    "h1kw": "gable top cartons",
+    "max_title": 67
   },
-  "schema": [
-   "Product",
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 500
- },
- "/dairy-in-gabletop-pak/": {
-  "primary": "milk carton packaging",
-  "secondary": [
-   "gable top milk carton",
-   "dairy packaging",
-   "milk carton manufacturer"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/white-labeling-services/": {
+    "primary": "white label water bottle manufacturer",
+    "secondary": [
+      "private label water bottles",
+      "custom branded water bottles",
+      "white label drinking water"
+    ],
+    "links_to": [
+      "/wedding-water/",
+      "/hotel-water/",
+      "/restaurant-water/",
+      "/cafe-water/",
+      "/corporate-water/",
+      "/private-label-water/"
+    ],
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 600,
+    "max_title": 65
   },
-  "schema": [
-   "Product",
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 400
- },
- "/edible-oil-in-gabletop-pak/": {
-  "primary": "edible oil carton packaging",
-  "secondary": [
-   "oil packaging carton",
-   "cooking oil carton"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/water-in-gabletop-pak/": {
+    "primary": "gable top carton water",
+    "secondary": [
+      "paper water bottle",
+      "carton water",
+      "eco friendly water packaging"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Product",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 500
   },
-  "schema": [
-   "Product",
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 400
- },
- "/liquid-soap-packaging-solutions/": {
-  "primary": "liquid soap packaging",
-  "secondary": [
-   "hand wash refill carton",
-   "liquid detergent carton"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/dairy-in-gabletop-pak/": {
+    "primary": "milk carton packaging",
+    "secondary": [
+      "gable top milk carton",
+      "dairy packaging",
+      "milk carton manufacturer"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Product",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 400
   },
-  "schema": [
-   "Product",
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 400
- },
- "/other-possibilities/": {
-  "primary": "dry food carton packaging",
-  "secondary": [
-   "masala packaging",
-   "rice packaging",
-   "dal packaging"
-  ],
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "schema": [
-   "BreadcrumbList"
-  ],
-  "min_words": 250
- },
- "/free-water-campaign/": {
-  "primary": "free water advertising",
-  "secondary": [
-   "advertising on water bottles",
-   "water bottle advertising"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/edible-oil-in-gabletop-pak/": {
+    "primary": "edible oil carton packaging",
+    "secondary": [
+      "oil packaging carton",
+      "cooking oil carton"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Product",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 400
   },
-  "schema": [
-   "BreadcrumbList",
-   "FAQPage"
-  ],
-  "min_words": 400
- },
- "/sustainability/": {
-  "primary": "sustainable water packaging",
-  "secondary": [
-   "plastic free water packaging",
-   "recyclable carton",
-   "paper based packaging"
-  ],
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "schema": [
-   "BreadcrumbList"
-  ],
-  "min_words": 400
- },
- "/faq/": {
-  "primary": "gable top carton faq",
-  "secondary": [
-   "gable top carton",
-   "white label water"
-  ],
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "schema": [
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 500,
-  "h1kw": "gable top carton faq"
- },
- "/contact/": {
-  "primary": "contact gable top pak",
-  "secondary": [],
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "schema": [
-   "BreadcrumbList"
-  ],
-  "min_words": 120
- },
- "/get-a-quote/": {
-  "primary": "gable top carton quote",
-  "secondary": [],
-  "links_to": [],
-  "schema": [
-   "BreadcrumbList"
-  ],
-  "min_words": 120
- },
- "/wedding-water/": {
-  "primary": "custom water bottles for weddings",
-  "secondary": [
-   "wedding water bottles",
-   "personalised wedding water"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/liquid-soap-packaging-solutions/": {
+    "primary": "liquid soap packaging",
+    "secondary": [
+      "hand wash refill carton",
+      "liquid detergent carton"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Product",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 400
   },
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 500
- },
- "/hotel-water/": {
-  "primary": "custom water bottles for hotels",
-  "secondary": [
-   "hotel branded water",
-   "luxury hotel water"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/other-possibilities/": {
+    "primary": "dry food carton packaging",
+    "secondary": [
+      "masala packaging",
+      "rice packaging",
+      "dal packaging"
+    ],
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "schema": [
+      "BreadcrumbList"
+    ],
+    "min_words": 250
   },
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 500
- },
- "/restaurant-water/": {
-  "primary": "custom branded water bottles for restaurants",
-  "secondary": [
-   "restaurant water branding",
-   "private label water for restaurants"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/free-water-campaign/": {
+    "primary": "free water advertising",
+    "secondary": [
+      "advertising on water bottles",
+      "water bottle advertising"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "BreadcrumbList",
+      "FAQPage"
+    ],
+    "min_words": 400
   },
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 500
- },
- "/cafe-water/": {
-  "primary": "branded water bottles for cafes",
-  "secondary": [
-   "cafe water branding",
-   "white label water for cafes"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/sustainability/": {
+    "primary": "sustainable water packaging",
+    "secondary": [
+      "plastic free water packaging",
+      "recyclable carton",
+      "paper based packaging"
+    ],
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "schema": [
+      "BreadcrumbList"
+    ],
+    "min_words": 400
   },
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 500
- },
- "/corporate-water/": {
-  "primary": "corporate branded water bottles",
-  "secondary": [
-   "corporate gifting water bottles",
-   "company logo water bottles"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/faq/": {
+    "primary": "gable top carton faq",
+    "secondary": [
+      "gable top carton",
+      "white label water"
+    ],
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "schema": [
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 500,
+    "h1kw": "gable top carton faq"
   },
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 500
- },
- "/private-label-water/": {
-  "primary": "private label water manufacturer",
-  "secondary": [
-   "create your own water brand",
-   "oem water"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label"
-   ]
+  "/contact/": {
+    "primary": "contact gable top pak",
+    "secondary": [],
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "schema": [
+      "BreadcrumbList"
+    ],
+    "min_words": 120
   },
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 500
- },
- "/water-supplier-goa/": {
-  "primary": "water supplier Goa",
-  "secondary": [
-   "branded water bottles Goa",
-   "packaged drinking water Goa",
-   "private label water Goa"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/get-a-quote/": {
+    "primary": "gable top carton quote",
+    "secondary": [],
+    "links_to": [],
+    "schema": [
+      "BreadcrumbList"
+    ],
+    "min_words": 120
   },
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "min_words": 450,
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ]
- },
- "/water-supplier-hyderabad/": {
-  "primary": "water supplier Hyderabad",
-  "secondary": [
-   "branded water bottles Hyderabad",
-   "packaged drinking water Hyderabad",
-   "private label water Hyderabad"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/wedding-water/": {
+    "primary": "custom water bottles for weddings",
+    "secondary": [
+      "wedding water bottles",
+      "personalised wedding water"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 500
   },
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "min_words": 450,
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ]
- },
- "/water-supplier-chennai/": {
-  "primary": "water supplier Chennai",
-  "secondary": [
-   "branded water bottles Chennai",
-   "packaged drinking water Chennai",
-   "private label water Chennai"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/hotel-water/": {
+    "primary": "custom water bottles for hotels",
+    "secondary": [
+      "hotel branded water",
+      "luxury hotel water"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 500
   },
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "min_words": 450,
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ]
- },
- "/water-supplier-coimbatore/": {
-  "primary": "water supplier Coimbatore",
-  "secondary": [
-   "branded water bottles Coimbatore",
-   "packaged drinking water Coimbatore",
-   "private label water Coimbatore"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/restaurant-water/": {
+    "primary": "custom branded water bottles for restaurants",
+    "secondary": [
+      "restaurant water branding",
+      "private label water for restaurants"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 500
   },
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "min_words": 450,
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ]
- },
- "/water-supplier-gurgaon/": {
-  "primary": "water supplier Gurgaon",
-  "secondary": [
-   "branded water bottles Gurgaon",
-   "packaged drinking water Gurgaon",
-   "private label water Gurgaon"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/cafe-water/": {
+    "primary": "branded water bottles for cafes",
+    "secondary": [
+      "cafe water branding",
+      "white label water for cafes"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 500
   },
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "min_words": 450,
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ]
- },
- "/water-supplier-chandigarh/": {
-  "primary": "water supplier Chandigarh",
-  "secondary": [
-   "branded water bottles Chandigarh",
-   "packaged drinking water Chandigarh",
-   "private label water Chandigarh"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/corporate-water/": {
+    "primary": "corporate branded water bottles",
+    "secondary": [
+      "corporate gifting water bottles",
+      "company logo water bottles"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 500
   },
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "min_words": 450,
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ]
- },
- "/water-supplier-punjab/": {
-  "primary": "water supplier Punjab",
-  "secondary": [
-   "branded water bottles Punjab",
-   "packaged drinking water Punjab",
-   "private label water Punjab"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/private-label-water/": {
+    "primary": "private label water manufacturer",
+    "secondary": [
+      "create your own water brand",
+      "oem water"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label"
+      ]
+    },
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 500
   },
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "min_words": 450,
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ]
- },
- "/water-supplier-indore/": {
-  "primary": "water supplier Indore",
-  "secondary": [
-   "branded water bottles Indore",
-   "packaged drinking water Indore",
-   "private label water Indore"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/water-supplier-goa/": {
+    "primary": "custom branded water carton manufacturers Goa",
+    "secondary": [
+      "water supplier Goa",
+      "branded water bottles Goa",
+      "packaged drinking water Goa",
+      "private label water Goa"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "min_words": 450,
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ]
   },
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "min_words": 450,
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ]
- },
- "/water-supplier-gujarat/": {
-  "primary": "water supplier Gujarat",
-  "secondary": [
-   "branded water bottles Gujarat",
-   "packaged drinking water Gujarat",
-   "private label water Gujarat"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/water-supplier-hyderabad/": {
+    "primary": "custom branded water carton manufacturers Hyderabad",
+    "secondary": [
+      "water supplier Hyderabad",
+      "branded water bottles Hyderabad",
+      "packaged drinking water Hyderabad",
+      "private label water Hyderabad"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "min_words": 450,
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ]
   },
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "min_words": 450,
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ]
- },
- "/water-supplier-himachal-pradesh/": {
-  "primary": "water supplier Himachal Pradesh",
-  "secondary": [
-   "branded water bottles Himachal Pradesh",
-   "packaged drinking water Himachal Pradesh",
-   "private label water Himachal Pradesh"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/water-supplier-chennai/": {
+    "primary": "custom branded water carton manufacturers Chennai",
+    "secondary": [
+      "water supplier Chennai",
+      "branded water bottles Chennai",
+      "packaged drinking water Chennai",
+      "private label water Chennai"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "min_words": 450,
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ]
   },
-  "links_to": [
-   "/white-labeling-services/"
-  ],
-  "min_words": 450,
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ]
- },
- "/events-water/": {
-  "primary": "branded water for events",
-  "secondary": [
-   "marathon water",
-   "festival water",
-   "event water bottles"
-  ],
-  "anchor": {
-   "/white-labeling-services/": [
-    "white label",
-    "private label"
-   ]
+  "/water-supplier-coimbatore/": {
+    "primary": "custom branded water carton manufacturers Coimbatore",
+    "secondary": [
+      "water supplier Coimbatore",
+      "branded water bottles Coimbatore",
+      "packaged drinking water Coimbatore",
+      "private label water Coimbatore"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "min_words": 450,
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ]
   },
-  "schema": [
-   "Service",
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 500,
-  "max_title": 66
- },
- "/contract-manufacturing/": {
-  "primary": "water contract manufacturing",
-  "secondary": [
-   "contract manufacturing water",
-   "water co-packing",
-   "private label water manufacturer"
-  ],
-  "links_to": [
-   "/get-a-quote/"
-  ],
-  "schema": [
-   "FAQPage",
-   "BreadcrumbList"
-  ],
-  "min_words": 450
- }
+  "/water-supplier-gurgaon/": {
+    "primary": "custom branded water carton manufacturers Gurgaon",
+    "secondary": [
+      "water supplier Gurgaon",
+      "branded water bottles Gurgaon",
+      "packaged drinking water Gurgaon",
+      "private label water Gurgaon"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "min_words": 450,
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ]
+  },
+  "/water-supplier-chandigarh/": {
+    "primary": "custom branded water carton manufacturers Chandigarh",
+    "secondary": [
+      "water supplier Chandigarh",
+      "branded water bottles Chandigarh",
+      "packaged drinking water Chandigarh",
+      "private label water Chandigarh"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "min_words": 450,
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ]
+  },
+  "/water-supplier-punjab/": {
+    "primary": "custom branded water carton manufacturers Punjab",
+    "secondary": [
+      "water supplier Punjab",
+      "branded water bottles Punjab",
+      "packaged drinking water Punjab",
+      "private label water Punjab"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "min_words": 450,
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ]
+  },
+  "/water-supplier-indore/": {
+    "primary": "custom branded water carton manufacturers Indore",
+    "secondary": [
+      "water supplier Indore",
+      "branded water bottles Indore",
+      "packaged drinking water Indore",
+      "private label water Indore"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "min_words": 450,
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ]
+  },
+  "/water-supplier-gujarat/": {
+    "primary": "custom branded water carton manufacturers Gujarat",
+    "secondary": [
+      "water supplier Gujarat",
+      "branded water bottles Gujarat",
+      "packaged drinking water Gujarat",
+      "private label water Gujarat"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "min_words": 450,
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ]
+  },
+  "/water-supplier-himachal-pradesh/": {
+    "primary": "custom branded water carton manufacturers Himachal Pradesh",
+    "secondary": [
+      "water supplier Himachal Pradesh",
+      "branded water bottles Himachal Pradesh",
+      "packaged drinking water Himachal Pradesh",
+      "private label water Himachal Pradesh"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "links_to": [
+      "/white-labeling-services/"
+    ],
+    "min_words": 450,
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ]
+  },
+  "/events-water/": {
+    "primary": "branded water for events",
+    "secondary": [
+      "marathon water",
+      "festival water",
+      "event water bottles"
+    ],
+    "anchor": {
+      "/white-labeling-services/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Service",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 500,
+    "max_title": 66
+  },
+  "/contract-manufacturing/": {
+    "primary": "water contract manufacturing",
+    "secondary": [
+      "contract manufacturing water",
+      "water co-packing",
+      "private label water manufacturer"
+    ],
+    "links_to": [
+      "/get-a-quote/"
+    ],
+    "schema": [
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 450
+  }
 }
