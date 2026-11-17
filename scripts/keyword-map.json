@@ -204,10 +204,20 @@
     "primary": "gable top carton faq",
     "secondary": [
       "gable top carton",
-      "white label water"
+      "white label water",
+      "carton bottle",
+      "carton recycling",
+      "carton packaging questions"
     ],
     "links_to": [
-      "/white-labeling-services/"
+      "/white-labeling-services/",
+      "/water-in-gabletop-pak/",
+      "/dairy-in-gabletop-pak/",
+      "/edible-oil-in-gabletop-pak/",
+      "/liquid-soap-packaging-solutions/",
+      "/other-possibilities/",
+      "/sustainability/",
+      "/get-a-quote/"
     ],
     "schema": [
       "FAQPage",
@@ -218,21 +228,34 @@
   },
   "/contact/": {
     "primary": "contact gable top pak",
-    "secondary": [],
+    "secondary": [
+      "white label water",
+      "paper carton bottles"
+    ],
     "links_to": [
-      "/white-labeling-services/"
+      "/white-labeling-services/",
+      "/contract-manufacturing/",
+      "/get-a-quote/"
     ],
     "schema": [
+      "ContactPage",
       "BreadcrumbList"
     ],
     "min_words": 120
   },
   "/get-a-quote/": {
     "primary": "gable top carton quote",
-    "secondary": [],
-    "links_to": [],
+    "secondary": [
+      "carton bottle pricing"
+    ],
+    "links_to": [
+      "/white-labeling-services/",
+      "/contract-manufacturing/",
+      "/faq/"
+    ],
     "schema": [
-      "BreadcrumbList"
+      "BreadcrumbList",
+      "FAQPage"
     ],
     "min_words": 120
   },
