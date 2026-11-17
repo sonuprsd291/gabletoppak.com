@@ -48,6 +48,8 @@ def main():
     contract_only = '--contract-manufacturing' in sys.argv
     packaging_only = '--packaging' in sys.argv
     sustainability_only = '--sustainability' in sys.argv
+    enquiries_only = '--enquiries' in sys.argv
+    enquiry_urls = ['/faq/', '/contact/', '/get-a-quote/']
     packaging_urls = ['/water-in-gabletop-pak/', '/dairy-in-gabletop-pak/',
                       '/edible-oil-in-gabletop-pak/', '/liquid-soap-packaging-solutions/',
                       '/other-possibilities/']
@@ -67,6 +69,7 @@ def main():
         if contract_only and slug != '/contract-manufacturing/': continue
         if packaging_only and slug not in packaging_urls: continue
         if sustainability_only and slug != '/sustainability/': continue
+        if enquiries_only and slug not in enquiry_urls: continue
         parser = Copy(); parser.feed(p.read_text())
         if parser.blocks: pages.append((slug, parser))
     if locations_only:
@@ -87,6 +90,7 @@ def main():
     first_page = '/white-labeling-services/' if white_label_only else '/'
     pages.sort(key=lambda item: (item[0] != first_page, item[0]))
     if packaging_only: pages.sort(key=lambda item: packaging_urls.index(item[0]))
+    if enquiries_only: pages.sort(key=lambda item: enquiry_urls.index(item[0]))
     nav = []; sections = []
     for i, (slug, page) in enumerate(pages):
         info = keyword_map.get(slug, {})
@@ -114,6 +118,9 @@ def main():
     elif sustainability_only:
         html = html.replace('Gable Top Pak: SEO content review', 'Gable Top Pak: sustainability content review')
         scope = 'Sustainable water packaging: carton bottle materials, FSC-certified paperboard, local recycling and the confirmed Grow Billion Trees programme. Existing forest and calculator functionality retained.'
+    elif enquiries_only:
+        html = html.replace('Gable Top Pak: SEO content review', 'Gable Top Pak: FAQ, contact and quote content review')
+        scope = 'FAQ, Contact and Get a Quote. Updated buyer answers and enquiry guidance; contact details, form fields and lead-flow scripts are unchanged. Forms are omitted from this reading view.'
     else:
         scope = 'WordPress city support text is updated separately in the theme source; existing article bodies are preserved.'
     html = html.replace('16 November 2026', '17 November 2026')
@@ -122,6 +129,7 @@ def main():
     if contract_only: filename = 'contract-manufacturing-content-review.html'
     if packaging_only: filename = 'packaging-content-review.html'
     if sustainability_only: filename = 'sustainability-content-review.html'
+    if enquiries_only: filename = 'enquiry-pages-content-review.html'
     out = ROOT / filename; out.write_text(html)
     print(f'Exported {len(pages)} pages to {out}')
 
