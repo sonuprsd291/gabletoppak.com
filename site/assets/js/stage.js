@@ -14,21 +14,21 @@ const SKUS = {
   orange:   { file: 'orange-flavoured-water-carton.webp', W: 713, H: 1536, x0: 42, y0: 25, top: '#f1f1f1', name: 'Orange', kind: 'Flavoured water' },
   milk:     { file: 'milk-gable-top-carton.webp', W: 704, H: 1553, x0: 38, y0: 33, top: '#2082f0', name: 'Milk', kind: 'Fresh dairy' },
   morning:  { file: 'morning-cafe-iced-coffee-carton.webp', W: 708, H: 1545, x0: 29, y0: 33, top: '#3a675d', name: 'The Morning Café', kind: 'Iced coffee' },
-  mustard:  { file: 'mustard-oil-gable-top-carton.webp', W: 738, H: 1557, x0: 46, y0: 38, top: '#f2c61f', name: 'Mustard Oil', kind: 'Edible oil' },
-  sesame:   { file: 'sesamoir-sesame-oil-carton.webp', W: 725, H: 1545, x0: 55, y0: 29, top: '#f1f1f1', name: 'Sesamoir', kind: 'Sesame oil' },
-  lemon:    { file: 'lemongrass-oil-carton.webp', W: 725, H: 1532, x0: 55, y0: 25, top: '#427842', name: 'Lemongrass Oil', kind: 'Natural oil' },
-  frosh:    { file: 'frosh-liquid-soap-carton.webp', W: 704, H: 1536, x0: 42, y0: 21, top: '#ec65bc', name: 'Frosh', kind: 'Liquid soap' },
+  mustard:  { file: 'mustard-oil-gable-top-carton.webp', W: 570, H: 1414, x0: 0, y0: 0, c: { LT: [14, 264], MT: [163, 242], RT: [554, 262], LB: [14, 1362], MB: [163, 1401], RB: [554, 1383] }, top: '#e4ddd7', name: 'Mustard Oil', kind: 'Edible oil' },
+  sesame:   { file: 'sesamoir-sesame-oil-carton.webp', W: 576, H: 1417, x0: 0, y0: 0, c: { LT: [14, 257], MT: [177, 235], RT: [562, 254], LB: [14, 1363], MB: [177, 1404], RB: [562, 1386] }, top: '#cec7ba', name: 'Sesame Oil', kind: 'Edible oil' },
+  lemon:    { file: 'lemongrass-oil-carton.webp', W: 576, H: 1417, x0: 0, y0: 0, c: { LT: [14, 257], MT: [176, 235], RT: [562, 254], LB: [14, 1364], MB: [176, 1404], RB: [562, 1385] }, top: '#dcdcda', name: 'Lemongrass Oil', kind: 'Natural oil' },
+  frosh:    { file: 'frosh-liquid-soap-carton.webp', W: 650, H: 1410, x0: 0, y0: 0, c: { LT: [13, 282], MT: [185, 260], RT: [636, 271], LB: [13, 1354], MB: [185, 1397], RB: [636, 1376] }, top: '#d1d1d1', name: 'Hand Wash', kind: 'Liquid soap' },
   // Branded water examples: made-up brands, printed onto the blank carton render (scratch art in ops/carton-art)
-  wedding:  { file: 'wedding-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#7a1f3d', name: 'Aarav & Meera', kind: 'Wedding water' },
-  hotel:    { file: 'hotel-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#0f4a3e', name: 'The Palms', kind: 'Hotel water' },
+  wedding:  { file: 'wedding-water-carton.webp', W: 704, H: 1423, x0: 0, y0: 0, c: { LT: [14, 288], MT: [205, 277], RT: [690, 284], LB: [14, 1354], MB: [205, 1409], RB: [690, 1384] }, top: '#d8958a', name: 'Ananya & Rohan', kind: 'Wedding water' },
+  hotel:    { file: 'hotel-water-carton.webp', W: 703, H: 1451, x0: 0, y0: 0, c: { LT: [15, 288], MT: [213, 281], RT: [688, 294], LB: [15, 1390], MB: [213, 1438], RB: [688, 1407] }, top: '#ded6d7', name: 'Hotel Nº1', kind: 'Hotel water' },
   restaurant:{ file: 'restaurant-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#a33510', name: 'Tandoor House', kind: 'Restaurant water' },
-  cafe:     { file: 'cafe-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#4a3020', name: 'Brew Bay', kind: 'Cafe water' },
-  corporate:{ file: 'corporate-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#14275f', name: 'Summit Partners', kind: 'Corporate water' },
-  run:      { file: 'run-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#0b6f6f', name: 'City Half Marathon', kind: 'Event water' },
+  cafe:     { file: 'cafe-water-carton.webp', W: 708, H: 1398, x0: 0, y0: 0, c: { LT: [12, 290], MT: [163, 295], RT: [693, 303], LB: [12, 1329], MB: [163, 1385], RB: [693, 1351] }, top: '#c1c1c1', name: 'Café', kind: 'Cafe water' },
+  corporate: { file: 'corporate-water-carton.webp', W: 714, H: 1419, x0: 0, y0: 0, c: { LT: [13, 296], MT: [196, 278], RT: [700, 284], LB: [13, 1358], MB: [196, 1406], RB: [700, 1380] }, top: '#8e96a4', name: 'Corporate', kind: 'Corporate water' },
+  run:      { file: 'run-water-carton.webp', W: 707, H: 1423, x0: 0, y0: 0, c: { LT: [13, 297], MT: [193, 273], RT: [694, 278], LB: [13, 1370], MB: [193, 1410], RB: [694, 1382] }, top: '#d1ccd0', name: 'Event & Sports', kind: 'Event water' },
   fest:     { file: 'fest-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#1d1033', name: 'Neon Fields', kind: 'Festival water' },
   spa:      { file: 'spa-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#5f8a74', name: 'The Palms Spa', kind: 'Alkaline water' },
   mira:     { file: 'private-label-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#0b5c72', name: 'Mira Springs', kind: 'Private label water' },
-  savora:   { file: 'savora-shampoo-carton.webp', W: 730, H: 1557, x0: 51, y0: 42, top: '#f1f1f1', name: 'Savora', kind: 'Shampoo' },
+  savora:   { file: 'savora-shampoo-carton.webp', W: 567, H: 1420, x0: 0, y0: 0, c: { LT: [12, 265], MT: [170, 246], RT: [553, 269], LB: [12, 1366], MB: [170, 1406], RB: [553, 1389] }, top: '#d5d0c8', name: 'Body Soap', kind: 'Body wash' },
 };
 // Face corners relative to (x0,y0). Every render comes from one mockup, so these hold for all SKUs.
 const C = { LT: [3, 264], MT: [235, 245], RT: [624, 257], LB: [3, 1453], MB: [235, 1491], RB: [624, 1465] };
@@ -121,7 +121,8 @@ function makeCarton(tex, top, uvFront, uvSide) {
 function skuCarton(key, tex) {
   const k = SKUS[key];
   const uv = ([x, y]) => [(k.x0 + x) / k.W, 1 - (k.y0 + y) / k.H];
-  const g = makeCarton(tex, k.top, [C.MT, C.RT, C.RB, C.MB].map(uv), [C.LT, C.MT, C.MB, C.LB].map(uv));
+  const F = k.c || C; // client mockups (Nov 2026) carry their own measured face corners
+  const g = makeCarton(tex, k.top, [F.MT, F.RT, F.RB, F.MB].map(uv), [F.LT, F.MT, F.MB, F.LB].map(uv));
   g.userData.key = key;
   return g;
 }
@@ -272,7 +273,7 @@ async function initHome(canvas) {
     const img = texs.aqua && texs.aqua.image, k = SKUS.aqua;
     x.fillStyle = k.top; x.fillRect(0, 0, w, h);
     const s = img ? img.width / k.W : 1; // the print may be the smaller phone size
-    if (img) x.drawImage(img, (k.x0 + C.MT[0]) * s, (k.y0 + C.MT[1] + 8) * s, (C.RT[0] - C.MT[0]) * s, (C.RB[1] - C.RT[1] - 8) * s, 0, h * ((ROOF + FIN) / (BODY_H + ROOF + FIN)), w, h * (BODY_H / (BODY_H + ROOF + FIN)));
+    if (img) x.drawImage(img, (k.x0 + (k.c || C).MT[0]) * s, (k.y0 + (k.c || C).MT[1] + 8) * s, ((k.c || C).RT[0] - (k.c || C).MT[0]) * s, ((k.c || C).RB[1] - (k.c || C).RT[1] - 8) * s, 0, h * ((ROOF + FIN) / (BODY_H + ROOF + FIN)), w, h * (BODY_H / (BODY_H + ROOF + FIN)));
   });
   const foilTex = paintCanvas(256, 812, (x, w, h) => {
     const g = x.createLinearGradient(0, 0, w, h);
