@@ -1059,3 +1059,4 @@ table.compare--plain { padding: 0; background: none; }
 /* Homepage plants: the India plant map (partial wmap) */
 .plants header .lede { margin-top: clamp(14px, 1.6vw, 22px); }
 .plants .wmap { margin-top: 4px; }
+.hcontact__info .lede { margin-top: clamp(14px, 1.6vw, 22px); }
