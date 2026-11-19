@@ -410,9 +410,9 @@ async function initHome(canvas) {
     document.documentElement.classList.toggle('ring-hover', !!hovered);
 
     /* ring + app poses */
-    const R = mobile ? Math.min(stage.viewW * 0.36, 3.4) : Math.min(stage.viewW * 0.43, 5.2);
+    const R = mobile ? Math.min(stage.viewW * 0.33, 3.4) : Math.min(stage.viewW * 0.43, 5.2);
     // Every screen shape: fit the ring into the clear band under the headline, so cartons never cover the words.
-    const ringScale = mobile ? Math.min(0.5, hBox.scale * 0.82) : hBox.scale; // phones: narrower ring (R) keeps every carton on screen
+    const ringScale = mobile ? Math.min(0.56, hBox.scale * 0.9) : hBox.scale; // phones: narrower ring (R) keeps every carton on screen
     let front = null, frontZ = -Infinity;
     cartons.forEach((c, i) => {
       const th = (i / cartons.length) * Math.PI * 2 + ringAngle + Math.PI * 0.65;
