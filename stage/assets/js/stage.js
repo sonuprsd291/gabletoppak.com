@@ -211,7 +211,8 @@ function loadTextures(stage, keys, onEach) {
 /* ---------- Home: the ring, the flood, the anatomy ---------- */
 async function initHome(canvas) {
   const stage = new Stage(canvas, { fallback: document.querySelector('#hero .hero__fallback') });
-  const order = ['klyn', 'mustard', 'milk', 'aqua', 'frosh', 'nice', 'sesame', 'morning', 'lemon', 'orange', 'savora'];
+  // Water only (owner, 19 Nov 2026): the hero sells water brands, so every carton in the ring is water. Same count as before.
+  const order = ['klyn', 'wedding', 'hotel', 'aqua', 'run', 'nice', 'restaurant', 'mira', 'cafe', 'spa', 'corporate'];
   let loaded = 0;
   const texs = await loadTextures(stage, order, () => {
     loaded++; document.dispatchEvent(new CustomEvent('gtp:progress', { detail: loaded / order.length }));
@@ -233,9 +234,9 @@ async function initHome(canvas) {
   // app index -> lead carton + two satellites
   const APPS = [
     { lead: 'aqua', sat: ['nice', 'klyn'] },
-    { lead: 'milk', sat: ['morning', 'orange'] },
-    { lead: 'mustard', sat: ['sesame', 'lemon'] },
-    { lead: 'frosh', sat: ['savora'] },
+    { lead: 'wedding', sat: ['hotel', 'restaurant'] },
+    { lead: 'mira', sat: ['spa', 'cafe'] },
+    { lead: 'corporate', sat: ['run'] },
   ];
   const role = {};
   // Panels hidden (data-apps-skip): the ring just fades as the hero scrolls away, straight into the anatomy.
