@@ -209,11 +209,16 @@ function loadTextures(stage, keys, onEach) {
   }))).then(pairs => Object.fromEntries(pairs));
 }
 
+// Second copies of the client mockups for the home ring (each carton needs its own key)
+['wedding', 'hotel', 'cafe', 'corporate', 'run'].forEach(k => { SKUS[k + '2'] = SKUS[k]; });
+SKUS.hotel3 = SKUS.hotel;
+
 /* ---------- Home: the ring, the flood, the anatomy ---------- */
 async function initHome(canvas) {
   const stage = new Stage(canvas, { fallback: document.querySelector('#hero .hero__fallback') });
   // Water only (owner, 19 Nov 2026): the hero sells water brands, so every carton in the ring is water. Same count as before.
-  const order = ['klyn', 'wedding', 'hotel', 'aqua', 'run', 'nice', 'restaurant', 'mira', 'cafe', 'spa', 'corporate'];
+  // Client mockups only (19 Nov 2026): five designs, repeated opposite each other to keep the ring at 11.
+  const order = ['wedding', 'hotel', 'cafe', 'corporate', 'run', 'wedding2', 'hotel2', 'cafe2', 'corporate2', 'run2', 'hotel3'];
   let loaded = 0;
   const texs = await loadTextures(stage, order, () => {
     loaded++; document.dispatchEvent(new CustomEvent('gtp:progress', { detail: loaded / order.length }));
