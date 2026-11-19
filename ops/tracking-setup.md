@@ -10,7 +10,7 @@ Accepted     -> /thank-you/ -> generate_lead + hashed email/phone -> GA4 (direct
 Not accepted -> lead_fallback, visitor offered email / WhatsApp
 ```
 
-GA4 (`G-P3CSDM50G8`) and Google Ads (`AW-17526658395`) share one Google tag loaded by `config.js`, so every event from `main.js` reaches both. GA4 is deliberately not in GTM: a GA4 tag there would count everything twice. GTM carries the Meta Pixel and the Google Ads conversion tags.
+GA4 (`G-P3CSDM50G8`, the existing property, and `G-4JQJX8GDVL`, the new "GTP Website" property) and Google Ads (`AW-17526658395`) share one Google tag loaded by `config.js`, so every event from `main.js` reaches both. GA4 is deliberately not in GTM: a GA4 tag there would count everything twice. GTM carries the Meta Pixel and the Google Ads conversion tags.
 
 ## Where each event goes
 
@@ -89,7 +89,7 @@ The container file is generated: edit `ops/build_gtm.py`, run `python3 ops/build
 - EasyCRM > Settings > Integrations: Pixel ID, a System User access token, and a Test Event Code while testing (remove it afterwards). Same `event_id` as the browser Lead, so Meta deduplicates.
 - Custom audiences to create: ViewContent (service pages) 30/90 days; FormStart without Lead, 30 days; Lead (to exclude from prospecting).
 
-## 4. GA4 (`G-P3CSDM50G8`)
+## 4. GA4 (`G-P3CSDM50G8` and `G-4JQJX8GDVL`: do these steps in both)
 
 - Admin > Events: mark **generate_lead** as a key event. Optional key events: `whatsapp_click`, `phone_click`.
 - Admin > Data collection: turn on **User-provided data collection** (the hashed email and phone on the lead).
