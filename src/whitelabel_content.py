@@ -59,10 +59,8 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                               'The wedding range shown here includes 250 ml and 330 ml cartons. '
                               'Tell us how the water will be served at each function and we '
                               'recommend the size and quantity for each.'],
-                             ['What is the minimum order for wedding water cartons?',
-                              'Our wedding enquiry form starts at 5,000 cartons. Share your total '
-                              'requirement and the number of designs; the team will confirm the '
-                              'production quantity for each design in the quotation.'],
+                             ['How many wedding water cartons should we order?',
+                              'Count the guests at each function and how the water will be served. Share your total and the number of designs, and your quote confirms the production quantity for each design.'],
                              ['How far ahead should we order?',
                               'Allow time for the design as well as production. First delivery '
                               'typically takes 3 to 5 weeks from artwork approval, depending on '
