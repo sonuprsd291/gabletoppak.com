@@ -26,14 +26,14 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'image': '/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp',
   'range_title': 'Gable top carton water: choose the water, then the pack',
   'range': [('Natural mineral water',
-             'Natural mineral water from the foothills of the Himalayas. Discuss the existing '
-             'specifications and filling site before choosing the water for your brand.',
+             'Natural mineral water from the foothills of the Himalayas. Compare the specification '
+             'and filling site of each water before you choose one for your brand.',
              '/assets/img/cartons/nice-water-natural-mineral-water-carton.webp',
              'Nice Water natural mineral water carton',
              '#4f97c4'),
             ('Packaged drinking water',
-             'Water purified through filtration and mineralisation stages. Confirm the product '
-             'specifications and production plan for your intended market.',
+             'Water purified through filtration and mineralisation stages. We confirm the product '
+             'specification and production plan for your market.',
              '/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp',
              'Aqua Veda packaged drinking water carton',
              '#0e9fd8'),
@@ -66,14 +66,13 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'A paper carton bottle is a paperboard gable top pack with a resealable cap. The carton '
            'panels carry the print, while the inner and barrier layers hold and protect the water. '
            'It is not made entirely from paper.'],
-          ['Which water types can I discuss?',
+          ['Which water types can I choose?',
            'Our range includes natural mineral water, packaged drinking water and alkaline water. '
-           'Ask the team to confirm the available water specifications and filling site for your '
-           'selected carton bottle size and order.'],
+           'Your quote confirms the water specification and filling site for your size and order.'],
           ['Which sizes are shown on this page?',
-           'The water range here includes 250 ml, 330 ml, 500 ml and 750 ml carton bottles. '
-           'Discuss the size around how the water will be served and confirm the water and pack '
-           'combination before ordering.'],
+           'The water range here includes 250 ml, 330 ml, 500 ml and 750 ml carton bottles. Pick '
+           'the size by how the water will be served, then lock the water and pack combination '
+           'before ordering.'],
           ['Can I sell or serve carton water under my own brand?',
            'Yes. Use our <a href="/white-labeling-services/">white label water service</a> for '
            'branded hospitality or event supply, or explore <a '
@@ -90,19 +89,21 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'biodegradable.'],
           ['Where will my water be filled?',
            'The production site depends on your water type, available capacity and delivery '
-           'market. Use the existing production information below as a starting point and ask the '
-           'team to confirm the filling site for your specific order.'],
+           'market. Your quote names the filling site for your order.'],
           ['How long does a first branded water order take?',
            'First delivery typically takes 3 to 5 weeks from artwork approval, depending on the '
            'order and delivery plan. Allow separate time for the design and product brief, and '
-           'confirm the schedule with the team.']],
+           'confirm the schedule with the team.'],
+          ['Is your water BIS certified and FSSAI licensed?',
+           'Yes. Packaged drinking water is made to IS 14543 and natural mineral water to IS '
+           '13428, the BIS standards for each, and both are filled at FSSAI-licensed plants.']],
   'product_desc': 'Resealable paperboard gable top carton bottles for natural mineral, packaged '
                   'drinking and alkaline water, printed under your own brand. Water sizes shown '
                   'are 250 ml, 330 ml, 500 ml and 750 ml.'},
  {'slug': '/dairy-in-gabletop-pak/',
   'title': 'Milk Carton Packaging for Dairy, 300 ml to 1 L | Gable Top Pak',
-  'desc': 'Milk carton packaging for refrigerated dairy in 300 ml to 1 litre sizes. Discuss '
-          'product fit, cold-chain needs and printed artwork with Gable Top Pak.',
+  'desc': 'Milk carton packaging for refrigerated dairy in 300 ml to 1 litre sizes. Bring your '
+          'product, cold chain and artwork; we match the carton to all three.',
   'name': 'Dairy',
   'crumb': 'Dairy in Gable Top Pak',
   'flood': '#1b62e4',
@@ -119,25 +120,24 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'answer': 'Gable top milk carton packaging is a non-aseptic format for fresh dairy distributed '
             'through a cold chain. Our dairy specification is up to 14 days below 4°C; the actual '
             'shelf life depends on the product, processing, filling and storage conditions. Share '
-            'your formulation and process so the carton bottle, closure and filling requirements '
-            'can be assessed for the dairy product you want to launch.',
+            'your formulation and process, and we match the carton bottle, closure and filling to '
+            'the dairy product you want to launch.',
   'image': '/assets/img/cartons/milk-gable-top-carton.webp',
   'range_title': 'Milk carton packaging for fresh dairy products',
   'range': [('Milk',
              'A resealable gable top milk carton for fresh milk distributed and stored under '
-             'refrigeration. Confirm the pack against your filling process and cold chain.',
+             'refrigeration. We check the pack against your filling process and cold chain.',
              '/assets/img/cartons/milk-gable-top-carton.webp',
              'Milk in a blue gable top carton',
              '#1b62e4'),
             ('Whipped cream',
-             'A carton format to assess for cream products, taking the formulation, pouring '
-             'behaviour and filling process into account.',
+             'A carton for cream, matched to its formulation, pour and filling process.',
              '/assets/img/cartons/whipped-cream-carton.webp',
              'Whipped cream in a gable top carton',
              '#ffffff'),
             ('Flavoured dairy',
-             'Packaging options to discuss for flavoured milk, buttermilk, yogurt drinks and '
-             'coffee creamers. Each formulation needs its own assessment.',
+             'Cartons for flavoured milk, buttermilk, yogurt drinks and coffee creamers. Each '
+             'formulation is checked on its own.',
              '/assets/img/cartons/milk-carton-illustrated.webp',
              'Illustrated milk gable top carton',
              '#ffffff')],
@@ -146,8 +146,8 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
              'Send the dairy formulation, processing and filling method, intended shelf life and '
              'storage requirements.'],
             ['Match the carton and closure',
-             'Discuss size, barrier and pouring requirements alongside the filling equipment. '
-             'Confirm product compatibility before approving the pack.'],
+             'We match size, barrier and pour to your filling equipment. We confirm product '
+             'compatibility before you approve the pack.'],
             ['Approve the printed design',
              'Allow space for your brand and confirmed product and storage information. Agree the '
              'artwork, order quantity and delivery plan with our team.']],
@@ -161,23 +161,23 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'closing': 'Fresh dairy. A clear identity. <em>A pack that fits.</em>',
   'faq': [['What does non-aseptic milk carton packaging mean?',
            'It is a carton format intended for fresh products that remain refrigerated, rather '
-           'than a pack that by itself provides long-life ambient storage. The product, process '
-           'and cold chain must be assessed together.'],
-          ['Which dairy products can I discuss for gable top cartons?',
+           'than a pack that by itself provides long-life ambient storage. We look at the product, '
+           'process and cold chain together.'],
+          ['Which dairy products can go in gable top cartons?',
            'Our range includes fresh milk, cream, flavoured milk, buttermilk, yogurt drinks and '
-           'coffee creamers. Share the specific formulation and filling requirements so the team '
-           'can assess fit.'],
+           'coffee creamers. Share the formulation and filling requirements, and we confirm the '
+           'fit.'],
           ['What milk carton sizes are listed?',
-           'This page lists 300 ml, 500 ml, 750 ml and 1000 ml sizes. Confirm the carton and '
-           'closure combination against your intended fill volume and equipment.'],
+           'This page lists 300 ml, 500 ml, 750 ml and 1000 ml sizes. We match the carton and '
+           'closure to your fill volume and equipment.'],
           ['What refrigerated shelf life should we plan for?',
            'Our dairy specification is up to 14 days below 4°C. This is not a guarantee for every '
            'recipe or process: confirm and validate the actual shelf life for your product, '
            'filling conditions and cold chain.'],
           ['Can this carton replace an aseptic long-life milk pack?',
            'Do not assume a direct replacement. The dairy format described here is non-aseptic and '
-           'intended for refrigerated distribution. Discuss your processing method and storage '
-           'requirements before choosing it.'],
+           'intended for refrigerated distribution. Choose it based on your processing method and '
+           'storage.'],
           ['Can we print our dairy brand on the carton?',
            'Yes. The panels provide space for your logo, design and confirmed product information. '
            'Supply your artwork or design brief, and check the proof before approving printing.'],
@@ -192,8 +192,8 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'secondary_label': 'Dairy packaging questions'},
  {'slug': '/edible-oil-in-gabletop-pak/',
   'title': 'Edible Oil Carton Packaging, Up to 1 Litre | Gable Top Pak',
-  'desc': 'Edible oil carton packaging in resealable paperboard packs up to 1 litre. Discuss oil '
-          'compatibility, pouring and printed artwork with Gable Top Pak.',
+  'desc': 'Edible oil carton packaging in resealable paperboard packs up to 1 litre. Bring your '
+          'oil, pour and artwork; we match the carton to all three.',
   'name': 'Edible oil',
   'crumb': 'Edible oil in Gable Top Pak',
   'flood': '#f2c11d',
@@ -210,13 +210,13 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'answer': 'Edible oil carton packaging needs to limit exposure to light and support the product '
             'through filling, storage and use. An opaque gable top carton bottle combines barrier '
             'layers with a resealable pouring spout. The oil does not sit directly against bare '
-            'paperboard. Share the oil type, fill volume, filling conditions and intended storage '
-            'so the packaging can be assessed for your particular product.',
+            'paperboard. Share the oil type, fill volume, filling conditions and storage, and we '
+            'match the packaging to your product.',
   'image': '/assets/img/cartons/mustard-oil-gable-top-carton.webp',
   'range_title': 'Edible oil carton packaging for cooking oil brands',
   'range': [('Mustard oil',
-             'Printed carton packaging to assess for mustard oil, with an opaque structure and a '
-             'resealable pouring spout.',
+             'Printed carton packaging for mustard oil, with an opaque structure and a resealable '
+             'pouring spout.',
              '/assets/img/cartons/mustard-oil-gable-top-carton.webp',
              'Mustard oil gable top carton',
              '#f2c11d'),
@@ -233,17 +233,16 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
              'Sunflower oil gable top carton',
              '#e9a21b'),
             ('Coconut oil',
-             'A carton bottle option for coconut oil; share storage and filling conditions when '
-             'discussing compatibility.',
+             'A carton bottle for coconut oil, matched to your storage and filling conditions.',
              '/assets/img/cartons/coconut-oil-carton.webp',
              'Coconut oil gable top carton',
              '#5c8a5e')],
   'steps_title': 'Choose the oil packaging around the product',
   'steps': [['Confirm product compatibility',
-             'Send the oil type, fill volume, filling conditions and intended shelf life so the '
-             'barrier and closure requirements can be assessed.'],
+             'Send the oil type, fill volume, filling conditions and shelf-life target, and we '
+             'specify the barrier and closure.'],
             ['Plan pouring and storage',
-             'Discuss how customers will pour, reseal and store the carton bottle. Choose a format '
+             'Plan how customers will pour, reseal and store the carton bottle. Choose a format '
              'that fits the use and your filling requirements.'],
             ['Approve the pack and order',
              'Check the artwork and product information, then confirm the production quantity, '
@@ -257,40 +256,39 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'https://www.unep.org/en/news-and-stories/press-release/un-roadmap-outlines-solutions-cut-global-plastic-pollution'),
   'closing': 'Your cooking oil. <em>A distinctive carton bottle.</em>',
   'faq': [['Can edible oil be packaged in a paperboard carton?',
-           'Yes, the carton format can be assessed for edible oils. Barrier and food-contact '
-           'layers separate the oil from the paperboard. Confirm compatibility with your oil, '
-           'filling process and storage requirements before approving the pack.'],
+           'Yes. Gable top cartons suit edible oils such as mustard, sunflower, sesame and coconut '
+           'oil. Barrier and food-contact layers separate the oil from the paperboard. We confirm '
+           'compatibility with your oil, filling process and storage before you approve the pack.'],
           ['Which oils are included in your range?',
            'Our range includes mustard, sesame, sunflower, coconut, soybean, olive, groundnut and '
-           'rice bran oils. Share your specific product and conditions so the team can assess the '
-           'carton and closure.'],
+           'rice bran oils. Share your product and conditions, and we specify the carton and '
+           'closure.'],
           ['How does the carton help protect cooking oil?',
            'The opaque structure limits light exposure and the laminated barrier layers help '
            'protect the contents. A resealable spout supports closing the pack between uses. '
            'Actual shelf life still depends on the oil, process and storage conditions.'],
           ['What sizes are available for edible oil cartons?',
-           'The existing oil range lists 300 ml, 500 ml, 750 ml and 1000 ml carton bottles. '
-           'Confirm the size, closure and production requirements for your product.'],
+           'The existing oil range lists 300 ml, 500 ml, 750 ml and 1000 ml carton bottles. We '
+           'confirm the size, closure and production plan for your product.'],
           ['Where do you offer edible oil co-packing?',
            'Our packaging unit in Haryana has automatic gable top filling and folding machines. '
-           'Discuss your oil and the available filling arrangement with the team.'],
+           'Tell us about your oil and we propose the filling arrangement.'],
           ['Can we use our own oil brand and artwork?',
            'Yes. Send the logo, design brief and product information, with the intended size and '
            'quantity. Check the carton proof and agree any co-packing requirements before '
            'production.'],
           ['What affects an edible oil carton quote?',
            'The oil and filling requirements, carton size, quantity, artwork and delivery location '
-           'affect the proposal. Clarify whether you need packaging only or a co-packing '
-           'arrangement when you enquire.']],
+           'affect the proposal. Tell us whether you need packaging only or full co-packing.']],
   'product_desc': 'Opaque, resealable paperboard gable top carton packaging for edible oils, with '
-                  'four printable panels. Sizes shown are 300 ml, 500 ml, 750 ml and 1 litre; '
-                  'product and filling compatibility require assessment.',
+                  'four printable panels. Available in 300 ml, 500 ml, 750 ml and 1 litre, matched '
+                  'to your product and filling.',
   'secondary_url': '#faq-title',
   'secondary_label': 'Oil packaging questions'},
  {'slug': '/liquid-soap-packaging-solutions/',
   'title': 'Liquid Soap Packaging in Paper Cartons | Gable Top Pak',
-  'desc': 'Liquid soap packaging in printed paperboard carton bottles. Discuss formulation fit, '
-          'resealable closures, sizes and co-packing with Gable Top Pak.',
+  'desc': 'Liquid soap packaging in printed paperboard carton bottles. Bring your formulation; we '
+          'match the closure, size and co-packing to it.',
   'name': 'Liquid soap',
   'crumb': 'Liquid soap in Gable Top Pak',
   'flood': '#e8359b',
@@ -306,31 +304,31 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'answer_q': 'How do you choose liquid soap packaging in a carton bottle?',
   'answer': 'Liquid soap packaging must suit the formulation, filling process and way the product '
             'will be poured and stored. A gable top carton bottle offers paperboard print panels '
-            'and a resealable closure, with the barrier specification assessed for the liquid '
-            'inside. Share the product details, fill volume, intended use and storage conditions '
-            'before choosing the pack. A format suitable for one formulation should not be assumed '
-            'suitable for every cleaning or personal-care liquid.',
+            'and a resealable closure, with the barrier matched to the liquid inside. Share the '
+            'product details, fill volume, intended use and storage conditions before choosing the '
+            'pack. A format suitable for one formulation should not be assumed suitable for every '
+            'cleaning or personal-care liquid.',
   'image': '/assets/img/cartons/frosh-liquid-soap-carton.webp',
   'range_title': 'Liquid soap packaging for household and personal care',
   'range': [('Home hygiene',
-             'Packaging enquiries for liquid detergent, dishwashing liquids, fabric conditioners '
-             'and other household cleaners, subject to formulation and barrier assessment.',
+             'Cartons for liquid detergent, dishwashing liquid, fabric conditioner and other '
+             'household cleaners, matched to each formulation.',
              '/assets/img/cartons/liquid-soap-carton.webp',
              'Blue liquid soap gable top carton',
              '#2a8ad6'),
             ('Personal hygiene',
-             'Carton bottle options to assess for hand wash, body wash, shampoo and conditioner, '
-             'with the closure and filling requirements matched to the formulation.',
+             'Carton bottles for hand wash, body wash, shampoo and conditioner, with the closure '
+             'and filling matched to the formulation.',
              '/assets/img/cartons/savora-shampoo-carton.webp',
              'Savora shampoo gable top carton',
              '#b9ad97')],
   'steps_title': 'Build a formulation-specific packaging brief',
   'steps': [['Share the formulation requirements',
-             'Provide product details, intended fill volume, filling method and storage conditions '
-             'for the compatibility assessment.'],
+             'Send product details, fill volume, filling method and storage conditions, and we '
+             'confirm compatibility.'],
             ['Check barrier and closure fit',
-             'Discuss the carton construction, pouring needs and resealable closure. Confirm '
-             'suitability for the liquid before final artwork approval.'],
+             'Choose the carton construction, pour and resealable closure. We confirm suitability '
+             'for your liquid before final artwork approval.'],
             ['Agree print and co-packing scope',
              'Send the brand design and confirmed product directions. Clarify packaging-only or '
              'co-packing requirements, quantity and delivery location.']],
@@ -342,16 +340,16 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'Cottom et al., Nature, 2024',
            'https://www.nature.com/articles/s41586-024-07758-6'),
   'closing': 'Your care product. <em>A carton bottle built around it.</em>',
-  'faq': [['Which products can I discuss for liquid soap carton packaging?',
+  'faq': [['Which products can go in liquid soap carton packaging?',
            'Our range includes hand wash, body wash, shampoo, conditioner, liquid detergent, '
-           'dishwashing liquids and fabric conditioners. Each formulation needs assessment for '
-           'barrier, closure and filling compatibility.'],
+           'dishwashing liquids and fabric conditioners. Each formulation is checked for barrier, '
+           'closure and filling compatibility.'],
           ['Can every household cleaner use the same carton?',
            'No single construction should be assumed suitable for every formulation. Share the '
-           'product details and filling and storage requirements so the team can assess the '
-           'correct barrier and closure option.'],
+           'product, filling and storage requirements, and we specify the right barrier and '
+           'closure.'],
           ['Which liquid soap carton sizes are listed?',
-           'This page lists 300 ml, 500 ml, 750 ml and 1000 ml carton bottle sizes. Confirm the '
+           'This page lists 300 ml, 500 ml, 750 ml and 1000 ml carton bottle sizes. We check the '
            'chosen pack against your product and filling equipment.'],
           ['Do you offer liquid soap co-packing?',
            'We offer personal-care and household-care co-packing in Haryana. Send your product '
@@ -369,8 +367,8 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'quantity, artwork status and delivery location. State whether you need packaging only '
            'or co-packing as well.']],
   'product_desc': 'Printed paperboard gable top carton bottle packaging for selected personal-care '
-                  'and household liquids. Sizes shown are 300 ml, 500 ml, 750 ml and 1 litre; '
-                  'formulation, barrier and closure compatibility require assessment.',
+                  'and household liquids. Available in 300 ml, 500 ml, 750 ml and 1 litre, with '
+                  'barrier and closure matched to the formulation.',
   'secondary_url': '#faq-title',
   'secondary_label': 'Soap packaging questions'}]
 
@@ -392,7 +390,7 @@ EXTRAS = {
   <section class="fac" aria-labelledby="fac-title">
     <p class="eyebrow">Co-packing</p>
     <h2 id="fac-title" data-split>Comprehensive co-packing in Haryana</h2>
-    <p class="lede">Our Haryana facility handles personal-care and household-care co-packing enquiries. Share the formulation, fill volume and process requirements so the team can assess the available filling arrangement for your product.</p>
+    <p class="lede">Our Haryana facility handles personal-care and household-care co-packing enquiries. Share the formulation, fill volume and process requirements and we propose the filling arrangement for your product.</p>
   </section>""",
     "": "",
 }
