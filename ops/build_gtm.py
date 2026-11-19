@@ -82,7 +82,8 @@ AW_LEAD = const("Google Ads Lead label", ADS_LEAD_LABEL)
 AW_CONTACT = const("Google Ads Contact label", ADS_CONTACT_LABEL)
 CLARITY = const("Clarity ID", CLARITY_ID)
 EID = dlv("event_id")
-for k in ["form_id", "lead_product", "lead_service", "lead_size", "lead_volume", "lead_page", "link_url", "cta", "step"]:
+for k in ["form_id", "lead_product", "lead_service", "lead_size", "lead_volume", "lead_page", "link_url", "cta", "step",
+          "page", "link_domain", "faq_question", "filter"]:
     dlv(k)
 EMAIL = dlv("user_data.sha256_email_address")
 PHONE = dlv("user_data.sha256_phone_number")
@@ -97,6 +98,7 @@ T_LEAD = ce("generate_lead")
 T_CONTACT = ce("^(whatsapp_click|phone_click|email_click)$", regex=True)
 T_FORM_START = ce("form_start")
 T_FALLBACK = ce("lead_fallback")
+T_OTHER = ce("^(form_step|cta_click|outbound_click|faq_open|map_filter)$", regex=True)
 T_SERVICE = pageview("Service pages",
                      r"^/(white-labeling-services|contract-manufacturing|private-label-water|water-in-gabletop-pak|"
                      r"wedding-water|hotel-water|restaurant-water|cafe-water|corporate-water|events-water|water-supplier-[a-z-]+|"
@@ -106,8 +108,7 @@ T_QUOTE = pageview("Quote page", r"^/get-a-quote/$")
 # ---------- tags ----------
 tag("Conversion Linker", "gclidw", [boo("enableCrossDomain", False), boo("enableCookieOverrides", False)], [ALL_PAGES])
 
-tag("Google Ads - Remarketing", "sp", [tpl("conversionId", AW), tpl("customParamsFormat", "NONE"), boo("enableOgtRmktParams", True)],
-    [ALL_PAGES], notes="Builds Google Ads audiences (all visitors, service-page visitors) for retargeting.")
+# Google Ads audiences and events: config.js adds AW-17526658395 to the Google tag, so every site event reaches Google Ads.
 
 tag("Google Ads - Lead conversion", "awct",
     [tpl("conversionId", AW), tpl("conversionLabel", AW_LEAD), tpl("orderId", EID), boo("enableConversionLinker", True),
@@ -154,6 +155,20 @@ if (window.fbq) fbq('trackCustom', 'FormStart', { form_id: {{DLV - form_id}}, pa
 tag("Meta Pixel - Lead fallback", "html", html("""
 if (window.fbq) fbq('trackCustom', 'LeadFallback', { form_id: {{DLV - form_id}} });
 """), [T_FALLBACK], setup="Meta Pixel - Base", notes="Server did not accept the form; the visitor was offered email or WhatsApp.")
+
+tag("Meta Pixel - Site events", "html", html("""
+(function () {
+  if (!window.fbq) return;
+  var names = { form_step: 'FormStep', cta_click: 'CTAClick', outbound_click: 'OutboundClick', faq_open: 'FAQOpen', map_filter: 'MapFilter' };
+  var ev = {{Event}}, p = { page: {{DLV - page}} };
+  if (ev === 'form_step') { p.form_id = {{DLV - form_id}}; p.step = {{DLV - step}}; }
+  if (ev === 'cta_click') { p.cta = {{DLV - cta}}; p.link_url = {{DLV - link_url}}; }
+  if (ev === 'outbound_click') { p.link_domain = {{DLV - link_domain}}; }
+  if (ev === 'faq_open') { p.faq_question = {{DLV - faq_question}}; }
+  if (ev === 'map_filter') { p.filter = {{DLV - filter}}; }
+  if (names[ev]) fbq('trackCustom', names[ev], p);
+})();
+"""), [T_OTHER], setup="Meta Pixel - Base", notes="Every other site event as a Meta custom event, for audiences and reporting.")
 
 tag("Microsoft Clarity", "html", html(f"""
 (function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window, document, "clarity", "script", {CLARITY});
