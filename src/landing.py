@@ -14,6 +14,7 @@ ALKALINE = (IMG + "klyn-naturally-alkaline-water-carton.webp", "Alkaline water i
 FLAVOUR = (IMG + "orange-flavoured-water-carton.webp", "Flavoured water in a printed gable top carton", "#f28c28")
 
 from whitelabel_content import WL
+from city_content import CITY_X
 
 
 def ex(file, alt, colour):
@@ -843,20 +844,25 @@ def _join(xs):
 
 def city_entry(c):
     name = c["city"]
+    x = CITY_X[name]
     uses = [USE_LINK[k.rstrip("s")] for k in c["uses"]]  # a wrong key must fail the build, not empty the page
     use_links = [(f"{u['nav']} in {name}", u["slug"]) for u in uses]
     extra = (
         f"""
+  <section class="qa" aria-labelledby="market-title">
+    <h2 id="market-title" data-split>{x['market_title']}</h2>
+    <p class="answer" data-reveal>{x['market']}</p>
+  </section>
   <section class="qa" aria-labelledby="plant-title">
     <h2 id="plant-title" data-split>Where your {name} water is filled</h2>
     <p class="answer" data-reveal>{c['plant']} <a href="/contract-manufacturing/#plants">See all four plants on the map</a>.</p>
   </section>
   <section class="qa" aria-labelledby="why-title">
-    <h2 id="why-title" data-split>Planning branded water supply in {name}</h2>
+    <h2 id="why-title" data-split>{x['why_title']}</h2>
     <p class="answer" data-reveal>{c['why']}</p>
   </section>"""
         + links_section(f"Branded water solutions in {name}", use_links + [("White label water bottles", "/white-labeling-services/")], "city-uses")
-        + links_section("Other places we supply", [x for x in CITY_LINKS if x[0] != name][:6], "more-cities")
+        + links_section(f"Branded water beyond {name}", [l for l in CITY_LINKS if l[0] != name][:6], "more-cities")
     )
     return {
         "slug": f"/water-supplier-{c['slug']}/", "city_name": name, "state": c["state"],
@@ -869,9 +875,9 @@ def city_entry(c):
         "answer": c["answer"],
         "range_title": f"Branded water bottles for {_join([u['key'] for u in uses])} in {name}",
         "range": [card(f"{u['nav']}", f"{_use_line(u, name)}", USE_ART[u["slug"]]) for u in uses],
-        "steps_title": f"How to order carton bottle water in {name}",
+        "steps_title": x["steps_title"], "sizes_title": x["sizes_title"], "sizes_line": x["sizes_line"],
         "steps": c["steps"],
-        "sizes": [330, 500, 750], "stat": STAT, "extra": "", "extra_html": extra,
+        "sizes": [330, 500, 750], "stat": None, "extra": "", "extra_html": extra,
         "closing": f"Put your brand <em>on the water in {name}.</em>",
         "faq": c["faq"] + [CERT_FAQ], "is_city": True,
     }
