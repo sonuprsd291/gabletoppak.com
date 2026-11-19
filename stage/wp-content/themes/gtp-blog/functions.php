@@ -204,7 +204,6 @@ function gtp_post_service() {
     ];
     $water = preg_match('/(water|bottle|mineral|alkaline|hydration)/', $t);
     if (!$water) {
-        if (preg_match('/(milk|dairy|cream)/', $t)) return ['/dairy-in-gabletop-pak/', 'Milk carton packaging'];
         if (preg_match('/(oil)/', $t)) return ['/edible-oil-in-gabletop-pak/', 'Edible oil carton packaging'];
         if (preg_match('/(soap|detergent|shampoo)/', $t)) return ['/liquid-soap-packaging-solutions/', 'Liquid soap packaging'];
     }

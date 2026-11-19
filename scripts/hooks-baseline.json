@@ -61,18 +61,6 @@
   "split",
   "stage"
  ],
- "dairy-in-gabletop-pak/index.html": [
-  "footword",
-  "magnetic",
-  "mbar",
-  "mbar-quote",
-  "nav",
-  "reveal",
-  "reveal-group",
-  "sizes",
-  "split",
-  "stage"
- ],
  "edible-oil-in-gabletop-pak/index.html": [
   "footword",
   "magnetic",
@@ -128,6 +116,7 @@
   "mailto",
   "nav",
   "next",
+  "reveal-group",
   "split",
   "step",
   "stepno",
@@ -168,6 +157,7 @@
   "mbar-quote",
   "nav",
   "next",
+  "pin",
   "reveal",
   "reveal-group",
   "ring-kind",
@@ -178,6 +168,7 @@
   "stepno",
   "submit",
   "whatsapp",
+  "wmap",
   "wport",
   "wport-dot",
   "wport-ml",
@@ -268,11 +259,13 @@
   "mbar",
   "mbar-quote",
   "nav",
+  "pin",
   "reveal",
   "reveal-group",
   "sizes",
   "split",
-  "stage"
+  "stage",
+  "wmap"
  ],
  "water-supplier-chandigarh/index.html": [
   "footword",
@@ -426,10 +419,12 @@
   "mbar-quote",
   "mock-link",
   "nav",
+  "pin",
   "reveal",
   "reveal-group",
   "set",
   "sizes",
-  "split"
+  "split",
+  "wmap"
  ]
 }
