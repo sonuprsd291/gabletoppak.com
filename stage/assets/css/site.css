@@ -1069,3 +1069,17 @@ table.compare--plain { padding: 0; background: none; }
   .has-3d .hero__kicker { top: 92px; }
   .has-3d .hero__h1 { text-align: left; padding-top: 118px; }
 }
+
+/* Hero: "Now in front" caption removed (client, 19 Nov 2026) */
+.has-3d .hero__caption { display: none; }
+
+/* Size rows: height follows the size, not the position (client sizes, 19 Nov 2026) */
+.sizes__row figure[data-ml="250"] img { height: clamp(150px, 26vw, 360px); }
+.sizes__row figure[data-ml="330"] img { height: clamp(166px, 29vw, 400px); }
+.sizes__row figure[data-ml="500"] img { height: clamp(190px, 33vw, 460px); }
+.sizes__row figure[data-ml="600"] img { height: clamp(202px, 35vw, 490px); }
+.sizes__row figure[data-ml="750"] img { height: clamp(214px, 37vw, 520px); }
+.sizes__row figure[data-ml="1000"] img { height: clamp(236px, 41vw, 580px); }
+
+/* White labeling menu: 6 use cases after Private label was removed, so the ask card fills the row */
+@media (min-width: 900px) { .mega--uses .mega__ask { grid-column: span 2; } }

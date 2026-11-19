@@ -76,7 +76,7 @@ CITY_X = {
     },
     'Himachal Pradesh': {
         'market_title': "Himachal's hill hotels, homestays and cafes",
-        'market': "Himachal Pradesh lives on tourism, from hotels in Shimla, Manali and Dharamshala to homestays and cafes in smaller hill towns. The state works hard to keep plastic waste out of fragile mountain landscapes, so a paperboard carton printed with the property's name fits both the guest experience and the setting. Hill properties have their own delivery questions: road access, seasonal closures and storage space all shape the order. Natural mineral water for Himachal is filled at our Panchkula plant at the foot of the hills, and a plant in Himachal Pradesh itself is coming soon.",
+        'market': "Himachal Pradesh lives on tourism, from hotels in Shimla, Manali and Dharamshala to homestays and cafes in smaller hill towns. The state works hard to keep plastic waste out of fragile mountain landscapes, so a paperboard carton printed with the property's name fits both the guest experience and the setting. Hill properties have their own delivery questions: road access, seasonal closures and storage space all shape the order. Natural mineral water for Himachal is filled at our Panchkula plant at the foot of the hills.",
         'steps_title': "Ordering water for a Himachal hotel or homestay",
         'why_title': "Planning deliveries to hill properties",
         'sizes_title': "Carton sizes for Himachal rooms and cafes",
