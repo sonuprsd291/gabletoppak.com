@@ -10,7 +10,26 @@ Accepted     -> /thank-you/ -> generate_lead + hashed email/phone -> GA4 (direct
 Not accepted -> lead_fallback, visitor offered email / WhatsApp
 ```
 
-GA4 (`G-P3CSDM50G8`) is loaded directly by `config.js` and receives every event from `main.js`. It is deliberately not in GTM: a GA4 tag there would count everything twice. Analytics only load on the live domain; on staging add `?gtptest=1` once to load GTM for that tab.
+GA4 (`G-P3CSDM50G8`) and Google Ads (`AW-17526658395`) share one Google tag loaded by `config.js`, so every event from `main.js` reaches both. GA4 is deliberately not in GTM: a GA4 tag there would count everything twice. GTM carries the Meta Pixel and the Google Ads conversion tags.
+
+## Where each event goes
+
+| Event | GA4 | Google Ads | Meta |
+| --- | --- | --- | --- |
+| page_view | page_view | page view (audiences) | PageView |
+| Service, use-case, city and product pages | page_view | page view (audiences) | ViewContent |
+| Quote page | page_view | page view | QuotePageView |
+| `form_start` | form_start | event | FormStart |
+| `form_step` | form_step | event | FormStep |
+| `generate_lead` | generate_lead (key event) | **Lead conversion** + event | **Lead** (deduplicated with CAPI) |
+| `lead_fallback` | lead_fallback | event | LeadFallback |
+| `whatsapp_click` / `phone_click` / `email_click` | same names | **Contact conversion** (after step 1.3) + event | **Contact** |
+| `cta_click` | cta_click | event | CTAClick |
+| `outbound_click` | outbound_click | event | OutboundClick |
+| `faq_open` | faq_open | event | FAQOpen |
+| `map_filter` | map_filter | event | MapFilter |
+
+In Google Ads, every event can be used to build audiences (Tools > Audience manager > Your data segments > Website visitors > Visitors of a page / with a specific event). Analytics only load on the live domain; on staging add `?gtptest=1` once to load GTM for that tab.
 
 ## Events the site sends
 
@@ -36,13 +55,12 @@ GA4 (`G-P3CSDM50G8`) is loaded directly by `config.js` and receives every event 
 
 The container file is generated: edit `ops/build_gtm.py`, run `python3 ops/build_gtm.py`, and import `ops/gtm-import-gabletoppak.json`.
 
-1. GTM > Admin > **Import Container** > choose the file > workspace Default > **Merge** > **Overwrite conflicting**. The preview should show 12 tags, 6 triggers and 19 variables.
+1. GTM > Admin > **Import Container** > choose the file > workspace Default > **Merge** > **Overwrite conflicting**. The preview should show 12 tags, 7 triggers and 23 variables.
 2. What it contains:
 
 | Tag | Fires on | Notes |
 | --- | --- | --- |
 | Conversion Linker | All pages | Keeps the gclid for Google Ads |
-| Google Ads - Remarketing | All pages | Audiences for retargeting |
 | Google Ads - Lead conversion | `generate_lead` | ID `17526658395`, label `nyLpCI3r9pIbENuqrqVB`, order ID = `event_id`, enhanced conversions from the hashed email and phone |
 | Google Ads - Contact click | WhatsApp / phone / email click | **Paused.** Needs a label (step 3) |
 | Meta Pixel - Base | All pages | Pixel `1429037038141018`, PageView |
@@ -52,6 +70,7 @@ The container file is generated: edit `ops/build_gtm.py`, run `python3 ops/build
 | Meta Pixel - Quote page | `/get-a-quote/` | Custom `QuotePageView` |
 | Meta Pixel - Form start | `form_start` | Custom `FormStart`: audience of people who started but did not finish |
 | Meta Pixel - Lead fallback | `lead_fallback` | Custom `LeadFallback` |
+| Meta Pixel - Site events | `form_step`, `cta_click`, `outbound_click`, `faq_open`, `map_filter` | Custom FormStep, CTAClick, OutboundClick, FAQOpen, MapFilter |
 | Microsoft Clarity | All pages | **Paused.** Needs a project ID (step 4) |
 
 3. **Contact conversion (optional, recommended):** Google Ads > Goals > Conversions > New > Website > manual setup, category **Contact**, name "Contact click", count **One**, set as a **secondary** action so bidding stays on leads. Copy the label into the variable `CONST - Google Ads Contact label`, then unpause **Google Ads - Contact click**.
