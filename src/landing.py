@@ -800,10 +800,12 @@ def use_case_entry(u):
         + _form_section(u.get("form", ""))
         + links_section("Branded water for other businesses", others, "more-uses")
     )
-    sku = {"/wedding-water/": "wedding", "/hotel-water/": "hotel", "/restaurant-water/": "restaurant", "/cafe-water/": "cafe", "/corporate-water/": "corporate", "/events-water/": "run", "/private-label-water/": "mira"}[u["slug"]]
-    file = {"mira": "private-label"}.get(sku, sku)
+    # Hero cartons: the client's new mockups only (19 Nov 2026). Restaurant has no mockup of its own, so it leads with the cafe one.
+    sku = {"/wedding-water/": "wedding", "/hotel-water/": "hotel", "/restaurant-water/": "cafe", "/cafe-water/": "cafe", "/corporate-water/": "corporate", "/events-water/": "run"}[u["slug"]]
+    file = sku
+    sats = {"wedding": "hotel,cafe", "hotel": "wedding,corporate", "cafe": "hotel,wedding", "corporate": "hotel,run", "run": "corporate,cafe"}[sku]
     wl = WL.get(u["slug"], {})
-    return dict(u, faq=u["faq"], ink="#ffffff", cartons=f"{sku},nice,klyn", kicker=wl.get("eyebrow", u["kicker"]), image=f"{IMG}{file}-water-carton.webp", stat=STAT, extra="", extra_html=extra)
+    return dict(u, faq=u["faq"], ink="#ffffff", cartons=f"{sku},{sats}", kicker=wl.get("eyebrow", u["kicker"]), image=f"{IMG}{file}-water-carton.webp", stat=STAT, extra="", extra_html=extra)
 
 
 CERT_FAQ = ["Is your water BIS certified and FSSAI licensed?",
@@ -841,7 +843,7 @@ def city_entry(c):
         "title": f"Custom Branded Water Carton Manufacturers — {name}",
         "desc": c["desc"],
         "name": f"{name} water", "crumb": f"Water supplier in {name}", "word": c["word"],
-        "flood": c["flood"], "flood2": c["flood2"], "ink": "#ffffff", "cartons": "aqua,nice,klyn", "image": DRINKING[0],
+        "flood": c["flood"], "flood2": c["flood2"], "ink": "#ffffff", "cartons": "hotel,wedding,corporate", "image": IMG + "hotel-water-carton.webp",
         "kicker": f"Supply / {name}", "h1": f"Custom branded water carton manufacturers serving {name}", "lede": c["hook"],
         "answer_q": f"How do I choose custom branded water carton manufacturers for {name}?",
         "answer": c["answer"],

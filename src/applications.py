@@ -9,7 +9,7 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'flood': '#0e9fd8',
   'flood2': '#0a7eb0',
   'ink': '#ffffff',
-  'cartons': 'aqua,nice,klyn',
+  'cartons': 'hotel,wedding,corporate',
   'kicker': 'Application 01 / Water',
   'h1': 'Gable top carton water for your brand',
   'word': 'Water',
@@ -23,7 +23,7 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
             'water and help protect it from light and moisture. Explore the range below, then use '
             'our <a href="/white-labeling-services/">white label water service</a> for design, '
             'sourcing, filling and delivery under your own brand.',
-  'image': '/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp',
+  'image': '/assets/img/cartons/hotel-water-carton.webp',
   'range_title': 'Gable top carton water: choose the water, then the pack',
   'range': [('Natural mineral water',
              'Natural mineral water from the foothills of the Himalayas. Compare the specification '
