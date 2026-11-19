@@ -19,7 +19,8 @@ from city_content import CITY_X
 
 def ex(file, alt, colour):
     """Example branded carton (made-up brand), from ops/carton-art."""
-    return (IMG + file + "-water-carton.webp", alt, colour)
+    v2 = {"wedding", "hotel", "corporate", "cafe", "run"}  # client mockups, renamed so browsers never mix old images with new 3D
+    return (IMG + file + ("-water-carton-v2.webp" if file in v2 else "-water-carton.webp"), alt, colour)
 
 
 WED_MEHENDI = ex("mehendi", "250 ml mehendi and sangeet water carton in marigold and green", "#8fae6e")
@@ -805,7 +806,7 @@ def use_case_entry(u):
     file = sku
     sats = {"wedding": "hotel,cafe", "hotel": "wedding,corporate", "cafe": "hotel,wedding", "corporate": "hotel,run", "run": "corporate,cafe"}[sku]
     wl = WL.get(u["slug"], {})
-    return dict(u, faq=u["faq"], ink="#ffffff", cartons=f"{sku},{sats}", kicker=wl.get("eyebrow", u["kicker"]), image=f"{IMG}{file}-water-carton.webp", stat=STAT, extra="", extra_html=extra)
+    return dict(u, faq=u["faq"], ink="#ffffff", cartons=f"{sku},{sats}", kicker=wl.get("eyebrow", u["kicker"]), image=f"{IMG}{file}-water-carton-v2.webp", stat=STAT, extra="", extra_html=extra)
 
 
 CERT_FAQ = ["Is your water BIS certified and FSSAI licensed?",
@@ -843,7 +844,7 @@ def city_entry(c):
         "title": f"Custom Branded Water Carton Manufacturers — {name}",
         "desc": c["desc"],
         "name": f"{name} water", "crumb": f"Water supplier in {name}", "word": c["word"],
-        "flood": c["flood"], "flood2": c["flood2"], "ink": "#ffffff", "cartons": "hotel,wedding,corporate", "image": IMG + "hotel-water-carton.webp",
+        "flood": c["flood"], "flood2": c["flood2"], "ink": "#ffffff", "cartons": "hotel,wedding,corporate", "image": IMG + "hotel-water-carton-v2.webp",
         "kicker": f"Supply / {name}", "h1": f"Custom branded water carton manufacturers serving {name}", "lede": c["hook"],
         "answer_q": f"How do I choose custom branded water carton manufacturers for {name}?",
         "answer": c["answer"],
