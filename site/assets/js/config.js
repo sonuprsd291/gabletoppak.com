@@ -20,7 +20,7 @@ window.GTP_GA4_ID_2 = 'G-4JQJX8GDVL';
 
 // Google Ads account. Added to the same Google tag as GA4, so every site event (page views, clicks, form steps, leads)
 // also reaches Google Ads for audiences and reporting. Lead and contact CONVERSIONS are counted by the GTM tags only.
-window.GTP_ADS_ID = 'AW-17526658395';
+window.GTP_ADS_ID = 'AW-18567071674';
 
 // Derived: do not edit below this line
 (function (d) {

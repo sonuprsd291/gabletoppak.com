@@ -20,8 +20,8 @@ Run: python3 ops/build_gtm.py
 import json, os
 
 META_PIXEL = "1429037038141018"
-ADS_ID = "17526658395"
-ADS_LEAD_LABEL = "nyLpCI3r9pIbENuqrqVB"
+ADS_ID = "18567071674"
+ADS_LEAD_LABEL = "REPLACE_WITH_LEAD_LABEL"   # Google Ads (AW-18567071674) > Goals > Conversions > lead action > Tag setup > Use GTM
 ADS_CONTACT_LABEL = "REPLACE_WITH_CONTACT_LABEL"   # Google Ads > Goals > new conversion "Contact click"; tag stays paused until set
 CLARITY_ID = "REPLACE_WITH_CLARITY_ID"             # clarity.microsoft.com > Settings > Overview; tag stays paused until set
 
@@ -108,7 +108,7 @@ T_QUOTE = pageview("Quote page", r"^/get-a-quote/$")
 # ---------- tags ----------
 tag("Conversion Linker", "gclidw", [boo("enableCrossDomain", False), boo("enableCookieOverrides", False)], [ALL_PAGES])
 
-# Google Ads audiences and events: config.js adds AW-17526658395 to the Google tag, so every site event reaches Google Ads.
+# Google Ads audiences and events: config.js adds AW-18567071674 to the Google tag, so every site event reaches Google Ads.
 
 tag("Google Ads - Lead conversion", "awct",
     [tpl("conversionId", AW), tpl("conversionLabel", AW_LEAD), tpl("orderId", EID), boo("enableConversionLinker", True),
