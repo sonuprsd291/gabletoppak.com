@@ -19,6 +19,8 @@ Redirect 301 /aseptic-tetra-pak-vs-non-aseptic-carton-choosing-the-right-carton-
 Redirect 301 /edge-edible-oil-in-gabletop-pak/ /edible-oil-in-gabletop-pak/
 # Dairy retired 19 Nov 2026 (owner): send its links and ranking to the homepage
 Redirect 301 /dairy-in-gabletop-pak/ /
+# MetForm removed: its form page goes to the contact page
+Redirect 301 /metform-form/contact-form/ /contact/
 Redirect 301 /paper-boxes-and-gable-top-packaging-the-future-of-sustainable-water-packaging/ /paper-bottles-and-gable-top-packaging-the-future-of-sustainable-water-packaging/
 Redirect 301 /white-label-water-bottles-in-dehi-build-your-own-brand-easily/ /white-label-water-bottles-in-delhi-build-your-own-brand-easily/
 ErrorDocument 404 /404.html
