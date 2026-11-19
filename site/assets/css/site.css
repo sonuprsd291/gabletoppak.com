@@ -1060,3 +1060,4 @@ table.compare--plain { padding: 0; background: none; }
 .plants header .lede { margin-top: clamp(14px, 1.6vw, 22px); }
 .plants .wmap { margin-top: 4px; }
 .hcontact__info .lede { margin-top: clamp(14px, 1.6vw, 22px); }
+.svc header .lede { margin-top: clamp(14px, 1.6vw, 22px); max-width: 44em; }
