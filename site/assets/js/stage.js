@@ -377,7 +377,7 @@ async function initHome(canvas) {
       const fs = parseFloat(getComputedStyle(giant).fontSize);
       const top = giant.offsetTop + giant.offsetHeight + fs * 0.12;
       const capTop = heroCap && heroCap.offsetParent ? heroCap.offsetTop : Infinity;
-      const bottom = Math.max(Math.min(heroCopy.offsetTop, capTop) - 24, top + stage.h * 0.3);
+      const bottom = Math.max(Math.min(heroCopy.offsetTop, capTop) - 24, top + stage.h * (stage.camera.aspect < 0.95 ? 0.16 : 0.3)); // phones: shrink the ring rather than overlap the copy
       fitBox(hBox, top, bottom, 0.72, 4.3); // 4.3: the nearest cartons render larger and lower than the ring centre
     }
   };
