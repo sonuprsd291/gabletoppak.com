@@ -4,7 +4,7 @@ Facts come from the existing pages (sizes, materials, plants, timings). Keep eve
 prices, regulations or local offices. There are no offices in these cities, so city pages use Service schema with
 areaServed, never LocalBusiness (owner's decision, 6 Nov 2026).
 """
-from applications import render_application
+from applications import render_application, wh
 
 STAT = ("9.3 Mt", "India emits about 9.3 million tonnes of plastic pollution a year, around a fifth of the global total.", "Cottom et al., Nature, 2024", "https://www.nature.com/articles/s41586-024-07758-6")
 IMG = "/assets/img/cartons/"
@@ -887,11 +887,11 @@ def _wl_body(entry):
     prints = "".join(f'<li><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{d}</p></li>' for i, (h, d) in enumerate(wl["prints"]))
     n = len(wl["sizes"])
     sizes = "".join(
-        f'<article class="rcard" style="--c:{arts[i % len(arts)][2]}"><div class="rcard__img"><img src="{arts[i % len(arts)][0]}" alt="{h} {u["name"].lower()} carton" loading="lazy" width="700" height="1540"></div><h3>{h}</h3><p>{d}</p></article>'
+        f'<article class="rcard" style="--c:{arts[i % len(arts)][2]}"><div class="rcard__img"><img src="{arts[i % len(arts)][0]}" alt="{h} {u["name"].lower()} carton" loading="lazy" width="{wh(arts[i % len(arts)][0])[0]}" height="{wh(arts[i % len(arts)][0])[1]}"></div><h3>{h}</h3><p>{d}</p></article>'
         for i, (h, d) in enumerate(wl["sizes"]))
     steps = "".join(f'<li data-reveal><span class="n">0{i + 1}</span><div><h3>{h}</h3><p>{d}</p></div></li>' for i, (h, d) in enumerate(wl["steps"]))
     more = "".join(
-        f'<article class="rcard" style="--c:{USE_ART[o["slug"]][2]}"><a class="rcard__img" href="{o["slug"]}"><img src="{USE_ART[o["slug"]][0]}" alt="" loading="lazy" width="700" height="1540"></a><h3><a href="{o["slug"]}">{o["nav"]}</a></h3><p>{WL[o["slug"]]["closing"]}</p></article>'
+        f'<article class="rcard" style="--c:{USE_ART[o["slug"]][2]}"><a class="rcard__img" href="{o["slug"]}"><img src="{USE_ART[o["slug"]][0]}" alt="" loading="lazy" width="{wh(USE_ART[o["slug"]][0])[0]}" height="{wh(USE_ART[o["slug"]][0])[1]}"></a><h3><a href="{o["slug"]}">{o["nav"]}</a></h3><p>{WL[o["slug"]]["closing"]}</p></article>'
         for o in USE_CASES if o["slug"] != u["slug"])
     hub = f"""
   <section class="qa" aria-labelledby="hub-title">

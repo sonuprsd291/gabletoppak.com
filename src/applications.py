@@ -140,7 +140,7 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
              'A branded paperboard format for sesame oil, with room for product information and '
              'usage guidance.',
              '/assets/img/cartons/sesamoir-sesame-oil-carton.webp',
-             'Sesamoir sesame oil gable top carton',
+             'Sesame oil in a printed gable top carton',
              '#a79ad8'),
             ('Sunflower oil',
              'A resealable cooking oil carton for an everyday kitchen product, with size and '
@@ -227,13 +227,13 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
              'Cartons for liquid detergent, dishwashing liquid, fabric conditioner and other '
              'household cleaners, matched to each formulation.',
              '/assets/img/cartons/liquid-soap-carton.webp',
-             'Blue liquid soap gable top carton',
+             'Dishwash liquid in a printed gable top carton',
              '#2a8ad6'),
             ('Personal hygiene',
              'Carton bottles for hand wash, body wash, shampoo and conditioner, with the closure '
              'and filling matched to the formulation.',
              '/assets/img/cartons/savora-shampoo-carton.webp',
-             'Savora shampoo gable top carton',
+             'Body soap in a printed gable top carton',
              '#b9ad97')],
   'steps_title': 'Build a formulation-specific packaging brief',
   'steps': [['Share the formulation requirements',
@@ -281,6 +281,17 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'secondary_url': '#faq-title',
   'secondary_label': 'Soap packaging questions'}]
 
+
+def wh(src, fallback=(700, 1540)):
+    """Real pixel size of a site image, so width/height match the file (no layout shift)."""
+    import os
+    try:
+        from PIL import Image
+        with Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site") + src) as im:
+            return im.size
+    except Exception:
+        return fallback
+
 EXTRAS = {
     "water_map": """
   <section class="band band--ink" id="plants" aria-labelledby="plants-title">
@@ -310,7 +321,7 @@ SIZE_DIM = {250: (500, 787), 300: (510, 933), 330: (510, 933), 500: (640, 1357),
 
 def render_application(a):
     range_html = "".join(
-        f'<article class="rcard" style="--c:{c}"><div class="rcard__img"><img src="{img}" alt="{alt}" loading="lazy" width="700" height="1540"></div>'
+        f'<article class="rcard" style="--c:{c}"><div class="rcard__img"><img src="{img}" alt="{alt}" loading="lazy" width="{wh(img)[0]}" height="{wh(img)[1]}"></div>'
         f"<h3>{t}</h3><p>{d}</p></article>"
         for t, d, img, alt, c in a["range"])
     steps_html = "".join(
@@ -342,7 +353,7 @@ def render_application(a):
   </div>
   <div class="ahero__stage">
     <canvas data-stage="spinner" data-cartons="{a['cartons']}" aria-hidden="true"></canvas>
-    <img class="ahero__fallback" src="{a['image']}" width="720" height="1540" alt="{a['name']} in a gable top carton" fetchpriority="high">
+    <img class="ahero__fallback" src="{a['image']}" width="{wh(a['image'])[0]}" height="{wh(a['image'])[1]}" alt="{a['name']} in a gable top carton" fetchpriority="high">
   </div>
 </section>
 
