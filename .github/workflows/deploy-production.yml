@@ -71,3 +71,6 @@ jobs:
             license.txt
             readme.html
             default.php
+            wp-content/.litespeed_conf.dat
+            wp-content/cache/**
+            wp-content/litespeed/**
