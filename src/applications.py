@@ -38,8 +38,14 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
              'Aqua Veda packaged drinking water carton',
              '#0e9fd8'),
             ('Alkaline water',
-             'An option for a branded alkaline water range. Use the confirmed specifications for '
-             'any mineral or pH information on your pack.',
+             'Purified water with minerals added to lift the pH above neutral, for gyms, spas, '
+             'resorts and premium retail.',
+             '/assets/img/cartons/spa-water-carton.webp',
+             'Alkaline water in a printed gable top carton',
+             '#5a8f86'),
+            ('Naturally alkaline water',
+             'Alkaline at the source, from the minerals it gathers underground. Nothing added, '
+             'nothing adjusted.',
              '/assets/img/cartons/klyn-naturally-alkaline-water-carton.webp',
              'Klyn naturally alkaline water carton',
              '#2c2433')],
@@ -54,7 +60,7 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
              'Agree the production site, order quantity and receiving arrangements. For a defined '
              'production brief, explore our <a href="/contract-manufacturing/">water contract '
              'manufacturing service</a>.']],
-  'sizes': [250, 330, 500, 750],
+  'sizes': [250, 330, 500, 600, 750],
   'extra': 'water_map',
   'stat': ('9.3 Mt',
            'India emits about 9.3 million tonnes of plastic pollution a year, around a fifth of '
@@ -67,17 +73,16 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'panels carry the print, while the inner and barrier layers hold and protect the water. '
            'It is not made entirely from paper.'],
           ['Which water types can I choose?',
-           'Our range includes natural mineral water, packaged drinking water and alkaline water. '
+           'Our range includes natural mineral water, packaged drinking water, alkaline water and naturally alkaline water. '
            'Your quote confirms the water specification and filling site for your size and order.'],
           ['Which sizes are shown on this page?',
-           'The water range here includes 250 ml, 330 ml, 500 ml and 750 ml carton bottles. Pick '
+           'Packaged drinking water comes in 250, 330, 500 and 750 ml, and natural mineral water in 250, 330, 500 and 600 ml. Pick '
            'the size by how the water will be served, then lock the water and pack combination '
            'before ordering.'],
           ['Can I sell or serve carton water under my own brand?',
            'Yes. Use our <a href="/white-labeling-services/">white label water service</a> for '
-           'branded hospitality or event supply, or explore <a '
-           'href="/private-label-water/">private label water manufacturing</a> for a brand you '
-           'plan to sell.'],
+           'branded hospitality or event supply, or <a href="/contract-manufacturing/">start your '
+           'own water brand</a> to sell.'],
           ['What information helps me choose the water packaging?',
            'Share the intended use, water type, preferred size, expected quantity, artwork status '
            'and delivery location. For an event, include the serving date; for recurring supply, '
@@ -94,18 +99,15 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'First delivery typically takes 3 to 5 weeks from artwork approval, depending on the '
            'order and delivery plan. Allow separate time for the design and product brief, and '
            'confirm the schedule with the team.'],
-          ['Is your water BIS certified and FSSAI licensed?',
-           'Yes. Packaged drinking water is made to IS 14543 and natural mineral water to IS '
-           '13428, the BIS standards for each, and both are filled at FSSAI-licensed plants.'],
           ['Where can I buy carton water to drink?',
            'This page is for businesses that want carton water under their own name. To drink it '
            'yourself, try <a href="https://kevalaniru.com/">Kevala Niru</a>, our own premium '
            'drinking water brand.']],
   'product_desc': 'Resealable paperboard gable top carton bottles for natural mineral, packaged '
                   'drinking and alkaline water, printed under your own brand. Water sizes shown '
-                  'are 250 ml, 330 ml, 500 ml and 750 ml.'},
+                  'are 250 ml, 330 ml, 500 ml, 600 ml and 750 ml.'},
  {'slug': '/edible-oil-in-gabletop-pak/',
-  'title': 'Edible Oil Carton Packaging, Up to 1 Litre | Gable Top Pak',
+  'title': 'Edible Oil Carton Packaging, 250 ml to 1 Litre | Gable Top Pak',
   'desc': 'Edible oil carton packaging in resealable paperboard packs up to 1 litre. Bring your '
           'oil, pour and artwork; we match the carton to all three.',
   'name': 'Edible oil',
@@ -161,8 +163,8 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
             ['Approve the pack and order',
              'Check the artwork and product information, then confirm the production quantity, '
              'co-packing scope and delivery plan.']],
-  'sizes': [300, 500, 750, 1000],
-  'extra': 'facility_oil',
+  'sizes': [250, 500, 1000],
+  'extra': '',
   'stat': ('80%',
            'How far plastic pollution could fall by 2040, if countries and companies make deep '
            'policy and market shifts.',
@@ -182,11 +184,8 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'protect the contents. A resealable spout supports closing the pack between uses. '
            'Actual shelf life still depends on the oil, process and storage conditions.'],
           ['What sizes are available for edible oil cartons?',
-           'The existing oil range lists 300 ml, 500 ml, 750 ml and 1000 ml carton bottles. We '
+           'Edible oil cartons come in 250 ml, 500 ml and 1 litre. We '
            'confirm the size, closure and production plan for your product.'],
-          ['Where do you offer edible oil co-packing?',
-           'Our packaging unit in Haryana has automatic gable top filling and folding machines. '
-           'Tell us about your oil and we propose the filling arrangement.'],
           ['Can we use our own oil brand and artwork?',
            'Yes. Send the logo, design brief and product information, with the intended size and '
            'quantity. Check the carton proof and agree any co-packing requirements before '
@@ -195,7 +194,7 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'The oil and filling requirements, carton size, quantity, artwork and delivery location '
            'affect the proposal. Tell us whether you need packaging only or full co-packing.']],
   'product_desc': 'Opaque, resealable paperboard gable top carton packaging for edible oils, with '
-                  'four printable panels. Available in 300 ml, 500 ml, 750 ml and 1 litre, matched '
+                  'four printable panels. Available in 250 ml, 500 ml and 1 litre, matched '
                   'to your product and filling.',
   'secondary_url': '#faq-title',
   'secondary_label': 'Oil packaging questions'},
@@ -246,8 +245,8 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
             ['Agree print and co-packing scope',
              'Send the brand design and confirmed product directions. Clarify packaging-only or '
              'co-packing requirements, quantity and delivery location.']],
-  'sizes': [300, 500, 750, 1000],
-  'extra': 'facility_soap',
+  'sizes': [250, 500, 1000],
+  'extra': '',
   'stat': ('9.3 Mt',
            'India emits about 9.3 million tonnes of plastic pollution a year, around a fifth of '
            'the global total.',
@@ -263,12 +262,8 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'product, filling and storage requirements, and we specify the right barrier and '
            'closure.'],
           ['Which liquid soap carton sizes are listed?',
-           'This page lists 300 ml, 500 ml, 750 ml and 1000 ml carton bottle sizes. We check the '
+           'Liquid soap cartons come in 250 ml, 500 ml and 1 litre. We check the '
            'chosen pack against your product and filling equipment.'],
-          ['Do you offer liquid soap co-packing?',
-           'We offer personal-care and household-care co-packing in Haryana. Send your product '
-           'brief so the team can confirm the available filling arrangement, production scope and '
-           'quantity.'],
           ['Can we print our own soap or care brand on the carton?',
            'Yes. Provide the logo, artwork and confirmed product directions. Plan enough space for '
            'product information and check the final proof before printing.'],
@@ -281,7 +276,7 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'quantity, artwork status and delivery location. State whether you need packaging only '
            'or co-packing as well.']],
   'product_desc': 'Printed paperboard gable top carton bottle packaging for selected personal-care '
-                  'and household liquids. Available in 300 ml, 500 ml, 750 ml and 1 litre, with '
+                  'and household liquids. Available in 250 ml, 500 ml and 1 litre, with '
                   'barrier and closure matched to the formulation.',
   'secondary_url': '#faq-title',
   'secondary_label': 'Soap packaging questions'}]
@@ -309,8 +304,8 @@ EXTRAS = {
     "": "",
 }
 
-SIZE_IMG = {250: "carton-250ml", 300: "carton-330ml", 330: "carton-330ml", 500: "carton-500ml", 750: "carton-750ml", 1000: "carton-1000ml"}
-SIZE_DIM = {250: (500, 787), 300: (510, 933), 330: (510, 933), 500: (640, 1357), 750: (523, 1320), 1000: (650, 1663)}
+SIZE_IMG = {250: "carton-250ml", 300: "carton-330ml", 330: "carton-330ml", 500: "carton-500ml", 600: "carton-600ml", 750: "carton-750ml", 1000: "carton-1000ml"}
+SIZE_DIM = {250: (500, 787), 300: (510, 933), 330: (510, 933), 500: (640, 1357), 600: (596, 1357), 750: (523, 1320), 1000: (650, 1663)}
 
 
 def render_application(a):
@@ -322,7 +317,7 @@ def render_application(a):
         f'<li><span class="mono">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>'
         for i, (t, d) in enumerate(a["steps"]))
     sizes_html = "".join(
-        f'<figure><img src="/assets/img/sizes/{SIZE_IMG[s]}.webp" alt="{s} ml gable top carton" loading="lazy" width="{SIZE_DIM[s][0]}" height="{SIZE_DIM[s][1]}"><figcaption class="mono">{s} ml</figcaption></figure>'
+        f'<figure data-ml="{s}"><img src="/assets/img/sizes/{SIZE_IMG[s]}.webp" alt="{s} ml gable top carton" loading="lazy" width="{SIZE_DIM[s][0]}" height="{SIZE_DIM[s][1]}"><figcaption class="mono">{s} ml</figcaption></figure>'
         for s in a["sizes"])
     stat_html = ""
     if a.get("stat"):

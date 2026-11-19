@@ -760,7 +760,7 @@ async function initConfigurator(root) {
     size: qs.get('size') || '500',
     logo: null,
   };
-  const SCALE = { 250: 0.7, 300: 0.74, 330: 0.76, 500: 0.84, 750: 0.93, 1000: 1 };
+  const SCALE = { 250: 0.7, 300: 0.74, 330: 0.76, 500: 0.84, 600: 0.88, 750: 0.93, 1000: 1 };
   const paint = () => {
     ctx.save(); drawFace(ctx, state, false); ctx.restore();
     ctx.save(); ctx.translate(ART, 0); ctx.beginPath(); ctx.rect(0, 0, ART, ART * 2); ctx.clip(); drawFace(ctx, state, true); ctx.restore();

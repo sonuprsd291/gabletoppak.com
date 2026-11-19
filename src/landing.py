@@ -205,32 +205,6 @@ USE_CASES = [
         "closing": "Hand out water. <em>Hand out your brand.</em>",
         "faq": [['Can sponsors share the event water carton artwork?', 'Yes. Agree the sponsor identities and printable panel allocations in the brief. The final design must also leave room for required product information, and each stakeholder should approve it before printing.'], ['Can we order water for a marathon or sports event?', 'Share the route or venue, participant estimate, serving points and deadline. We agree the pack size and handout method with the organiser so the cartons fit the event plan.'], ['Are QR scan reports included with the cartons?', 'Printing a QR code does not automatically provide reporting. Use a destination or tracking service you manage, and agree the measurement setup before including scan reporting in a sponsor proposal.'], ['Is branded event water always free to the recipient?', 'No. It can be supplied for guest service, sale or sponsored handouts. In a <a href="/free-water-campaign/">free water advertising campaign</a>, the advertiser or sponsor funds the agreed costs and the recipient receives the water free.'], ['How much lead time does event water need?', 'First delivery typically takes 3 to 5 weeks from artwork approval. Allow additional time to collect sponsor approvals, and confirm the required delivery date with the team before committing to the event.'], ['What should we include in an event water enquiry?', 'Send the date, venue, estimated audience, carton size, quantity and delivery points. Add sponsor artwork requirements and the name of the person who can approve the final design.']],
     },
-    {
-        "slug": "/private-label-water/", "key": "water brands", "nav": "Private label water",
-        "title": "Private Label Water Manufacturer in India | Gable Top Pak",
-        "desc": 'Private label water manufacturer for branded paper carton bottles. Plan your water type, artwork, filling and delivery with Gable Top Pak. Get a quote.',
-        "name": "Private label water", "crumb": "Private label water", "word": "Private",
-        "flood": "#0e7490", "flood2": "#0b5c72",
-        "kicker": "Use case / Your own water brand", "h1": "Private label water manufacturer in India",
-        "lede": 'Launch your own water brand in printed paper carton bottles. Choose the water type, pack size and route to market while we coordinate sourcing, printing, filling and delivery.',
-        "answer_q": 'What does a private label water manufacturer handle?',
-        "answer": 'A private label water manufacturer produces water for sale under your own brand. Gable Top Pak coordinates water sourcing, printed paperboard carton bottles, filling, quality checks and delivery. You decide the brand identity, target customer and sales channel. Start with the intended market, water type, carton size and launch volume so the team can prepare a production proposal without you setting up a filling plant.',
-        "range_title": "Choose the water for your brand",
-        "range": [
-            card("Natural mineral water", "From the foothills of the Himalayas, for a premium positioning with nothing added to enhance the taste.", MINERAL),
-            card("Packaged drinking water", "Purified through multiple filtration and mineralisation stages, for everyday and volume brands.", DRINKING),
-            card("Alkaline water", "Water with essential nutrients, for brands with a wellness positioning.", ALKALINE),
-        ],
-        "steps_title": "How to launch your own water brand",
-        "steps": [
-            ("Define the brand", "Choose your water type, carton size and target customers. Our team advises on what fits your market."),
-            ("Design the carton", "Send your logo and guidelines, or work with our designers. You get four sides of print space and limitless colour options."),
-            ("Launch to market", "We handle sourcing, licences, filling, quality control and delivery, so you can focus on selling."),
-        ],
-        "sizes": [330, 500, 750],
-        "closing": "Launch the water brand <em>nobody can ignore.</em>",
-        "faq": [['What does a private label water manufacturer provide?', 'Gable Top Pak coordinates water sourcing, custom-printed paperboard cartons, filling, quality checks and delivery for water sold under your brand. You develop the brand, sales channels and customer relationships.'], ['How is private label water different from white label water?', 'Both involve water supplied under your brand. The terms can overlap; a private label brief often focuses on developing a retail range, while white label orders also include branded water for hospitality and events. Your proposal sets out the exact water, packaging and production plan.'], ['Can we start a water brand without owning a filling plant?', 'Yes. Gable Top Pak fills it at our plants, so you never need a filling line of your own. Share your market, water type and expected volume, and we recommend a practical starting order.'], ['Which water types and carton sizes can we choose?', 'Our existing range includes natural mineral, packaged drinking and alkaline water. This page shows 250 ml, 330 ml, 500 ml and 750 ml cartons. Your quote confirms the water and size combination for your order.'], ['What determines the minimum order and price?', 'The chosen water, carton size, total quantity, number of artworks and delivery plan affect the proposal. Your quote states the minimum per design and full commercial terms for your range.'], ['Can we use our own specifications and artwork?', 'Yes. Send your requirements and artwork, and we check them before production. Finalise the available water specifications, product information, carton format and production responsibilities with the team before approving the pack.'], ['How long does it take to receive the first order?', 'First delivery typically takes 3 to 5 weeks from artwork approval. Brand development, specifications and artwork come before that, so build them into your launch schedule.']],
-    },
 ]
 
 # Cities with new URLs. Delhi, Kerala and Bengaluru keep their existing article URLs: see gtp-blog inc/city-posts.php.
@@ -417,7 +391,7 @@ CITIES = [{'city': 'Goa',
          'Each water type is filled at its own plant, and your quote names the site for your '
          'order. For a new brand, plan the first order around the outlets or channels that will '
          'actually receive it.',
-  'uses': ['private', 'corporate', 'hotels'],
+  'uses': ['restaurants', 'corporate', 'hotels'],
   'faq': [['Is packaged drinking water produced in Coimbatore?',
            'Coimbatore is listed in our existing packaged drinking water production information. '
            'The team will confirm the plant and water option for your specific order.'],
@@ -689,7 +663,7 @@ CITIES = [{'city': 'Goa',
          'will receive it. For a multi-city event programme, list the addresses, dates and '
          'quantities separately. Include the actual city in the enquiry so the proposal can cover '
          'the intended delivery plan across Gujarat.',
-  'uses': ['private', 'weddings', 'corporate'],
+  'uses': ['hotels', 'weddings', 'corporate'],
   'faq': [['Can I launch a private label water brand in Gujarat?',
            'Yes. Share the water type, carton bottle size, intended sales channels and first-order '
            'volume. We handle production and delivery, so you never set up a filling plant.'],
@@ -744,7 +718,7 @@ CITIES = [{'city': 'Goa',
          'how much stock can be stored. Share the first required date and any receiving '
          'restrictions. Carton collection varies between hill towns, so check what your local '
          'service accepts.',
-  'uses': ['hotels', 'cafes', 'private'],
+  'uses': ['hotels', 'cafes', 'restaurants'],
   'faq': [['Can hotels and homestays in Himachal Pradesh enquire?',
            'Yes. Share the property location, expected quantity and preferred carton bottle size. '
            'We check production and delivery for your address and confirm both in the quote.'],
@@ -760,8 +734,7 @@ CITIES = [{'city': 'Goa',
            'guests collection instructions.'],
           ['Where is water for Himachal Pradesh filled, and which sizes can I order?',
            'Natural mineral water for Himachal Pradesh is filled at our Panchkula plant at the '
-           'foot of the Shivalik hills, the gateway to Himachal. A plant in Himachal Pradesh '
-           'itself is coming soon. Choose natural mineral, packaged drinking or alkaline water in '
+           'foot of the Shivalik hills, the gateway to Himachal. Choose natural mineral, packaged drinking or alkaline water in '
            '330 ml, 500 ml or 750 ml carton bottles; your quote names the plant for your order.'],
           ['What affects the price and production quantity?',
            'Five things set the price: water type, carton size, quantity, number of designs and '
@@ -784,8 +757,7 @@ CITIES = [{'city': 'Goa',
              'Lock the water, quantity and delivery plan with us before you tie the launch to an '
              'opening or peak season.']],
   'plant': 'Natural mineral water for Himachal Pradesh is filled at our Panchkula plant at the '
-           'foot of the Shivalik hills, the gateway to Himachal. A plant in Himachal Pradesh '
-           'itself is coming soon.'}]
+           'foot of the Shivalik hills, the gateway to Himachal.'}]
 
 USE_LINK = {u["slug"].strip("/").split("-")[0]: u for u in USE_CASES}
 # Delhi, Kerala and Bengaluru stay at their article URLs.
@@ -831,7 +803,7 @@ def use_case_entry(u):
     sku = {"/wedding-water/": "wedding", "/hotel-water/": "hotel", "/restaurant-water/": "restaurant", "/cafe-water/": "cafe", "/corporate-water/": "corporate", "/events-water/": "run", "/private-label-water/": "mira"}[u["slug"]]
     file = {"mira": "private-label"}.get(sku, sku)
     wl = WL.get(u["slug"], {})
-    return dict(u, faq=u["faq"] + [CERT_FAQ], ink="#ffffff", cartons=f"{sku},nice,klyn", kicker=wl.get("eyebrow", u["kicker"]), image=f"{IMG}{file}-water-carton.webp", stat=STAT, extra="", extra_html=extra)
+    return dict(u, faq=u["faq"], ink="#ffffff", cartons=f"{sku},nice,klyn", kicker=wl.get("eyebrow", u["kicker"]), image=f"{IMG}{file}-water-carton.webp", stat=STAT, extra="", extra_html=extra)
 
 
 CERT_FAQ = ["Is your water BIS certified and FSSAI licensed?",
@@ -879,7 +851,7 @@ def city_entry(c):
         "steps": c["steps"],
         "sizes": [330, 500, 750], "stat": None, "extra": "", "extra_html": extra,
         "closing": f"Put your brand <em>on the water in {name}.</em>",
-        "faq": c["faq"] + [CERT_FAQ], "is_city": True,
+        "faq": c["faq"], "is_city": True,
     }
 
 

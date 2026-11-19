@@ -34,8 +34,7 @@
       "/hotel-water/",
       "/restaurant-water/",
       "/cafe-water/",
-      "/corporate-water/",
-      "/private-label-water/"
+      "/corporate-water/"
     ],
     "schema": [
       "Service",
@@ -68,8 +67,7 @@
     "min_words": 500,
     "links_to": [
       "/get-a-quote/",
-      "/contract-manufacturing/",
-      "/private-label-water/"
+      "/contract-manufacturing/"
     ]
   },
   "/edible-oil-in-gabletop-pak/": {
@@ -319,24 +317,6 @@
       "/white-labeling-services/": [
         "white label",
         "private label"
-      ]
-    },
-    "schema": [
-      "Service",
-      "FAQPage",
-      "BreadcrumbList"
-    ],
-    "min_words": 500
-  },
-  "/private-label-water/": {
-    "primary": "private label water manufacturer",
-    "secondary": [
-      "create your own water brand",
-      "oem water"
-    ],
-    "anchor": {
-      "/white-labeling-services/": [
-        "white label"
       ]
     },
     "schema": [
@@ -618,8 +598,7 @@
     ],
     "links_to": [
       "/get-a-quote/",
-      "/white-labeling-services/",
-      "/private-label-water/"
+      "/white-labeling-services/"
     ],
     "schema": [
       "Service",
