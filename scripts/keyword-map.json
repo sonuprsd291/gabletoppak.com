@@ -72,31 +72,6 @@
       "/private-label-water/"
     ]
   },
-  "/dairy-in-gabletop-pak/": {
-    "primary": "milk carton packaging",
-    "secondary": [
-      "gable top milk carton",
-      "dairy packaging",
-      "milk carton manufacturer",
-      "fresh dairy packaging",
-      "milk carton bottles"
-    ],
-    "anchor": {
-      "/white-labeling-services/": [
-        "white label",
-        "private label"
-      ]
-    },
-    "schema": [
-      "Product",
-      "FAQPage",
-      "BreadcrumbList"
-    ],
-    "min_words": 400,
-    "links_to": [
-      "/get-a-quote/"
-    ]
-  },
   "/edible-oil-in-gabletop-pak/": {
     "primary": "edible oil carton packaging",
     "secondary": [
@@ -212,7 +187,6 @@
     "links_to": [
       "/white-labeling-services/",
       "/water-in-gabletop-pak/",
-      "/dairy-in-gabletop-pak/",
       "/edible-oil-in-gabletop-pak/",
       "/liquid-soap-packaging-solutions/",
       "/other-possibilities/",

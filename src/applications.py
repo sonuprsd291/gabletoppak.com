@@ -96,100 +96,14 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'confirm the schedule with the team.'],
           ['Is your water BIS certified and FSSAI licensed?',
            'Yes. Packaged drinking water is made to IS 14543 and natural mineral water to IS '
-           '13428, the BIS standards for each, and both are filled at FSSAI-licensed plants.']],
+           '13428, the BIS standards for each, and both are filled at FSSAI-licensed plants.'],
+          ['Where can I buy carton water to drink?',
+           'This page is for businesses that want carton water under their own name. To drink it '
+           'yourself, try <a href="https://kevalaniru.com/">Kevala Niru</a>, our own premium '
+           'drinking water brand.']],
   'product_desc': 'Resealable paperboard gable top carton bottles for natural mineral, packaged '
                   'drinking and alkaline water, printed under your own brand. Water sizes shown '
                   'are 250 ml, 330 ml, 500 ml and 750 ml.'},
- {'slug': '/dairy-in-gabletop-pak/',
-  'title': 'Milk Carton Packaging for Dairy, 300 ml to 1 L | Gable Top Pak',
-  'desc': 'Milk carton packaging for refrigerated dairy in 300 ml to 1 litre sizes. Bring your '
-          'product, cold chain and artwork; we match the carton to all three.',
-  'name': 'Dairy',
-  'crumb': 'Dairy in Gable Top Pak',
-  'flood': '#1b62e4',
-  'flood2': '#124bbb',
-  'ink': '#ffffff',
-  'cartons': 'milk,morning,orange',
-  'kicker': 'Application 02 / Dairy',
-  'h1': 'Milk carton packaging for dairy',
-  'word': 'Dairy',
-  'lede': 'Milk carton packaging for fresh milk, cream, flavoured milk and yogurt drinks. Choose '
-          'printed, resealable gable top carton bottles for a dairy range that stays refrigerated '
-          'from filling to serving.',
-  'answer_q': 'How does milk carton packaging fit a fresh dairy range?',
-  'answer': 'Gable top milk carton packaging is a non-aseptic format for fresh dairy distributed '
-            'through a cold chain. Our dairy specification is up to 14 days below 4°C; the actual '
-            'shelf life depends on the product, processing, filling and storage conditions. Share '
-            'your formulation and process, and we match the carton bottle, closure and filling to '
-            'the dairy product you want to launch.',
-  'image': '/assets/img/cartons/milk-gable-top-carton.webp',
-  'range_title': 'Milk carton packaging for fresh dairy products',
-  'range': [('Milk',
-             'A resealable gable top milk carton for fresh milk distributed and stored under '
-             'refrigeration. We check the pack against your filling process and cold chain.',
-             '/assets/img/cartons/milk-gable-top-carton.webp',
-             'Milk in a blue gable top carton',
-             '#1b62e4'),
-            ('Whipped cream',
-             'A carton for cream, matched to its formulation, pour and filling process.',
-             '/assets/img/cartons/whipped-cream-carton.webp',
-             'Whipped cream in a gable top carton',
-             '#ffffff'),
-            ('Flavoured dairy',
-             'Cartons for flavoured milk, buttermilk, yogurt drinks and coffee creamers. Each '
-             'formulation is checked on its own.',
-             '/assets/img/cartons/milk-carton-illustrated.webp',
-             'Illustrated milk gable top carton',
-             '#ffffff')],
-  'steps_title': 'Plan your dairy packaging before the print run',
-  'steps': [['Share the product and process',
-             'Send the dairy formulation, processing and filling method, intended shelf life and '
-             'storage requirements.'],
-            ['Match the carton and closure',
-             'We match size, barrier and pour to your filling equipment. We confirm product '
-             'compatibility before you approve the pack.'],
-            ['Approve the printed design',
-             'Allow space for your brand and confirmed product and storage information. Agree the '
-             'artwork, order quantity and delivery plan with our team.']],
-  'sizes': [300, 500, 750, 1000],
-  'extra': '',
-  'stat': ('80%',
-           'How far plastic pollution could fall by 2040, if countries and companies make deep '
-           'policy and market shifts.',
-           'UNEP, Turning off the Tap, 2023',
-           'https://www.unep.org/en/news-and-stories/press-release/un-roadmap-outlines-solutions-cut-global-plastic-pollution'),
-  'closing': 'Fresh dairy. A clear identity. <em>A pack that fits.</em>',
-  'faq': [['What does non-aseptic milk carton packaging mean?',
-           'It is a carton format intended for fresh products that remain refrigerated, rather '
-           'than a pack that by itself provides long-life ambient storage. We look at the product, '
-           'process and cold chain together.'],
-          ['Which dairy products can go in gable top cartons?',
-           'Our range includes fresh milk, cream, flavoured milk, buttermilk, yogurt drinks and '
-           'coffee creamers. Share the formulation and filling requirements, and we confirm the '
-           'fit.'],
-          ['What milk carton sizes are listed?',
-           'This page lists 300 ml, 500 ml, 750 ml and 1000 ml sizes. We match the carton and '
-           'closure to your fill volume and equipment.'],
-          ['What refrigerated shelf life should we plan for?',
-           'Our dairy specification is up to 14 days below 4°C. This is not a guarantee for every '
-           'recipe or process: confirm and validate the actual shelf life for your product, '
-           'filling conditions and cold chain.'],
-          ['Can this carton replace an aseptic long-life milk pack?',
-           'Do not assume a direct replacement. The dairy format described here is non-aseptic and '
-           'intended for refrigerated distribution. Choose it based on your processing method and '
-           'storage.'],
-          ['Can we print our dairy brand on the carton?',
-           'Yes. The panels provide space for your logo, design and confirmed product information. '
-           'Supply your artwork or design brief, and check the proof before approving printing.'],
-          ['What should a dairy packaging enquiry include?',
-           'Send the product, formulation, processing and filling method, fill volume, order '
-           'quantity and delivery location. Include the intended shelf life, cold-chain conditions '
-           'and artwork status.']],
-  'product_desc': 'Non-aseptic milk carton packaging for fresh refrigerated dairy, with resealable '
-                  'closures and printed paperboard panels. Sizes shown are 300 ml, 500 ml, 750 ml '
-                  'and 1 litre; actual shelf life depends on the product and cold chain.',
-  'secondary_url': '#faq-title',
-  'secondary_label': 'Dairy packaging questions'},
  {'slug': '/edible-oil-in-gabletop-pak/',
   'title': 'Edible Oil Carton Packaging, Up to 1 Litre | Gable Top Pak',
   'desc': 'Edible oil carton packaging in resealable paperboard packs up to 1 litre. Bring your '

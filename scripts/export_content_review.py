@@ -50,7 +50,7 @@ def main():
     sustainability_only = '--sustainability' in sys.argv
     enquiries_only = '--enquiries' in sys.argv
     enquiry_urls = ['/faq/', '/contact/', '/get-a-quote/']
-    packaging_urls = ['/water-in-gabletop-pak/', '/dairy-in-gabletop-pak/',
+    packaging_urls = ['/water-in-gabletop-pak/', 
                       '/edible-oil-in-gabletop-pak/', '/liquid-soap-packaging-solutions/',
                       '/other-possibilities/']
     white_label_urls = {'/white-labeling-services/', '/wedding-water/', '/hotel-water/',

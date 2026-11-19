@@ -339,12 +339,7 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                           ['Does carton water also suit takeaway service?',
                            'A resealable cap makes the format suitable to consider for takeaway. '
                            'Share the size and expected volume, and we size the order to your '
-                           'storage and serving needs.'],
-                          ['Can you help with packaging for a dairy-based cafe drink?',
-                           'Gable top cartons are also used for refrigerated dairy drinks. See <a '
-                           'href="/dairy-in-gabletop-pak/">milk carton packaging</a> and send us '
-                           'the formulation, filling and cold-chain needs; dairy drinks are '
-                           'planned separately.']],
+                           'storage and serving needs.']],
                   'title': 'Branded Water Bottles for Cafes | Gable Top Pak',
                   'desc': 'Branded water bottles for cafes in printed paper carton bottles. Add '
                           'your logo and menu QR for counter and takeaway service. Request a '
