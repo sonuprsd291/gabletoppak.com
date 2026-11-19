@@ -14,6 +14,10 @@ window.GTP_GTM_ID = 'GTM-KS28DNCW';
 // container. If a GA4 tag is ever added in GTM, clear this value or every page view counts twice.
 window.GTP_GA4_ID = 'G-P3CSDM50G8';
 
+// New GA4 property "GTP Website" (owner, 19 Nov 2026). Gets the same events as the property above while both run;
+// set to '' to stop sending to it, or move it into GTP_GA4_ID and clear this to use only the new one.
+window.GTP_GA4_ID_2 = 'G-4JQJX8GDVL';
+
 // Google Ads account. Added to the same Google tag as GA4, so every site event (page views, clicks, form steps, leads)
 // also reaches Google Ads for audiences and reporting. Lead and contact CONVERSIONS are counted by the GTM tags only.
 window.GTP_ADS_ID = 'AW-17526658395';
@@ -41,6 +45,7 @@ window.GTP_ADS_ID = 'AW-17526658395';
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', window.GTP_GA4_ID);
+    if (window.GTP_GA4_ID_2) window.gtag('config', window.GTP_GA4_ID_2);
     load('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.GTP_GA4_ID));
   }
   if (live && window.GTP_ADS_ID && window.gtag) window.gtag('config', window.GTP_ADS_ID, { allow_enhanced_conversions: true });
