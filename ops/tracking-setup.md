@@ -10,7 +10,7 @@ Accepted     -> /thank-you/ -> generate_lead + hashed email/phone -> GA4 (direct
 Not accepted -> lead_fallback, visitor offered email / WhatsApp
 ```
 
-GA4 (`G-P3CSDM50G8`, the existing property, and `G-4JQJX8GDVL`, the new "GTP Website" property) and Google Ads (`AW-17526658395`) share one Google tag loaded by `config.js`, so every event from `main.js` reaches both. GA4 is deliberately not in GTM: a GA4 tag there would count everything twice. GTM carries the Meta Pixel and the Google Ads conversion tags.
+GA4 (`G-P3CSDM50G8`, the existing property, and `G-4JQJX8GDVL`, the new "GTP Website" property) and Google Ads (`AW-18567071674`) share one Google tag loaded by `config.js`, so every event from `main.js` reaches both. GA4 is deliberately not in GTM: a GA4 tag there would count everything twice. GTM carries the Meta Pixel and the Google Ads conversion tags.
 
 ## Where each event goes
 
@@ -61,7 +61,7 @@ The container file is generated: edit `ops/build_gtm.py`, run `python3 ops/build
 | Tag | Fires on | Notes |
 | --- | --- | --- |
 | Conversion Linker | All pages | Keeps the gclid for Google Ads |
-| Google Ads - Lead conversion | `generate_lead` | ID `17526658395`, label `nyLpCI3r9pIbENuqrqVB`, order ID = `event_id`, enhanced conversions from the hashed email and phone |
+| Google Ads - Lead conversion | `generate_lead` | ID `18567071674`, label from the lead conversion action, order ID = `event_id`, enhanced conversions from the hashed email and phone |
 | Google Ads - Contact click | WhatsApp / phone / email click | **Paused.** Needs a label (step 3) |
 | Meta Pixel - Base | All pages | Pixel `1429037038141018`, PageView |
 | Meta Pixel - Lead | `generate_lead` | Advanced matching (hashed em/ph/fn/ln) and `eventID` = `event_id`, deduplicated with the CRM's Conversions API |
