@@ -453,19 +453,42 @@
   /* ---------- Click + configurator events for GTM (WhatsApp, phone, email, mock-up) ---------- */
   function initTrackingEvents() {
     // Every event goes to GTM (dataLayer) and to GA4, which is loaded directly rather than through GTM.
-    const track = (event, params) => {
+    // user_data holds only SHA-256 hashes (never raw email or phone). GA4 takes it through gtag('set'), GTM reads it from the dataLayer.
+    const track = (event, params = {}) => {
       (window.dataLayer = window.dataLayer || []).push(Object.assign({ event }, params));
-      if (window.gtag) window.gtag('event', event, params);
+      if (window.gtag) {
+        const p = Object.assign({}, params), u = p.user_data;
+        delete p.user_data;
+        if (u) window.gtag('set', 'user_data', { sha256_email_address: u.sha256_email_address, sha256_phone_number: u.sha256_phone_number });
+        window.gtag('event', event, p);
+      }
     };
     window.GTP.track = track;
+    const evId = p => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     d.addEventListener('click', e => {
       const a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
-      const h = a.getAttribute('href');
-      if (/wa\.me|api\.whatsapp\.com/.test(h)) track('whatsapp_click', { link_url: h, page: location.pathname });
-      else if (/^tel:/.test(h)) track('phone_click', { link_url: h, page: location.pathname });
-      else if (/^mailto:/.test(h)) track('email_click', { link_url: h, page: location.pathname });
-      if (a.dataset.cta) track('cta_click', { cta: a.dataset.cta, link_url: h, page: location.pathname });
+      const h = a.getAttribute('href'), page = location.pathname;
+      if (/wa\.me|api\.whatsapp\.com/.test(h)) track('whatsapp_click', { link_url: h, page, event_id: evId('wa') });
+      else if (/^tel:/.test(h)) track('phone_click', { link_url: h, page, event_id: evId('tel') });
+      else if (/^mailto:/.test(h)) track('email_click', { link_url: h, page, event_id: evId('mail') });
+      else if (/^https?:\/\//.test(h) && a.hostname && a.hostname.replace(/^www\./, '') !== location.hostname.replace(/^www\./, '') && !/gabletoppak\.com$/.test(a.hostname))
+        track('outbound_click', { link_url: h, link_domain: a.hostname.replace(/^www\./, ''), page });
+      if (a.dataset.cta) track('cta_click', { cta: a.dataset.cta, link_url: h, page });
+    });
+    // FAQ answers opened (toggle does not bubble, so listen in the capture phase)
+    d.addEventListener('toggle', e => {
+      const t = e.target;
+      if (t.matches && t.matches('details.faq__item') && t.open && !t.dataset.seen) {
+        t.dataset.seen = '1';
+        const q = t.querySelector('summary');
+        track('faq_open', { faq_question: q ? q.textContent.trim().slice(0, 100) : '', page: location.pathname });
+      }
+    }, true);
+    // Plant map filter
+    d.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('.wmap__tabs button');
+      if (b) track('map_filter', { filter: b.dataset.kind, page: location.pathname });
     });
     // The lead counts only here, after the server accepted it. Same event_id as the CRM's Conversions API event, so Meta
     // counts it once. Removed once sent, so a refresh or a return visit does not count again.
@@ -483,6 +506,26 @@
     }
   }
 
+  /* ---------- First-party data: SHA-256 of normalised email and phone ----------
+     Google wants the phone in E.164 (+919311105047), Meta wants digits with country code (919311105047).
+     Indian 10-digit numbers get +91. Returns null where hashing is unavailable (non-HTTPS). */
+  async function hashUser(data) {
+    try {
+      if (!window.crypto || !crypto.subtle) return null;
+      const sha = async v => v ? Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))).map(b => b.toString(16).padStart(2, '0')).join('') : undefined;
+      const email = String(data.email || '').trim().toLowerCase();
+      let ph = String(data.phone || '').replace(/[^\d+]/g, '');
+      if (ph.startsWith('+')) ph = ph.slice(1);
+      else if (/^0\d{10}$/.test(ph)) ph = '91' + ph.slice(1);
+      else if (/^\d{10}$/.test(ph)) ph = '91' + ph;
+      const names = String(data.name || '').trim().toLowerCase().split(/\s+/);
+      const [e, g, m, fn, ln] = await Promise.all([sha(email), sha(ph ? '+' + ph : ''), sha(ph), sha(names[0]), sha(names.length > 1 ? names[names.length - 1] : '')]);
+      const meta = {};
+      if (e) meta.em = e; if (m) meta.ph = m; if (fn) meta.fn = fn; if (ln) meta.ln = ln;
+      return { sha256_email_address: e, sha256_phone_number: g, meta };
+    } catch (err) { return null; }
+  }
+
   /* ---------- Lead form ----------
      Set window.GTP_LEAD_ENDPOINT (see /assets/js/config.js) to POST leads as JSON to your CRM or form service.
      With no endpoint set, the form falls back to a pre-filled email / WhatsApp message so no enquiry is lost. */
@@ -497,7 +540,14 @@
       if (qs.get('brand') && form.elements.brand) form.elements.brand.value = qs.get('brand');
       if (qs.get('service') === 'campaign') { const r = form.querySelector('[name=service][value^="Free water"]'); if (r) r.checked = true; }
 
+      const formId = form.dataset.gf || 'quote';
+      const ev = (name, p) => window.GTP.track && window.GTP.track(name, Object.assign({ form_id: formId, page: location.pathname }, p));
+      let started = false;
+      const start = () => { if (!started) { started = true; ev('form_start'); } };
+      form.addEventListener('focusin', start);
+      form.addEventListener('change', start);
       const show = i => {
+        if (i > cur) ev('form_step', { step: i + 1 });
         cur = i;
         steps.forEach((s, n) => s.classList.toggle('is-on', n === i));
         bar.style.width = ((i + 1) / steps.length) * 100 + '%';
@@ -543,6 +593,8 @@
         if (T) Object.assign(data, T.get(), { event_id: T.eventId() });
         else data.event_id = 'lead_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
         data.form_name = 'Quote form: ' + location.pathname;
+        // First-party data for Google enhanced conversions and Meta advanced matching: hashed in the browser, raw values never leave the form this way.
+        const user = await hashUser(data);
 
         const text = [
           'New enquiry from gabletoppak.com', '',
@@ -554,13 +606,14 @@
           done.hidden = false;
           const fb = $('[data-done-fallback]', done);
           if (!sent) {
+            ev('lead_fallback');
             $('.lead__doneh', done).textContent = 'One last tap.';
             $('[data-done-msg]', done).textContent = 'Choose how to send your enquiry. It opens pre-filled, so all you do is press send.';
             $('[data-mailto]', fb).href = `mailto:sales@gabletoppak.com?subject=${encodeURIComponent('Quote request: ' + (data.brand || data.company || data.name))}&body=${encodeURIComponent(text)}`;
             $('[data-whatsapp]', fb).href = `https://wa.me/919311105047?text=${encodeURIComponent(text)}`;
             fb.hidden = false;
           } else {
-            const lead = { event_id: data.event_id, lead_product: data.product, lead_service: data.service, lead_size: data.size, lead_volume: data.volume || data.quantity, lead_page: data.page };
+            const lead = { event_id: data.event_id, form_id: formId, lead_product: data.product, lead_service: data.service, lead_size: data.size, lead_volume: data.volume || data.quantity, lead_page: data.page, user_data: user };
             try { sessionStorage.setItem('gtp-lead', JSON.stringify(lead)); } catch (e) { if (window.GTP.track) window.GTP.track('generate_lead', lead); }
             location.href = form.dataset.thanks || '/thank-you/';
             return;

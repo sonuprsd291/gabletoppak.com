@@ -1,103 +1,996 @@
 {
-  "exportFormatVersion": 2,
-  "exportTime": "2026-11-06 12:00:00",
-  "containerVersion": {
-    "path": "accounts/0/containers/0/versions/0",
+ "exportFormatVersion": 2,
+ "exportTime": "2026-11-19 12:00:00",
+ "containerVersion": {
+  "path": "accounts/0/containers/0/versions/0",
+  "containerVersionId": "0",
+  "accountId": "0",
+  "containerId": "0",
+  "container": {
+   "path": "accounts/0/containers/0",
+   "accountId": "0",
+   "containerId": "0",
+   "name": "gabletoppak.com",
+   "publicId": "GTM-KS28DNCW",
+   "usageContext": [
+    "WEB"
+   ]
+  },
+  "tag": [
+   {
     "accountId": "0",
     "containerId": "0",
-    "containerVersionId": "0",
-    "container": {
-      "path": "accounts/0/containers/0",
-      "accountId": "0",
-      "containerId": "0",
-      "name": "gabletoppak.com",
-      "publicId": "GTM-KS28DNCW",
-      "usageContext": ["WEB"]
+    "tagId": "26",
+    "name": "Conversion Linker",
+    "type": "gclidw",
+    "parameter": [
+     {
+      "type": "BOOLEAN",
+      "key": "enableCrossDomain",
+      "value": "false"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "enableCookieOverrides",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "2147479553"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    }
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "27",
+    "name": "Google Ads - Remarketing",
+    "type": "sp",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "conversionId",
+      "value": "{{CONST - Google Ads ID}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "customParamsFormat",
+      "value": "NONE"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "enableOgtRmktParams",
+      "value": "true"
+     }
+    ],
+    "firingTriggerId": [
+     "2147479553"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
     },
-    "tag": [
-      {
-        "accountId": "0", "containerId": "0", "tagId": "1",
-        "name": "Conversion Linker",
-        "type": "gclidw",
-        "parameter": [
-          { "type": "BOOLEAN", "key": "enableCrossDomain", "value": "false" },
-          { "type": "BOOLEAN", "key": "enableCookieOverrides", "value": "false" }
-        ],
-        "firingTriggerId": ["2147479553"],
-        "tagFiringOption": "ONCE_PER_EVENT",
-        "monitoringMetadata": { "type": "MAP" }
-      },
-      {
-        "accountId": "0", "containerId": "0", "tagId": "2",
-        "name": "Google Ads - Lead conversion",
-        "type": "awct",
-        "parameter": [
-          { "type": "TEMPLATE", "key": "conversionId", "value": "17526658395" },
-          { "type": "TEMPLATE", "key": "conversionLabel", "value": "nyLpCI3r9pIbENuqrqVB" },
-          { "type": "TEMPLATE", "key": "orderId", "value": "{{DLV - event_id}}" },
-          { "type": "BOOLEAN", "key": "enableConversionLinker", "value": "true" }
-        ],
-        "firingTriggerId": ["10"],
-        "tagFiringOption": "ONCE_PER_EVENT",
-        "monitoringMetadata": { "type": "MAP" }
-      },
-      {
-        "accountId": "0", "containerId": "0", "tagId": "3",
-        "name": "Meta Pixel - Base",
-        "type": "html",
-        "parameter": [
-          { "type": "TEMPLATE", "key": "html", "value": "<script>\n!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');\nfbq('init','1429037038141018');\nfbq('track','PageView');\n</script>" },
-          { "type": "BOOLEAN", "key": "supportDocumentWrite", "value": "false" }
-        ],
-        "firingTriggerId": ["2147479553"],
-        "tagFiringOption": "ONCE_PER_LOAD",
-        "monitoringMetadata": { "type": "MAP" }
-      },
-      {
-        "accountId": "0", "containerId": "0", "tagId": "4",
-        "name": "Meta Pixel - Lead",
-        "type": "html",
-        "parameter": [
-          { "type": "TEMPLATE", "key": "html", "value": "<script>\nif (window.fbq) fbq('track','Lead',{},{eventID:{{DLV - event_id}}});\n</script>" },
-          { "type": "BOOLEAN", "key": "supportDocumentWrite", "value": "false" }
-        ],
-        "firingTriggerId": ["10"],
-        "setupTag": [{ "tagName": "Meta Pixel - Base" }],
-        "tagFiringOption": "ONCE_PER_EVENT",
-        "monitoringMetadata": { "type": "MAP" }
-      }
+    "notes": "Builds Google Ads audiences (all visitors, service-page visitors) for retargeting."
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "28",
+    "name": "Google Ads - Lead conversion",
+    "type": "awct",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "conversionId",
+      "value": "{{CONST - Google Ads ID}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "conversionLabel",
+      "value": "{{CONST - Google Ads Lead label}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "orderId",
+      "value": "{{DLV - event_id}}"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "enableConversionLinker",
+      "value": "true"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "enableEnhancedConversion",
+      "value": "true"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "cssProvidedEnhancedConversionValue",
+      "value": "{{User-provided data - lead}}"
+     }
     ],
-    "trigger": [
-      {
-        "accountId": "0", "containerId": "0", "triggerId": "10",
-        "name": "generate_lead",
-        "type": "CUSTOM_EVENT",
-        "customEventFilter": [
-          {
-            "type": "EQUALS",
-            "parameter": [
-              { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
-              { "type": "TEMPLATE", "key": "arg1", "value": "generate_lead" }
-            ]
-          }
-        ]
-      }
+    "firingTriggerId": [
+     "20"
     ],
-    "variable": [
-      {
-        "accountId": "0", "containerId": "0", "variableId": "20",
-        "name": "DLV - event_id",
-        "type": "v",
-        "parameter": [
-          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
-          { "type": "BOOLEAN", "key": "setDefaultValue", "value": "false" },
-          { "type": "TEMPLATE", "key": "name", "value": "event_id" }
-        ]
-      }
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "notes": "Primary conversion. orderId = event_id, so the CRM's offline upload and this tag never double count."
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "29",
+    "name": "Google Ads - Contact click",
+    "type": "awct",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "conversionId",
+      "value": "{{CONST - Google Ads ID}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "conversionLabel",
+      "value": "{{CONST - Google Ads Contact label}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "orderId",
+      "value": "{{DLV - event_id}}"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "enableConversionLinker",
+      "value": "true"
+     }
     ],
-    "builtInVariable": [
-      { "accountId": "0", "containerId": "0", "type": "PAGE_URL", "name": "Page URL" },
-      { "accountId": "0", "containerId": "0", "type": "EVENT", "name": "Event" }
+    "firingTriggerId": [
+     "21"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "paused": true,
+    "notes": "WhatsApp, phone and email clicks. Create a SECONDARY conversion in Google Ads, paste its label in CONST - Google Ads Contact label, then unpause."
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "30",
+    "name": "Meta Pixel - Base",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\n!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', {{CONST - Meta Pixel ID}});\nfbq('track', 'PageView');\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "2147479553"
+    ],
+    "tagFiringOption": "ONCE_PER_LOAD",
+    "monitoringMetadata": {
+     "type": "MAP"
+    }
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "31",
+    "name": "Meta Pixel - Lead",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\n(function () {\n  if (!window.fbq) return;\n  var ud = {{DLV - user_data.meta}};\n  if (ud && typeof ud === 'object') fbq('init', {{CONST - Meta Pixel ID}}, ud);   // advanced matching, hashed em/ph/fn/ln\n  fbq('track', 'Lead', { content_name: {{DLV - lead_product}}, content_category: {{DLV - lead_service}} }, { eventID: {{DLV - event_id}} });\n})();\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "20"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "setupTag": [
+     {
+      "tagName": "Meta Pixel - Base"
+     }
+    ],
+    "notes": "eventID matches the CRM's Conversions API event, so Meta counts the lead once."
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "32",
+    "name": "Meta Pixel - Contact",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\nif (window.fbq) fbq('track', 'Contact', { content_name: {{Event}} }, { eventID: {{DLV - event_id}} });\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "21"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "setupTag": [
+     {
+      "tagName": "Meta Pixel - Base"
+     }
     ]
-  }
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "33",
+    "name": "Meta Pixel - ViewContent (service pages)",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\nif (window.fbq) fbq('track', 'ViewContent', { content_name: {{Page Path}}, content_category: 'service' });\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "24"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "setupTag": [
+     {
+      "tagName": "Meta Pixel - Base"
+     }
+    ],
+    "notes": "Audience for retargeting people who read a service, use-case or city page."
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "34",
+    "name": "Meta Pixel - Quote page",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\nif (window.fbq) fbq('trackCustom', 'QuotePageView');\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "25"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "setupTag": [
+     {
+      "tagName": "Meta Pixel - Base"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "35",
+    "name": "Meta Pixel - Form start",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\nif (window.fbq) fbq('trackCustom', 'FormStart', { form_id: {{DLV - form_id}}, page: {{Page Path}} });\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "22"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "setupTag": [
+     {
+      "tagName": "Meta Pixel - Base"
+     }
+    ],
+    "notes": "Audience of people who started but did not finish the quote form."
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "36",
+    "name": "Meta Pixel - Lead fallback",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\nif (window.fbq) fbq('trackCustom', 'LeadFallback', { form_id: {{DLV - form_id}} });\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "23"
+    ],
+    "tagFiringOption": "ONCE_PER_EVENT",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "setupTag": [
+     {
+      "tagName": "Meta Pixel - Base"
+     }
+    ],
+    "notes": "Server did not accept the form; the visitor was offered email or WhatsApp."
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "37",
+    "name": "Microsoft Clarity",
+    "type": "html",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "html",
+      "value": "<script>\n(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, \"clarity\", \"script\", {{CONST - Clarity ID}});\n</script>"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "supportDocumentWrite",
+      "value": "false"
+     }
+    ],
+    "firingTriggerId": [
+     "2147479553"
+    ],
+    "tagFiringOption": "ONCE_PER_LOAD",
+    "monitoringMetadata": {
+     "type": "MAP"
+    },
+    "paused": true,
+    "notes": "Heatmaps and recordings. Paste the project ID in CONST - Clarity ID, then unpause."
+   }
+  ],
+  "trigger": [
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "triggerId": "20",
+    "name": "CE - generate_lead",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "EQUALS",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "generate_lead"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "triggerId": "21",
+    "name": "CE - ^(whatsapp_click|phone_click|email_click)$",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^(whatsapp_click|phone_click|email_click)$"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "triggerId": "22",
+    "name": "CE - form_start",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "EQUALS",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "form_start"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "triggerId": "23",
+    "name": "CE - lead_fallback",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "EQUALS",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "lead_fallback"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "triggerId": "24",
+    "name": "PV - Service pages",
+    "type": "PAGEVIEW",
+    "filter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{Page Path}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^/(white-labeling-services|contract-manufacturing|private-label-water|water-in-gabletop-pak|wedding-water|hotel-water|restaurant-water|cafe-water|corporate-water|events-water|water-supplier-[a-z-]+|edible-oil-in-gabletop-pak|liquid-soap-packaging-solutions|other-possibilities|free-water-campaign)/$"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "triggerId": "25",
+    "name": "PV - Quote page",
+    "type": "PAGEVIEW",
+    "filter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "TEMPLATE",
+        "key": "arg0",
+        "value": "{{Page Path}}"
+       },
+       {
+        "type": "TEMPLATE",
+        "key": "arg1",
+        "value": "^/get-a-quote/$"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "variable": [
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "1",
+    "name": "CONST - Meta Pixel ID",
+    "type": "c",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "value",
+      "value": "1429037038141018"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "2",
+    "name": "CONST - Google Ads ID",
+    "type": "c",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "value",
+      "value": "17526658395"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "3",
+    "name": "CONST - Google Ads Lead label",
+    "type": "c",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "value",
+      "value": "nyLpCI3r9pIbENuqrqVB"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "4",
+    "name": "CONST - Google Ads Contact label",
+    "type": "c",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "value",
+      "value": "REPLACE_WITH_CONTACT_LABEL"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "5",
+    "name": "CONST - Clarity ID",
+    "type": "c",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "value",
+      "value": "REPLACE_WITH_CLARITY_ID"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "6",
+    "name": "DLV - event_id",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "event_id"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "7",
+    "name": "DLV - form_id",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "form_id"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "8",
+    "name": "DLV - lead_product",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "lead_product"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "9",
+    "name": "DLV - lead_service",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "lead_service"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "10",
+    "name": "DLV - lead_size",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "lead_size"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "11",
+    "name": "DLV - lead_volume",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "lead_volume"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "12",
+    "name": "DLV - lead_page",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "lead_page"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "13",
+    "name": "DLV - link_url",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "link_url"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "14",
+    "name": "DLV - cta",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "cta"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "15",
+    "name": "DLV - step",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "step"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "16",
+    "name": "DLV - user_data.sha256_email_address",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "user_data.sha256_email_address"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "17",
+    "name": "DLV - user_data.sha256_phone_number",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "user_data.sha256_phone_number"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "18",
+    "name": "DLV - user_data.meta",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "INTEGER",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "BOOLEAN",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "name",
+      "value": "user_data.meta"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "19",
+    "name": "User-provided data - lead",
+    "type": "awec",
+    "parameter": [
+     {
+      "type": "TEMPLATE",
+      "key": "mode",
+      "value": "MANUAL"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "email",
+      "value": "{{DLV - user_data.sha256_email_address}}"
+     },
+     {
+      "type": "TEMPLATE",
+      "key": "phone_number",
+      "value": "{{DLV - user_data.sha256_phone_number}}"
+     }
+    ],
+    "notes": "Already SHA-256 hashed in the browser (main.js hashUser). Used for Google Ads enhanced conversions."
+   }
+  ],
+  "builtInVariable": [
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "type": "PAGE_URL",
+    "name": "Page URL"
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "type": "PAGE_PATH",
+    "name": "Page Path"
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "type": "PAGE_HOSTNAME",
+    "name": "Page Hostname"
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "type": "REFERRER",
+    "name": "Referrer"
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "type": "EVENT",
+    "name": "Event"
+   }
+  ]
+ }
 }
