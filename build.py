@@ -159,7 +159,18 @@ def responsive(html_text):
     return re.sub(r"<img\b[^>]*>", fix, html_text)
 
 
+ENQUIRE = ' <a href="/get-a-quote/">Enquire now for MOQ and pricing</a>.'
+ENQUIRE_Q = re.compile(r"minimum|price|pricing|quote|cost|how many .*cartons", re.I)
+
+
+def with_enquire(page):
+    """Owner, 19 Nov 2026: no MOQ or price figures on the site; questions about them point to the quote form."""
+    if page.get("faq") and page["slug"] != "/get-a-quote/":
+        page["faq"] = [[q, a if ENQUIRE in a or not ENQUIRE_Q.search(q) else a + ENQUIRE] for q, a in page["faq"]]
+
+
 def render(page, body):
+    with_enquire(page)
     slug = page["slug"]
     url = BASE + slug
     shell = partial("shell")
