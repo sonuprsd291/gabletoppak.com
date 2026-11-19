@@ -1061,3 +1061,11 @@ table.compare--plain { padding: 0; background: none; }
 .plants .wmap { margin-top: 4px; }
 .hcontact__info .lede { margin-top: clamp(14px, 1.6vw, 22px); }
 .svc header .lede { margin-top: clamp(14px, 1.6vw, 22px); max-width: 44em; }
+/* Hero headline "Paper outside. Your brand all over." is longer than the old line: smaller type keeps it on one line on desktop and two (one per sentence) on phones */
+@media (min-width: 900px) {
+  .has-3d .hero__h1 { font-size: min(6.4vw, 12.5vh); }
+  .has-3d .hero__fallback { top: calc(98px + min(6.4vw, 12.5vh) * 1.05); height: calc(100vh - 98px - min(6.4vw, 12.5vh) * 1.05 - 260px); }
+}
+@media (max-width: 899px) {
+  .has-3d .hero__h1 { font-size: min(10.8vw, 13vh); }
+}
