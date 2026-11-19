@@ -29,12 +29,13 @@ window.GTP_ADS_ID = 'AW-18567071674';
   // Tags already on the page: WordPress blog pages load this file too, and may already print these tags from a plugin.
   function present(fragment) { return !!d.querySelector('script[src*="' + fragment + '"]'); }
   if (window.GTP_CRM_URL && !present('crm-track.js')) load(window.GTP_CRM_URL.replace(/\/+$/, '') + '/crm-track.js');
-  // Analytics only on the live domain, so staging and local previews never count as real traffic.
-  // To test on staging, open any page once with ?gtptest=1: GTM loads for that tab, for GTM Preview and Meta Test Events. GA4 stays off.
-  var live = /^(www\.)?gabletoppak\.com$/.test(location.hostname), test = false;
+  // GTM loads on the live domain and on staging (owner, 19 Nov 2026), so GTM Preview and Tag Assistant work there.
+  // GA4 and the Google Ads tag load only on the live domain, so staging never counts as real traffic.
+  // Local previews: open any page once with ?gtptest=1 to load GTM for that tab.
+  var live = /^(www\.)?gabletoppak\.com$/.test(location.hostname), test = /^new\.gabletoppak\.com$/.test(location.hostname);
   try {
     if (/[?&]gtptest=1/.test(location.search)) sessionStorage.setItem('gtp-test', '1');
-    test = sessionStorage.getItem('gtp-test') === '1';
+    test = test || sessionStorage.getItem('gtp-test') === '1';
   } catch (e) {}
   if (!live && !test) return;
   if (window.GTP_GTM_ID && !present('gtm.js?id=' + window.GTP_GTM_ID)) {
