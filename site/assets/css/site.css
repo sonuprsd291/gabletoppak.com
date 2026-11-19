@@ -1055,3 +1055,7 @@ a.rcard__img { display: block; } a.rcard__img:hover img { transform: translateY(
 .net__map .wmap { max-width: 560px; margin: 0 auto; }
 table.compare--plain { padding: 0; background: none; }
 .page-cm .foot__cta { display: none; } .page-cm .foot { padding-top: 0; }
+
+/* Homepage plants: the India plant map (partial wmap) */
+.plants header .lede { margin-top: clamp(14px, 1.6vw, 22px); }
+.plants .wmap { margin-top: 4px; }
