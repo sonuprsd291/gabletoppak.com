@@ -324,7 +324,14 @@ def render_application(a):
     sizes_html = "".join(
         f'<figure><img src="/assets/img/sizes/{SIZE_IMG[s]}.webp" alt="{s} ml gable top carton" loading="lazy" width="{SIZE_DIM[s][0]}" height="{SIZE_DIM[s][1]}"><figcaption class="mono">{s} ml</figcaption></figure>'
         for s in a["sizes"])
-    n, txt, src, href = a["stat"]
+    stat_html = ""
+    if a.get("stat"):
+        n, txt, src, href = a["stat"]
+        stat_html = f"""
+  <section class="impact" aria-label="Plastic impact">
+    <p class="impact__n" data-reveal>{n}</p>
+    <p class="impact__t" data-reveal>{txt} <cite><a href="{href}" rel="noopener">{src}</a></cite></p>
+  </section>"""
     main = f"""
 <section class="ahero" style="--f:{a['flood']};--f2:{a['flood2']};--on:{a['ink']}">
   <div class="ahero__word" aria-hidden="true">{a['word']}</div>
@@ -361,14 +368,10 @@ def render_application(a):
   </section>
 
   <section class="sizes" aria-labelledby="sizes-title">
-    <header><p class="eyebrow">Sizes</p><h2 id="sizes-title" data-split>Available carton sizes</h2></header>
+    <header><p class="eyebrow">Sizes</p><h2 id="sizes-title" data-split>{a.get('sizes_title', 'Available carton sizes')}</h2>{f'<p class="lede">{a["sizes_line"]}</p>' if a.get("sizes_line") else ""}</header>
     <div class="sizes__row" data-sizes>{sizes_html}</div>
   </section>
-  {a.get('extra_html') or EXTRAS[a['extra']]}
-  <section class="impact" aria-label="Plastic impact">
-    <p class="impact__n" data-reveal>{n}</p>
-    <p class="impact__t" data-reveal>{txt} <cite><a href="{href}" rel="noopener">{src}</a></cite></p>
-  </section>
+  {a.get('extra_html') or EXTRAS[a['extra']]}{stat_html}
 
   <section class="closing" style="--c:{a['flood2'] if a['ink'] == '#ffffff' else a['flood']};--t:{a['ink']}">
     <h2 data-split>{a['closing']}</h2>
