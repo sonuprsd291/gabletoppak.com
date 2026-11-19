@@ -377,7 +377,7 @@ async function initHome(canvas) {
       const fs = parseFloat(getComputedStyle(giant).fontSize);
       const top = giant.offsetTop + giant.offsetHeight + fs * 0.12;
       const capTop = heroCap && heroCap.offsetParent ? heroCap.offsetTop : Infinity;
-      const bottom = Math.max(Math.min(heroCopy.offsetTop, capTop) - 24, top + stage.h * (stage.camera.aspect < 0.95 ? 0.16 : 0.3)); // phones: shrink the ring rather than overlap the copy
+      const bottom = Math.max(Math.min(heroCopy.offsetTop, capTop) - 24, top + stage.h * 0.3);
       fitBox(hBox, top, bottom, 0.72, 4.3); // 4.3: the nearest cartons render larger and lower than the ring centre
     }
   };
@@ -410,9 +410,9 @@ async function initHome(canvas) {
     document.documentElement.classList.toggle('ring-hover', !!hovered);
 
     /* ring + app poses */
-    const R = mobile ? Math.min(stage.viewW * 0.33, 3.4) : Math.min(stage.viewW * 0.43, 5.2);
+    const R = mobile ? Math.min(stage.viewW * 0.62, 3.4) : Math.min(stage.viewW * 0.43, 5.2);
     // Every screen shape: fit the ring into the clear band under the headline, so cartons never cover the words.
-    const ringScale = mobile ? Math.min(0.56, hBox.scale * 0.9) : hBox.scale; // phones: narrower ring (R) keeps every carton on screen
+    const ringScale = mobile ? Math.min(0.56, hBox.scale) : hBox.scale;
     let front = null, frontZ = -Infinity;
     cartons.forEach((c, i) => {
       const th = (i / cartons.length) * Math.PI * 2 + ringAngle + Math.PI * 0.65;
