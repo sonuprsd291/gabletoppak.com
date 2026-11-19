@@ -1064,3 +1064,8 @@ table.compare--plain { padding: 0; background: none; }
 .sizes header .lede { margin-top: clamp(12px, 1.4vw, 20px); max-width: 44em; }
 /* Hero "Launch your / water brand.": two lines on phones */
 @media (max-width: 899px) { .has-3d .hero__h1 { font-size: min(15.4vw, 20vh); } }
+/* Phone hero: headline left-aligned, more room above the kicker (owner, 19 Nov 2026) */
+@media (max-width: 899px) {
+  .has-3d .hero__kicker { top: 92px; }
+  .has-3d .hero__h1 { text-align: left; padding-top: 118px; }
+}
