@@ -72,7 +72,7 @@ USE_CASES = [
         "sizes": [250, 330],
         "closing": "Your wedding, on <em>every guest's</em> table.",
         "form": "wedding",
-        "faq": [['What is a wedding carton bottle?', 'A wedding carton bottle is a paperboard gable top water pack with a resealable cap, printed with your names and wedding design. Your artwork can cover four sides of the carton bottle.'], ['Which sizes can we choose for wedding water?', 'The wedding range shown here includes 250 ml and 330 ml cartons. Tell us how you will serve the water at each function and ask the team to confirm the size and quantity for your order.'], ['What is the minimum order for wedding water cartons?', 'Our wedding enquiry form starts at 5,000 cartons. Share your total requirement and the number of designs; the team will confirm the production quantity for each design in the quotation.'], ['How far ahead should we order?', 'Allow time for the design as well as production. First delivery typically takes 3 to 5 weeks from artwork approval, depending on the order. Start around six weeks before the first function and confirm the delivery date with the team.'], ['Can planners or venues order on behalf of the couple?', 'Yes. A planner, caterer or venue can coordinate the enquiry and receiving arrangements. Nominate one person to give final artwork approval so the names, dates and design are confirmed before printing.'], ['Can different functions have different designs?', 'Yes. Share the design and quantity required for each function. Each artwork needs its own approval, and the team will confirm the batch quantities and production plan.'], ['Where can wedding water be delivered?', 'Our wedding enquiry form includes Delhi, Mumbai, Pune, Hyderabad, Udaipur, Goa, Jaipur, Chennai, Bengaluru, Ahmedabad, Vadodara, Chandigarh, Amritsar and Ludhiana. For another location, include the venue details so supply can be checked.']],
+        "faq": [['What is a wedding carton bottle?', 'A wedding carton bottle is a paperboard gable top water pack with a resealable cap, printed with your names and wedding design. Your artwork can cover four sides of the carton bottle.'], ['Which sizes can we choose for wedding water?', 'The wedding range shown here includes 250 ml and 330 ml cartons. Tell us how the water will be served at each function and we recommend the size and quantity for each.'], ['What is the minimum order for wedding water cartons?', 'Our wedding enquiry form starts at 5,000 cartons. Share your total requirement and the number of designs; the team will confirm the production quantity for each design in the quotation.'], ['How far ahead should we order?', 'Allow time for the design as well as production. First delivery typically takes 3 to 5 weeks from artwork approval, depending on the order. Start around six weeks before the first function and confirm the delivery date with the team.'], ['Can planners or venues order on behalf of the couple?', 'Yes. A planner, caterer or venue can coordinate the enquiry and receiving arrangements. Nominate one person to give final artwork approval so the names, dates and design are confirmed before printing.'], ['Can different functions have different designs?', 'Yes. Share the design and quantity required for each function. Each artwork needs its own approval, and the team will confirm the batch quantities and production plan.'], ['Where can wedding water be delivered?', 'Our wedding enquiry form includes Delhi, Mumbai, Pune, Hyderabad, Udaipur, Goa, Jaipur, Chennai, Bengaluru, Ahmedabad, Vadodara, Chandigarh, Amritsar and Ludhiana. For another location, include the venue details so supply can be checked.']],
     },
     {
         "slug": "/hotel-water/", "key": "hotels", "nav": "Hotel water",
@@ -98,7 +98,7 @@ USE_CASES = [
         ],
         "sizes": [330, 500, 750],
         "closing": "Make the water in the room <em>part of the stay.</em>",
-        "faq": [['Which water types can a hotel choose?', 'Our current range includes natural mineral water, packaged drinking water and alkaline water. Ask the team to confirm availability for your property, chosen carton and order volume.'], ['Which sizes suit rooms and banquets?', 'The hotel range includes 330 ml, 500 ml and 750 ml. Plan the size around your serving style: a meeting place setting, an in-room welcome and restaurant service may need different quantities.'], ['Can a hotel group use one design across properties?', 'Yes. Share the properties, delivery locations and quantities. You can discuss one group design or property-specific artwork, with production quantities confirmed for each design.'], ['Can we print guest service QR codes?', 'Yes. Link to your guest directory, dining page or booking service. Check the destination and scan the code on the proof before approving production.'], ['How should we plan recurring hotel orders?', 'Estimate normal usage separately from banquets and seasonal peaks. Share the forecast, receiving arrangements and storage capacity so the team can discuss order quantities and delivery planning.'], ['How long does the first hotel water order take?', 'First delivery typically takes 3 to 5 weeks from artwork approval. Confirm the schedule for your volume and delivery location before tying it to a property opening or major event.']],
+        "faq": [['Which water types can a hotel choose?', 'Our current range includes natural mineral water, packaged drinking water and alkaline water. Your quote confirms availability for your property, carton and volume.'], ['Which sizes suit rooms and banquets?', 'The hotel range includes 330 ml, 500 ml and 750 ml. Plan the size around your serving style: a meeting place setting, an in-room welcome and restaurant service may need different quantities.'], ['Can a hotel group use one design across properties?', 'Yes. Share the properties, delivery locations and quantities. Choose one group design or artwork for each property; we set the production quantity for each design.'], ['Can we print guest service QR codes?', 'Yes. Link to your guest directory, dining page or booking service. Check the destination and scan the code on the proof before approving production.'], ['How should we plan recurring hotel orders?', 'Estimate normal usage separately from banquets and seasonal peaks. Share your forecast, receiving arrangements and storage space, and we plan order sizes and deliveries around them.'], ['How long does the first hotel water order take?', 'First delivery typically takes 3 to 5 weeks from artwork approval. Your quote confirms the schedule for your volume and location, so you can plan around an opening or major event.']],
     },
     {
         "slug": "/restaurant-water/", "key": "restaurants", "nav": "Restaurant water",
@@ -150,7 +150,7 @@ USE_CASES = [
         ],
         "sizes": [250, 330],
         "closing": "Give your regulars something <em>to carry out.</em>",
-        "faq": [['Can a single cafe order its own branded water?', 'Yes. Share your expected usage, preferred size and delivery location. The team will confirm the suitable order quantity and pricing; a small serving size does not mean a short printing run.'], ['Which sizes are shown in the cafe range?', 'This page features 250 ml and 330 ml paper cartons. If you need another size, include it in the enquiry so the team can confirm options for your water type and order.'], ['Can we add a loyalty or menu QR code?', 'Yes. Provide a link you control and check the code on the proof. A maintained destination lets you update the menu or loyalty information without changing the printed link.'], ['Can we change the artwork for another season?', 'Yes. Discuss the new design when planning the next order. Printing quantity, proof approval and production timing need to be confirmed for each artwork.'], ['Does carton water also suit takeaway service?', 'A resealable cap makes the format suitable to consider for takeaway. Share the size and expected volume so the team can assess the order alongside your storage and serving needs.'], ['Can you help with packaging for a dairy-based cafe drink?', 'Gable top cartons are also used for refrigerated dairy drinks. See <a href="/dairy-in-gabletop-pak/">milk carton packaging</a> and send the formulation, filling and cold-chain requirements for a separate assessment.']],
+        "faq": [['Can a single cafe order its own branded water?', 'Yes. Share your expected usage, preferred size and delivery location. The team will confirm the suitable order quantity and pricing; a small serving size does not mean a short printing run.'], ['Which sizes are shown in the cafe range?', 'This page features 250 ml and 330 ml paper cartons. If you need another size, include it in the enquiry so the team can confirm options for your water type and order.'], ['Can we add a loyalty or menu QR code?', 'Yes. Provide a link you control and check the code on the proof. A maintained destination lets you update the menu or loyalty information without changing the printed link.'], ['Can we change the artwork for another season?', 'Yes. Send the new design when you plan the next order. Printing quantity, proof approval and production timing need to be confirmed for each artwork.'], ['Does carton water also suit takeaway service?', 'A resealable cap makes the format suitable to consider for takeaway. Share the size and expected volume, and we size the order to your storage and serving needs.'], ['Can you help with packaging for a dairy-based cafe drink?', 'Gable top cartons are also used for refrigerated dairy drinks. See <a href="/dairy-in-gabletop-pak/">milk carton packaging</a> and send us the formulation, filling and cold-chain needs; dairy drinks are planned separately.']],
     },
     {
         "slug": "/corporate-water/", "key": "offices", "nav": "Corporate water",
@@ -176,7 +176,7 @@ USE_CASES = [
         ],
         "sizes": [330, 500],
         "closing": "Put your brand <em>in every meeting.</em>",
-        "faq": [['Can we order company logo water for everyday office use?', 'Yes. Share estimated monthly usage, preferred size and delivery addresses. Discuss a reusable company design for repeat orders and keep event-specific requirements separate.'], ['Can we create artwork for one conference or launch?', 'Yes. Share the date, attendee estimate and event artwork early. Confirm the printing quantity for that design and the delivery schedule before approving production.'], ['Can several offices receive the same design?', 'List each office address, quantity and receiving contact. The team will assess the delivery arrangement and confirm whether a shared production order suits your requirements.'], ['Can the cartons be used in a sponsored water campaign?', 'Yes. For water distributed free to recipients with advertiser-funded artwork, see our <a href="/free-water-campaign/">free water advertising service</a>. Confirm the campaign and distribution responsibilities separately.'], ['How does the planting programme relate to our order?', 'Under the Grow Billion Trees programme, every 1,000 Gable Top Pak cartons plant ten trees. See <a href="/sustainability/">the sustainability programme</a> for the calculator and information about planting and monitoring.'], ['What should a corporate procurement enquiry include?', 'Send the company name, use case, water type, carton size, quantity and delivery locations. Include the artwork status, event date if relevant, and the person coordinating the approval.']],
+        "faq": [['Can we order company logo water for everyday office use?', 'Yes. Share estimated monthly usage, preferred size and delivery addresses. Use one company design for repeat orders and keep event artwork separate.'], ['Can we create artwork for one conference or launch?', 'Yes. Share the date, attendee estimate and event artwork early. Confirm the printing quantity for that design and the delivery schedule before approving production.'], ['Can several offices receive the same design?', 'List each office address, quantity and receiving contact. We plan delivery to each office and tell you whether one shared production run covers them all.'], ['Can the cartons be used in a sponsored water campaign?', 'Yes. For water distributed free to recipients with advertiser-funded artwork, see our <a href="/free-water-campaign/">free water advertising service</a>. Campaign and distribution responsibilities are agreed separately.'], ['How does the planting programme relate to our order?', 'Under the Grow Billion Trees programme, every 1,000 Gable Top Pak cartons plant ten trees. See <a href="/sustainability/">the sustainability programme</a> for the calculator and information about planting and monitoring.'], ['What should a corporate procurement enquiry include?', 'Send the company name, use case, water type, carton size, quantity and delivery locations. Include the artwork status, event date if relevant, and the person coordinating the approval.']],
     },
     {
         "slug": "/events-water/", "key": "events", "nav": "Event water",
@@ -187,7 +187,7 @@ USE_CASES = [
         "kicker": "Use case / Events and sport", "h1": "Branded water for events and marathons",
         "lede": 'Branded paper carton bottles for conferences, festivals, sports and sponsor activations. Plan the artwork, serving points and delivery schedule around your event audience.',
         "answer_q": 'How do you plan branded water for events?',
-        "answer": 'Branded water for events combines drinking water with the event identity on a printed paperboard carton bottle. Use the panels for the event name, sponsor artwork and a QR code to the programme or venue map. Confirm the attendee estimate, distribution points and delivery deadline early. For sports events, choose the pack size and serving method with the organiser rather than assuming one format suits every station.',
+        "answer": 'Branded water for events combines drinking water with the event identity on a printed paperboard carton bottle. Use the panels for the event name, sponsor artwork and a QR code to the programme or venue map. Confirm the attendee estimate, distribution points and delivery deadline early. For sports events, we match the pack size to each station with the organiser.',
         "range_title": "Where events use branded water",
         "range": [
             card("Marathons and runs", "Light 250 ml cartons for aid stations, with the race, the date and a sponsor panel.", EVT_RUN),
@@ -202,7 +202,7 @@ USE_CASES = [
         ],
         "sizes": [250, 330],
         "closing": "Hand out water. <em>Hand out your brand.</em>",
-        "faq": [['Can sponsors share the event water carton artwork?', 'Yes. Agree the sponsor identities and printable panel allocations in the brief. The final design must also leave room for required product information, and each stakeholder should approve it before printing.'], ['Can we order water for a marathon or sports event?', 'Share the route or venue, participant estimate, serving points and deadline. Discuss the pack size and handout method with the organiser so the carton format suits the event plan.'], ['Are QR scan reports included with the cartons?', 'Printing a QR code does not automatically provide reporting. Use a destination or tracking service you manage, and agree the measurement setup before including scan reporting in a sponsor proposal.'], ['Is branded event water always free to the recipient?', 'No. It can be supplied for guest service, sale or sponsored handouts. In a <a href="/free-water-campaign/">free water advertising campaign</a>, the advertiser or sponsor funds the agreed costs and the recipient receives the water free.'], ['How much lead time does event water need?', 'First delivery typically takes 3 to 5 weeks from artwork approval. Allow additional time to collect sponsor approvals, and confirm the required delivery date with the team before committing to the event.'], ['What should we include in an event water enquiry?', 'Send the date, venue, estimated audience, carton size, quantity and delivery points. Add sponsor artwork requirements and the name of the person who can approve the final design.']],
+        "faq": [['Can sponsors share the event water carton artwork?', 'Yes. Agree the sponsor identities and printable panel allocations in the brief. The final design must also leave room for required product information, and each stakeholder should approve it before printing.'], ['Can we order water for a marathon or sports event?', 'Share the route or venue, participant estimate, serving points and deadline. We agree the pack size and handout method with the organiser so the cartons fit the event plan.'], ['Are QR scan reports included with the cartons?', 'Printing a QR code does not automatically provide reporting. Use a destination or tracking service you manage, and agree the measurement setup before including scan reporting in a sponsor proposal.'], ['Is branded event water always free to the recipient?', 'No. It can be supplied for guest service, sale or sponsored handouts. In a <a href="/free-water-campaign/">free water advertising campaign</a>, the advertiser or sponsor funds the agreed costs and the recipient receives the water free.'], ['How much lead time does event water need?', 'First delivery typically takes 3 to 5 weeks from artwork approval. Allow additional time to collect sponsor approvals, and confirm the required delivery date with the team before committing to the event.'], ['What should we include in an event water enquiry?', 'Send the date, venue, estimated audience, carton size, quantity and delivery points. Add sponsor artwork requirements and the name of the person who can approve the final design.']],
     },
     {
         "slug": "/private-label-water/", "key": "water brands", "nav": "Private label water",
@@ -228,7 +228,7 @@ USE_CASES = [
         ],
         "sizes": [330, 500, 750],
         "closing": "Launch the water brand <em>nobody can ignore.</em>",
-        "faq": [['What does a private label water manufacturer provide?', 'Gable Top Pak coordinates water sourcing, custom-printed paperboard cartons, filling, quality checks and delivery for water sold under your brand. You develop the brand, sales channels and customer relationships.'], ['How is private label water different from white label water?', 'Both involve water supplied under your brand. The terms can overlap; a private label brief often focuses on developing a retail range, while white label orders also include branded water for hospitality and events. Agree the exact water, packaging and production requirements in your proposal.'], ['Can we start a water brand without owning a filling plant?', 'Yes. You can discuss a production arrangement with Gable Top Pak rather than setting up your own filling line. Share your market, water type and expected volume so the team can assess a practical starting order.'], ['Which water types and carton sizes can we discuss?', 'Our existing range includes natural mineral, packaged drinking and alkaline water. This page shows 250 ml, 330 ml, 500 ml and 750 ml cartons. Confirm the available water and size combination for your production order.'], ['What determines the minimum order and price?', 'The chosen water, carton size, total quantity, number of artworks and delivery plan affect the proposal. Ask for the confirmed production quantity per design and full commercial terms for your intended range.'], ['Can we use our own specifications and artwork?', 'Send your proposed requirements and artwork for assessment. Finalise the available water specifications, product information, carton format and production responsibilities with the team before approving the pack.'], ['How long does it take to receive the first order?', 'First delivery typically takes 3 to 5 weeks from artwork approval. Brand development, specification discussions and artwork preparation take place before that point, so include them in the launch schedule.']],
+        "faq": [['What does a private label water manufacturer provide?', 'Gable Top Pak coordinates water sourcing, custom-printed paperboard cartons, filling, quality checks and delivery for water sold under your brand. You develop the brand, sales channels and customer relationships.'], ['How is private label water different from white label water?', 'Both involve water supplied under your brand. The terms can overlap; a private label brief often focuses on developing a retail range, while white label orders also include branded water for hospitality and events. Your proposal sets out the exact water, packaging and production plan.'], ['Can we start a water brand without owning a filling plant?', 'Yes. Gable Top Pak fills it at our plants, so you never need a filling line of your own. Share your market, water type and expected volume, and we recommend a practical starting order.'], ['Which water types and carton sizes can we choose?', 'Our existing range includes natural mineral, packaged drinking and alkaline water. This page shows 250 ml, 330 ml, 500 ml and 750 ml cartons. Your quote confirms the water and size combination for your order.'], ['What determines the minimum order and price?', 'The chosen water, carton size, total quantity, number of artworks and delivery plan affect the proposal. Your quote states the minimum per design and full commercial terms for your range.'], ['Can we use our own specifications and artwork?', 'Yes. Send your requirements and artwork, and we check them before production. Finalise the available water specifications, product information, carton format and production responsibilities with the team before approving the pack.'], ['How long does it take to receive the first order?', 'First delivery typically takes 3 to 5 weeks from artwork approval. Brand development, specifications and artwork come before that, so build them into your launch schedule.']],
     },
 ]
 
@@ -260,22 +260,25 @@ CITIES = [{'city': 'Goa',
            'will accept the cartons and where they can be stored before the function.'],
           ['How early should we enquire for a Goa destination wedding?',
            'First delivery typically takes 3 to 5 weeks from artwork approval. Leave time before '
-           'that for the invitation design and family approvals, and ask the team to confirm your '
-           'venue delivery deadline.'],
-          ['Which water types and carton bottle sizes can I discuss?',
-           'Our existing range includes natural mineral water, packaged drinking water and '
-           'alkaline water. These location pages show 330 ml, 500 ml and 750 ml carton bottles. '
-           'Ask the team to confirm the available water and size combination for your order.'],
+           'that for the invitation design and family approvals; your quote confirms the venue '
+           'delivery date.'],
+          ['Where is water for Goa filled, and which sizes can I order?',
+           'Packaged drinking water for Goa is filled at our Bangalore plant, the closest to the '
+           'coast, and natural mineral water at our Panchkula plant in Haryana. Both are packed '
+           'and shipped to your venue. Choose natural mineral, packaged drinking or alkaline water '
+           'in 330 ml, 500 ml or 750 ml carton bottles; your quote names the plant for your '
+           'order.'],
           ['What affects the price and production quantity?',
-           'The water type, carton bottle size, quantity, number of artworks and delivery location '
-           'affect the proposal. Confirm the production quantity per design and the full delivery '
-           'arrangement rather than assuming a standard minimum or freight cost.']],
+           'Five things set the price: water type, carton size, quantity, number of designs and '
+           'delivery distance. Larger runs per design lower the cost per carton, and freight falls '
+           'when a nearby plant fills your order. Share your numbers and your quote shows the '
+           'minimum per design with delivery included.']],
   'desc': 'Custom branded water carton manufacturers serving Goa. Paper carton bottles for '
           'resorts, restaurants and weddings. Request a quote.',
   'answer': 'For branded water in Goa, start with the way guests will receive it: in a resort '
             'room, at a restaurant table or across wedding functions. Gable Top Pak supplies '
             'printed paper carton bottles with a resealable cap. Share the water type, size, '
-            'quantity and venue address so the team can assess production and delivery together.',
+            'quantity and venue address, and we plan production and delivery together.',
   'steps': [['Plan guest use',
              'Separate recurring resort usage from wedding or event quantities. Include the first '
              'serving date and the address of each venue.'],
@@ -284,7 +287,10 @@ CITIES = [{'city': 'Goa',
              'design and check all names, dates and QR links.'],
             ['Arrange venue receiving',
              'Provide a receiving contact, delivery access details and required date. Confirm the '
-             'full delivery schedule before production.']]},
+             'full delivery schedule before production.']],
+  'plant': 'Packaged drinking water for Goa is filled at our Bangalore plant, the closest to the '
+           'coast, and natural mineral water at our Panchkula plant in Haryana. Both are packed '
+           'and shipped to your venue.'},
  {'city': 'Hyderabad',
   'state': 'Telangana',
   'slug': 'hyderabad',
@@ -300,26 +306,29 @@ CITIES = [{'city': 'Goa',
          'become the basis for every repeat order.',
   'uses': ['corporate', 'hotels', 'weddings'],
   'faq': [['Can several Hyderabad offices use one branded water design?',
-           'Yes. Provide each office address and expected quantity. Discuss a shared company '
-           'design and confirm the production and delivery arrangements for the locations.'],
+           'Yes. Provide each office address and expected quantity. One company design can serve '
+           'every office; we plan production and delivery for each location.'],
           ['Can we order carton bottles for a Hyderabad conference?',
            'Yes. Share the attendee estimate, serving points, event date and artwork deadline. '
            'Include sponsor logos if they need to appear on the pack.'],
           ['Can hotels order different artwork for rooms and banquets?',
-           'Discuss the designs and volume for each use. Separate artwork needs its own approval '
+           'Yes. Share the design and volume for each use. Separate artwork needs its own approval '
            'and confirmed printing quantity.'],
           ['What should a Hyderabad corporate enquiry include?',
            'Include the water type, carton bottle size, total quantity, site allocations, required '
            'date and artwork status. State whether the order is for a single event or ongoing '
            'office supply.'],
-          ['Which water types and carton bottle sizes can I discuss?',
-           'Our existing range includes natural mineral water, packaged drinking water and '
-           'alkaline water. These location pages show 330 ml, 500 ml and 750 ml carton bottles. '
-           'Ask the team to confirm the available water and size combination for your order.'],
+          ['Where is water for Hyderabad filled, and which sizes can I order?',
+           'Packaged drinking water for Hyderabad is filled at our own plant in Hyderabad, so your '
+           'cartons travel across town, not across the country. Natural mineral water comes from '
+           'our Panchkula plant in Haryana. Choose natural mineral, packaged drinking or alkaline '
+           'water in 330 ml, 500 ml or 750 ml carton bottles; your quote names the plant for your '
+           'order.'],
           ['What affects the price and production quantity?',
-           'The water type, carton bottle size, quantity, number of artworks and delivery location '
-           'affect the proposal. Confirm the production quantity per design and the full delivery '
-           'arrangement rather than assuming a standard minimum or freight cost.']],
+           'Five things set the price: water type, carton size, quantity, number of designs and '
+           'delivery distance. Larger runs per design lower the cost per carton, and freight falls '
+           'when a nearby plant fills your order. Share your numbers and your quote shows the '
+           'minimum per design with delivery included.']],
   'desc': 'Custom branded water carton manufacturers serving Hyderabad. Paper carton bottles for '
           'offices, hotels and events. Request a quote.',
   'answer': 'Branded carton bottle water can serve two different needs in Hyderabad: recurring '
@@ -335,7 +344,10 @@ CITIES = [{'city': 'Goa',
              'approves the print proof.'],
             ['Confirm site allocations',
              'Share quantities, receiving contacts and required dates for each Hyderabad delivery '
-             'location.']]},
+             'location.']],
+  'plant': 'Packaged drinking water for Hyderabad is filled at our own plant in Hyderabad, so your '
+           'cartons travel across town, not across the country. Natural mineral water comes from '
+           'our Panchkula plant in Haryana.'},
  {'city': 'Chennai',
   'state': 'Tamil Nadu',
   'slug': 'chennai',
@@ -363,14 +375,16 @@ CITIES = [{'city': 'Goa',
           ['Can we print a menu QR code on the carton bottle?',
            'Yes. Supply a link you can maintain and test the code on the proof before printing. '
            'Keep the destination current if the menu changes.'],
-          ['Which water types and carton bottle sizes can I discuss?',
-           'Our existing range includes natural mineral water, packaged drinking water and '
-           'alkaline water. These location pages show 330 ml, 500 ml and 750 ml carton bottles. '
-           'Ask the team to confirm the available water and size combination for your order.'],
+          ['Where is water for Chennai filled, and which sizes can I order?',
+           'Packaged drinking water for Chennai is filled at our Bangalore and Coimbatore plants, '
+           'the two closest to the city. Natural mineral water comes from our Panchkula plant in '
+           'Haryana. Choose natural mineral, packaged drinking or alkaline water in 330 ml, 500 ml '
+           'or 750 ml carton bottles; your quote names the plant for your order.'],
           ['What affects the price and production quantity?',
-           'The water type, carton bottle size, quantity, number of artworks and delivery location '
-           'affect the proposal. Confirm the production quantity per design and the full delivery '
-           'arrangement rather than assuming a standard minimum or freight cost.']],
+           'Five things set the price: water type, carton size, quantity, number of designs and '
+           'delivery distance. Larger runs per design lower the cost per carton, and freight falls '
+           'when a nearby plant fills your order. Share your numbers and your quote shows the '
+           'minimum per design with delivery included.']],
   'desc': 'Custom branded water carton manufacturers serving Chennai. Paper carton bottles for '
           'restaurants, offices and weddings. Request a quote.',
   'answer': 'A Chennai restaurant may need water for dine-in service and delivery orders, while a '
@@ -385,7 +399,10 @@ CITIES = [{'city': 'Goa',
              'on the proof.'],
             ['Plan the receiving point',
              'Provide each delivery address, receiving hours and required date so logistics can be '
-             'included in the proposal.']]},
+             'included in the proposal.']],
+  'plant': 'Packaged drinking water for Chennai is filled at our Bangalore and Coimbatore plants, '
+           'the two closest to the city. Natural mineral water comes from our Panchkula plant in '
+           'Haryana.'},
  {'city': 'Coimbatore',
   'state': 'Tamil Nadu',
   'slug': 'coimbatore',
@@ -396,32 +413,33 @@ CITIES = [{'city': 'Goa',
           'and private label brands. Serve or sell your own water in paper carton bottles with '
           'sourcing, filling, artwork and delivery support.',
   'why': 'Coimbatore is included in our existing packaged drinking water production information. '
-         'Confirm the filling site and available water for your specific order rather than '
-         'assuming every water type comes from the same plant. For a new brand, plan the first '
-         'order around the outlets or channels that will actually receive it.',
+         'Each water type is filled at its own plant, and your quote names the site for your '
+         'order. For a new brand, plan the first order around the outlets or channels that will '
+         'actually receive it.',
   'uses': ['private', 'corporate', 'hotels'],
   'faq': [['Is packaged drinking water produced in Coimbatore?',
            'Coimbatore is listed in our existing packaged drinking water production information. '
            'The team will confirm the plant and water option for your specific order.'],
           ['Can I launch a private label water brand from Coimbatore?',
            'Yes. Share your intended market, sales channels, carton bottle size and estimated '
-           'launch volume. The team can assess production without you setting up your own filling '
-           'line.'],
+           'launch volume. We handle production, so you never set up a filling line of your own.'],
           ['Can Coimbatore hotels and offices order branded water?',
            'Yes. Share the expected recurring usage and separate any opening, conference or '
            'banquet requirement from that forecast.'],
           ['How do we choose between a hospitality order and a retail launch?',
            'Tell the team whether you will serve the water to guests or sell it through outlets or '
-           'distributors. That determines the commercial brief, artwork planning and delivery '
-           'quantities to discuss.'],
-          ['Which water types and carton bottle sizes can I discuss?',
-           'Our existing range includes natural mineral water, packaged drinking water and '
-           'alkaline water. These location pages show 330 ml, 500 ml and 750 ml carton bottles. '
-           'Ask the team to confirm the available water and size combination for your order.'],
+           'distributors. That shapes the brief, the artwork plan and the delivery quantities.'],
+          ['Where is water for Coimbatore filled, and which sizes can I order?',
+           'Packaged drinking water is filled at our own plant in Coimbatore, so orders for the '
+           'city stay local from filling to delivery. Natural mineral water comes from our '
+           'Panchkula plant in Haryana. Choose natural mineral, packaged drinking or alkaline '
+           'water in 330 ml, 500 ml or 750 ml carton bottles; your quote names the plant for your '
+           'order.'],
           ['What affects the price and production quantity?',
-           'The water type, carton bottle size, quantity, number of artworks and delivery location '
-           'affect the proposal. Confirm the production quantity per design and the full delivery '
-           'arrangement rather than assuming a standard minimum or freight cost.']],
+           'Five things set the price: water type, carton size, quantity, number of designs and '
+           'delivery distance. Larger runs per design lower the cost per carton, and freight falls '
+           'when a nearby plant fills your order. Share your numbers and your quote shows the '
+           'minimum per design with delivery included.']],
   'desc': 'Custom branded water carton manufacturers serving Coimbatore. Paper carton bottles for '
           'hotels and private label brands. Request a quote.',
   'answer': 'For water in Coimbatore, first decide whether the order is for guest service or for a '
@@ -435,8 +453,11 @@ CITIES = [{'city': 'Goa',
              'Choose a water type and carton bottle size, then review the available specifications '
              'and approved artwork.'],
             ['Confirm production and delivery',
-             'Ask for the filling site, production quantity and receiving arrangements to be '
-             'confirmed before planning your launch.']]},
+             'Your quote confirms the filling site, production quantity and receiving plan before '
+             'you set the launch.']],
+  'plant': 'Packaged drinking water is filled at our own plant in Coimbatore, so orders for the '
+           'city stay local from filling to delivery. Natural mineral water comes from our '
+           'Panchkula plant in Haryana.'},
  {'city': 'Gurgaon',
   'state': 'Haryana',
   'slug': 'gurgaon',
@@ -453,24 +474,26 @@ CITIES = [{'city': 'Goa',
   'uses': ['corporate', 'hotels', 'restaurants'],
   'faq': [['Do you supply branded water in both Gurgaon and Gurugram?',
            'Gurgaon and Gurugram refer to the same city. Include your full delivery address and '
-           'site details so the team can assess the supply plan.'],
+           'site details so we can plan supply.'],
           ['Can we use one company design for repeat office orders?',
            'Yes. Keep the approved artwork reference and share the next quantity and required '
-           'date. Confirm current production timing and commercial terms for each order.'],
+           'date. Each quote confirms production timing and terms.'],
           ['Can you plan supply for more than one Gurgaon office?',
-           'List each address, quantity and receiving contact. The team will assess the delivery '
-           'arrangement alongside the production proposal.'],
+           'List each address, quantity and receiving contact. We plan delivery in the same '
+           'proposal as production.'],
           ['Can a Gurgaon hotel order its own carton bottle water?',
-           'Yes. Send room and outlet usage estimates and any separate banquet demand. Discuss the '
+           'Yes. Send room and outlet usage estimates and any separate banquet demand. Choose the '
            'water type and size before approving the property design.'],
-          ['Which water types and carton bottle sizes can I discuss?',
-           'Our existing range includes natural mineral water, packaged drinking water and '
-           'alkaline water. These location pages show 330 ml, 500 ml and 750 ml carton bottles. '
-           'Ask the team to confirm the available water and size combination for your order.'],
+          ['Where is water for Gurgaon filled, and which sizes can I order?',
+           'Natural mineral water for Gurgaon is filled at our Panchkula plant, in the same state '
+           'of Haryana. Packaged drinking water is filled at our Hyderabad plant. Choose natural '
+           'mineral, packaged drinking or alkaline water in 330 ml, 500 ml or 750 ml carton '
+           'bottles; your quote names the plant for your order.'],
           ['What affects the price and production quantity?',
-           'The water type, carton bottle size, quantity, number of artworks and delivery location '
-           'affect the proposal. Confirm the production quantity per design and the full delivery '
-           'arrangement rather than assuming a standard minimum or freight cost.']],
+           'Five things set the price: water type, carton size, quantity, number of designs and '
+           'delivery distance. Larger runs per design lower the cost per carton, and freight falls '
+           'when a nearby plant fills your order. Share your numbers and your quote shows the '
+           'minimum per design with delivery included.']],
   'desc': 'Custom branded water carton manufacturers serving Gurgaon. Paper carton bottles for '
           'offices, hotels and events. Request a quote.',
   'answer': 'For corporate branded water in Gurgaon, separate regular meeting-room use from '
@@ -486,7 +509,9 @@ CITIES = [{'city': 'Goa',
              'Nominate the final approver.'],
             ['Confirm office receiving',
              'List the delivery addresses, quantities, receiving contacts and access arrangements '
-             'for each site.']]},
+             'for each site.']],
+  'plant': 'Natural mineral water for Gurgaon is filled at our Panchkula plant, in the same state '
+           'of Haryana. Packaged drinking water is filled at our Hyderabad plant.'},
  {'city': 'Chandigarh',
   'state': 'Chandigarh',
   'slug': 'chandigarh',
@@ -497,9 +522,8 @@ CITIES = [{'city': 'Goa',
           'venues and planners. Print your identity on paper carton bottles for daily service or a '
           'celebration with its own design.',
   'why': 'For a wedding or hotel event, name one person to collect design feedback and approve the '
-         'final proof. If venues in Chandigarh and nearby Tricity locations are involved, provide '
-         'the exact address for each rather than assuming one delivery point covers them all. Ask '
-         'the team to confirm supply for every location.',
+         'final proof. If venues across Chandigarh, Mohali and Panchkula are involved, give the '
+         'exact address for each. Your quote confirms supply for every location.',
   'uses': ['cafes', 'weddings', 'hotels'],
   'faq': [['Can Chandigarh cafes order their own branded carton bottles?',
            'Yes. Share expected water usage, the preferred size and whether it is for counter '
@@ -508,19 +532,21 @@ CITIES = [{'city': 'Goa',
            'Yes. Chandigarh is included in our wedding enquiry form. Send the function dates, '
            'guest counts, venue details and the number of designs required.'],
           ['Can an order include venues outside Chandigarh?',
-           'Include the exact address and quantity for each venue, including nearby locations. Ask '
-           'the team to confirm the delivery plan and commercial terms for all sites.'],
+           'Include the exact address and quantity for each venue, including nearby locations. One '
+           'quote confirms the delivery plan and terms for every site.'],
           ['Who should approve wedding carton bottle artwork?',
            'The couple or planner should nominate one final approver. Check names, dates, '
            'monograms and QR links on each proof before printing.'],
-          ['Which water types and carton bottle sizes can I discuss?',
-           'Our existing range includes natural mineral water, packaged drinking water and '
-           'alkaline water. These location pages show 330 ml, 500 ml and 750 ml carton bottles. '
-           'Ask the team to confirm the available water and size combination for your order.'],
+          ['Where is water for Chandigarh filled, and which sizes can I order?',
+           'Our Panchkula plant sits in the Chandigarh Tricity, so natural mineral water for '
+           'Chandigarh is filled next door. Packaged drinking water is filled at our Hyderabad '
+           'plant. Choose natural mineral, packaged drinking or alkaline water in 330 ml, 500 ml '
+           'or 750 ml carton bottles; your quote names the plant for your order.'],
           ['What affects the price and production quantity?',
-           'The water type, carton bottle size, quantity, number of artworks and delivery location '
-           'affect the proposal. Confirm the production quantity per design and the full delivery '
-           'arrangement rather than assuming a standard minimum or freight cost.']],
+           'Five things set the price: water type, carton size, quantity, number of designs and '
+           'delivery distance. Larger runs per design lower the cost per carton, and freight falls '
+           'when a nearby plant fills your order. Share your numbers and your quote shows the '
+           'minimum per design with delivery included.']],
   'desc': 'Custom branded water carton manufacturers serving Chandigarh. Paper carton bottles for '
           'cafes, hotels and weddings. Request a quote.',
   'answer': 'A Chandigarh cafe can use a house design for counter and table service; a wedding '
@@ -535,7 +561,10 @@ CITIES = [{'city': 'Goa',
              'and QR links.'],
             ['Confirm venue allocations',
              'Give the quantity and receiving contact for each delivery point and agree the '
-             'schedule before production.']]},
+             'schedule before production.']],
+  'plant': 'Our Panchkula plant sits in the Chandigarh Tricity, so natural mineral water for '
+           'Chandigarh is filled next door. Packaged drinking water is filled at our Hyderabad '
+           'plant.'},
  {'city': 'Punjab',
   'state': 'Punjab',
   'slug': 'punjab',
@@ -555,7 +584,7 @@ CITIES = [{'city': 'Goa',
            'venue address under special requirements so supply can be checked.'],
           ['Can a Punjab banquet hall order a regular house-water design?',
            'Yes. Share expected recurring usage separately from individual wedding requirements. '
-           'Discuss the size, water type and printing quantity for your venue artwork.'],
+           'Choose the size, water type and printing quantity for your venue artwork.'],
           ['Can one wedding order have several designs?',
            'Yes. List the design and quantity for each function. Each artwork needs approval and a '
            'confirmed production quantity before printing.'],
@@ -563,14 +592,17 @@ CITIES = [{'city': 'Goa',
            'Send the exact city, full venue address, receiving contact, required date and quantity '
            'at each location. Confirm any split deliveries with the team before approving the '
            'order.'],
-          ['Which water types and carton bottle sizes can I discuss?',
-           'Our existing range includes natural mineral water, packaged drinking water and '
-           'alkaline water. These location pages show 330 ml, 500 ml and 750 ml carton bottles. '
-           'Ask the team to confirm the available water and size combination for your order.'],
+          ['Where is water for Punjab filled, and which sizes can I order?',
+           'Natural mineral water for Punjab is filled at our Panchkula plant, beside Chandigarh '
+           'and Mohali, a short run to Ludhiana, Amritsar and Jalandhar. Packaged drinking water '
+           'is filled at our Hyderabad plant. Choose natural mineral, packaged drinking or '
+           'alkaline water in 330 ml, 500 ml or 750 ml carton bottles; your quote names the plant '
+           'for your order.'],
           ['What affects the price and production quantity?',
-           'The water type, carton bottle size, quantity, number of artworks and delivery location '
-           'affect the proposal. Confirm the production quantity per design and the full delivery '
-           'arrangement rather than assuming a standard minimum or freight cost.']],
+           'Five things set the price: water type, carton size, quantity, number of designs and '
+           'delivery distance. Larger runs per design lower the cost per carton, and freight falls '
+           'when a nearby plant fills your order. Share your numbers and your quote shows the '
+           'minimum per design with delivery included.']],
   'desc': 'Custom branded water carton manufacturers serving Punjab. Paper carton bottles for '
           'weddings and banquet venues. Request a quote.',
   'answer': 'For a Punjab water order, the delivery city and serving occasion matter as much as '
@@ -585,7 +617,10 @@ CITIES = [{'city': 'Goa',
              'confirm the quantity per design.'],
             ['Agree delivery before the event',
              'Provide the first serving date, storage arrangements and site allocations so the '
-             'team can confirm the supply schedule.']]},
+             'team can confirm the supply schedule.']],
+  'plant': 'Natural mineral water for Punjab is filled at our Panchkula plant, beside Chandigarh '
+           'and Mohali, a short run to Ludhiana, Amritsar and Jalandhar. Packaged drinking water '
+           'is filled at our Hyderabad plant.'},
  {'city': 'Indore',
   'state': 'Madhya Pradesh',
   'slug': 'indore',
@@ -604,22 +639,24 @@ CITIES = [{'city': 'Goa',
            'Yes. Provide a menu link you control and test the QR code on the artwork proof. Keep '
            'the destination current when the menu changes.'],
           ['Can a cafe order carton bottles for takeaway water?',
-           'Yes. Share the expected takeaway usage and preferred size. The team can discuss the '
-           'production quantity and storage needs for your first order.'],
+           'Yes. Share the expected takeaway usage and preferred size. We size your first order '
+           'around production and your storage space.'],
           ['Can Indore companies order water for a conference?',
            'Yes. Send the date, attendee estimate, serving points and delivery address, along with '
            'company and sponsor artwork requirements.'],
           ['Does a QR code automatically provide campaign reports?',
            'No. Printing the code does not create a reporting service. Use a destination or '
            'tracking setup you manage if you want to measure scans.'],
-          ['Which water types and carton bottle sizes can I discuss?',
-           'Our existing range includes natural mineral water, packaged drinking water and '
-           'alkaline water. These location pages show 330 ml, 500 ml and 750 ml carton bottles. '
-           'Ask the team to confirm the available water and size combination for your order.'],
+          ['Where is water for Indore filled, and which sizes can I order?',
+           'Water for Indore is filled at our Hyderabad plant for packaged drinking water, or our '
+           'Panchkula plant for natural mineral water, whichever suits your order and delivery '
+           'date. Choose natural mineral, packaged drinking or alkaline water in 330 ml, 500 ml or '
+           '750 ml carton bottles; your quote names the plant for your order.'],
           ['What affects the price and production quantity?',
-           'The water type, carton bottle size, quantity, number of artworks and delivery location '
-           'affect the proposal. Confirm the production quantity per design and the full delivery '
-           'arrangement rather than assuming a standard minimum or freight cost.']],
+           'Five things set the price: water type, carton size, quantity, number of designs and '
+           'delivery distance. Larger runs per design lower the cost per carton, and freight falls '
+           'when a nearby plant fills your order. Share your numbers and your quote shows the '
+           'minimum per design with delivery included.']],
   'desc': 'Custom branded water carton manufacturers serving Indore. Paper carton bottles for '
           'restaurants, cafes and events. Request a quote.',
   'answer': 'For branded water in Indore, choose the pack around the point of service: restaurant '
@@ -634,7 +671,10 @@ CITIES = [{'city': 'Goa',
              'before printing.'],
             ['Confirm the first order',
              'Share the delivery address, receiving arrangements and required date, with recurring '
-             'demand separated from event stock.']]},
+             'demand separated from event stock.']],
+  'plant': 'Water for Indore is filled at our Hyderabad plant for packaged drinking water, or our '
+           'Panchkula plant for natural mineral water, whichever suits your order and delivery '
+           'date.'},
  {'city': 'Gujarat',
   'state': 'Gujarat',
   'slug': 'gujarat',
@@ -651,25 +691,26 @@ CITIES = [{'city': 'Goa',
   'uses': ['private', 'weddings', 'corporate'],
   'faq': [['Can I launch a private label water brand in Gujarat?',
            'Yes. Share the water type, carton bottle size, intended sales channels and first-order '
-           'volume. The team can assess production and delivery without you setting up a filling '
-           'plant.'],
+           'volume. We handle production and delivery, so you never set up a filling plant.'],
           ['Which Gujarat wedding cities are included in your form?',
            'The wedding enquiry form lists Ahmedabad and Vadodara. For another city, include the '
            'venue details so the team can confirm supply.'],
           ['Can a Gujarat order include more than one delivery city?',
-           'List each city, address, quantity and required date. Confirm the delivery arrangement '
-           'and costs alongside the production proposal.'],
+           'List each city, address, quantity and required date. Delivery and costs are set out '
+           'alongside production in your proposal.'],
           ['Can we use different artwork for water variants?',
-           'Discuss the water types, sizes and design for each variant. Each artwork needs '
-           'approval and a confirmed printing quantity before production.'],
-          ['Which water types and carton bottle sizes can I discuss?',
-           'Our existing range includes natural mineral water, packaged drinking water and '
-           'alkaline water. These location pages show 330 ml, 500 ml and 750 ml carton bottles. '
-           'Ask the team to confirm the available water and size combination for your order.'],
+           'Choose the water type, size and design for each variant. Each artwork needs approval '
+           'and a confirmed printing quantity before production.'],
+          ['Where is water for Gujarat filled, and which sizes can I order?',
+           'Water for Gujarat is filled at our Hyderabad plant for packaged drinking water, or our '
+           'Panchkula plant for natural mineral water, and shipped to each delivery city on your '
+           'order. Choose natural mineral, packaged drinking or alkaline water in 330 ml, 500 ml '
+           'or 750 ml carton bottles; your quote names the plant for your order.'],
           ['What affects the price and production quantity?',
-           'The water type, carton bottle size, quantity, number of artworks and delivery location '
-           'affect the proposal. Confirm the production quantity per design and the full delivery '
-           'arrangement rather than assuming a standard minimum or freight cost.']],
+           'Five things set the price: water type, carton size, quantity, number of designs and '
+           'delivery distance. Larger runs per design lower the cost per carton, and freight falls '
+           'when a nearby plant fills your order. Share your numbers and your quote shows the '
+           'minimum per design with delivery included.']],
   'desc': 'Custom branded water carton manufacturers serving Gujarat. Paper carton bottles for '
           'water brands and events. Request a quote.',
   'answer': 'A Gujarat private label launch needs a product and sales-channel brief; a wedding or '
@@ -685,7 +726,10 @@ CITIES = [{'city': 'Goa',
              'quantity for each design.'],
             ['Allocate city deliveries',
              'List the receiving address, quantity, contact and required date for each city in '
-             'your supply plan.']]},
+             'your supply plan.']],
+  'plant': 'Water for Gujarat is filled at our Hyderabad plant for packaged drinking water, or our '
+           'Panchkula plant for natural mineral water, and shipped to each delivery city on your '
+           'order.'},
  {'city': 'Himachal Pradesh',
   'state': 'Himachal Pradesh',
   'slug': 'himachal-pradesh',
@@ -697,13 +741,12 @@ CITIES = [{'city': 'Goa',
           'plan based on your property’s location and receiving needs.',
   'why': 'A seasonal property needs an order forecast that reflects when guests will arrive and '
          'how much stock can be stored. Share the first required date and any receiving '
-         'restrictions. For recycling information, check what the local collection service accepts '
-         'rather than assuming every hill location has carton processing.',
+         'restrictions. Carton collection varies between hill towns, so check what your local '
+         'service accepts.',
   'uses': ['hotels', 'cafes', 'private'],
   'faq': [['Can hotels and homestays in Himachal Pradesh enquire?',
            'Yes. Share the property location, expected quantity and preferred carton bottle size. '
-           'The team will assess production requirements and delivery feasibility for the '
-           'address.'],
+           'We check production and delivery for your address and confirm both in the quote.'],
           ['What receiving details does a hill property need to provide?',
            'Include vehicle-access restrictions, unloading arrangements, a receiving contact and '
            'available storage. Give the town and full address as well as the required date.'],
@@ -714,14 +757,16 @@ CITIES = [{'city': 'Goa',
            'Our cartons are designed for recycling where carton collection and processing exist. '
            'Ask the local service whether it accepts composite beverage cartons before giving '
            'guests collection instructions.'],
-          ['Which water types and carton bottle sizes can I discuss?',
-           'Our existing range includes natural mineral water, packaged drinking water and '
-           'alkaline water. These location pages show 330 ml, 500 ml and 750 ml carton bottles. '
-           'Ask the team to confirm the available water and size combination for your order.'],
+          ['Where is water for Himachal Pradesh filled, and which sizes can I order?',
+           'Natural mineral water for Himachal Pradesh is filled at our Panchkula plant at the '
+           'foot of the Shivalik hills, the gateway to Himachal. A plant in Himachal Pradesh '
+           'itself is coming soon. Choose natural mineral, packaged drinking or alkaline water in '
+           '330 ml, 500 ml or 750 ml carton bottles; your quote names the plant for your order.'],
           ['What affects the price and production quantity?',
-           'The water type, carton bottle size, quantity, number of artworks and delivery location '
-           'affect the proposal. Confirm the production quantity per design and the full delivery '
-           'arrangement rather than assuming a standard minimum or freight cost.']],
+           'Five things set the price: water type, carton size, quantity, number of designs and '
+           'delivery distance. Larger runs per design lower the cost per carton, and freight falls '
+           'when a nearby plant fills your order. Share your numbers and your quote shows the '
+           'minimum per design with delivery included.']],
   'desc': 'Custom branded water carton manufacturers serving Himachal Pradesh. Paper carton '
           'bottles for hotels, cafes and water brands. Request a quote.',
   'answer': 'For a Himachal Pradesh property, include the town and full receiving address from the '
@@ -735,8 +780,11 @@ CITIES = [{'city': 'Goa',
              'Estimate room, cafe or restaurant demand and the storage space available. Choose a '
              'size and approve the property design.'],
             ['Confirm the supply schedule',
-             'Ask the team to confirm the water option, order quantity and delivery plan before '
-             'tying it to an opening or peak period.']]}]
+             'Lock the water, quantity and delivery plan with us before you tie the launch to an '
+             'opening or peak season.']],
+  'plant': 'Natural mineral water for Himachal Pradesh is filled at our Panchkula plant at the '
+           'foot of the Shivalik hills, the gateway to Himachal. A plant in Himachal Pradesh '
+           'itself is coming soon.'}]
 
 USE_LINK = {u["slug"].strip("/").split("-")[0]: u for u in USE_CASES}
 # Delhi, Kerala and Bengaluru stay at their article URLs.
@@ -782,7 +830,15 @@ def use_case_entry(u):
     sku = {"/wedding-water/": "wedding", "/hotel-water/": "hotel", "/restaurant-water/": "restaurant", "/cafe-water/": "cafe", "/corporate-water/": "corporate", "/events-water/": "run", "/private-label-water/": "mira"}[u["slug"]]
     file = {"mira": "private-label"}.get(sku, sku)
     wl = WL.get(u["slug"], {})
-    return dict(u, ink="#ffffff", cartons=f"{sku},nice,klyn", kicker=wl.get("eyebrow", u["kicker"]), image=f"{IMG}{file}-water-carton.webp", stat=STAT, extra="", extra_html=extra)
+    return dict(u, faq=u["faq"] + [CERT_FAQ], ink="#ffffff", cartons=f"{sku},nice,klyn", kicker=wl.get("eyebrow", u["kicker"]), image=f"{IMG}{file}-water-carton.webp", stat=STAT, extra="", extra_html=extra)
+
+
+CERT_FAQ = ["Is your water BIS certified and FSSAI licensed?",
+            "Yes. Packaged drinking water is made to IS 14543 and natural mineral water to IS 13428, the BIS standards for each, and both are filled at FSSAI-licensed plants."]
+
+
+def _join(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
 
 def city_entry(c):
@@ -791,6 +847,10 @@ def city_entry(c):
     use_links = [(f"{u['nav']} in {name}", u["slug"]) for u in uses]
     extra = (
         f"""
+  <section class="qa" aria-labelledby="plant-title">
+    <h2 id="plant-title" data-split>Where your {name} water is filled</h2>
+    <p class="answer" data-reveal>{c['plant']} <a href="/contract-manufacturing/#plants">See all four plants on the map</a>.</p>
+  </section>
   <section class="qa" aria-labelledby="why-title">
     <h2 id="why-title" data-split>Planning branded water supply in {name}</h2>
     <p class="answer" data-reveal>{c['why']}</p>
@@ -807,13 +867,13 @@ def city_entry(c):
         "kicker": f"Supply / {name}", "h1": f"Custom branded water carton manufacturers serving {name}", "lede": c["hook"],
         "answer_q": f"How do I choose custom branded water carton manufacturers for {name}?",
         "answer": c["answer"],
-        "range_title": f"Who orders branded water bottles in {name}",
+        "range_title": f"Branded water bottles for {_join([u['key'] for u in uses])} in {name}",
         "range": [card(f"{u['nav']}", f"{_use_line(u, name)}", USE_ART[u["slug"]]) for u in uses],
         "steps_title": f"How to order carton bottle water in {name}",
         "steps": c["steps"],
         "sizes": [330, 500, 750], "stat": STAT, "extra": "", "extra_html": extra,
         "closing": f"Put your brand <em>on the water in {name}.</em>",
-        "faq": c["faq"], "is_city": True,
+        "faq": c["faq"] + [CERT_FAQ], "is_city": True,
     }
 
 

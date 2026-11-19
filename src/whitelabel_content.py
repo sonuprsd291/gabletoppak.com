@@ -57,8 +57,8 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                               'artwork can cover four sides of the carton bottle.'],
                              ['Which sizes can we choose for wedding water?',
                               'The wedding range shown here includes 250 ml and 330 ml cartons. '
-                              'Tell us how you will serve the water at each function and ask the '
-                              'team to confirm the size and quantity for your order.'],
+                              'Tell us how the water will be served at each function and we '
+                              'recommend the size and quantity for each.'],
                              ['What is the minimum order for wedding water cartons?',
                               'Our wedding enquiry form starts at 5,000 cartons. Share your total '
                               'requirement and the number of designs; the team will confirm the '
@@ -138,7 +138,7 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                               'restaurants, meetings and banquets.'],
                              ['Choose water and sizes',
                               'Select natural mineral, packaged drinking or alkaline water and '
-                              'discuss sizes for each outlet.'],
+                              'choose a size for each outlet.'],
                              ['Approve the property artwork',
                               'Check the logo, service links and product information. Confirm '
                               'whether one design covers the group or each property has its own.'],
@@ -148,28 +148,28 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                    'closing': 'Your property’s welcome, down to the water.',
                    'faq': [['Which water types can a hotel choose?',
                             'Our current range includes natural mineral water, packaged drinking '
-                            'water and alkaline water. Ask the team to confirm availability for '
-                            'your property, chosen carton and order volume.'],
+                            'water and alkaline water. Your quote confirms availability for your '
+                            'property, carton and volume.'],
                            ['Which sizes suit rooms and banquets?',
                             'The hotel range includes 330 ml, 500 ml and 750 ml. Plan the size '
                             'around your serving style: a meeting place setting, an in-room '
                             'welcome and restaurant service may need different quantities.'],
                            ['Can a hotel group use one design across properties?',
-                            'Yes. Share the properties, delivery locations and quantities. You can '
-                            'discuss one group design or property-specific artwork, with '
-                            'production quantities confirmed for each design.'],
+                            'Yes. Share the properties, delivery locations and quantities. Choose '
+                            'one group design or artwork for each property; we set the production '
+                            'quantity for each design.'],
                            ['Can we print guest service QR codes?',
                             'Yes. Link to your guest directory, dining page or booking service. '
                             'Check the destination and scan the code on the proof before approving '
                             'production.'],
                            ['How should we plan recurring hotel orders?',
                             'Estimate normal usage separately from banquets and seasonal peaks. '
-                            'Share the forecast, receiving arrangements and storage capacity so '
-                            'the team can discuss order quantities and delivery planning.'],
+                            'Share your forecast, receiving arrangements and storage space, and we '
+                            'plan order sizes and deliveries around them.'],
                            ['How long does the first hotel water order take?',
                             'First delivery typically takes 3 to 5 weeks from artwork approval. '
-                            'Confirm the schedule for your volume and delivery location before '
-                            'tying it to a property opening or major event.']],
+                            'Your quote confirms the schedule for your volume and location, so you '
+                            'can plan around an opening or major event.']],
                    'title': 'Custom Water Bottles for Hotels in India | Gable Top Pak',
                    'desc': 'Custom water bottles for hotels in branded paper carton bottles. Plan '
                            'sizes for rooms, restaurants and banquets with Gable Top Pak. Request '
@@ -214,8 +214,8 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                                     'Use a side panel for a short note about your kitchen, '
                                     'ingredients or neighbourhood.'],
                                    ['Outlet and occasion designs',
-                                    'Discuss separate artwork for branches, special menus or venue '
-                                    'events when planning production quantities.']],
+                                    'Branches, special menus and venue events can each have their '
+                                    'own artwork, printed in its own quantity.']],
                         'sizes': [['500 ml',
                                    'An individual serve for dine-in, takeaway or delivery orders.'],
                                   ['750 ml',
@@ -301,8 +301,8 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                               'Tell customers about your beans, bakers or neighbourhood in a short '
                               'side-panel story.'],
                              ['Seasonal artwork',
-                              'Discuss artwork for a future seasonal order, with the printing '
-                              'quantity and schedule confirmed before the design is approved.']],
+                              'Send seasonal artwork with your next order; we confirm the print '
+                              'quantity and schedule before you approve it.']],
                   'sizes': [['250 ml', 'A compact serve alongside a snack or in a takeaway bag.'],
                             ['330 ml',
                              'For counter sales, cafe tables and customers taking water with '
@@ -311,8 +311,8 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                              'Tell us about your counter, table service and takeaway sales, along '
                              'with expected water usage.'],
                             ['Choose the pack',
-                             'Discuss the size, water type and first-order quantity in relation to '
-                             'storage and replenishment.'],
+                             'Choose the size, water type and first-order quantity around your '
+                             'storage and restocking.'],
                             ['Make it your design',
                              'Send your logo, colours and menu or loyalty link. Approve the carton '
                              'artwork before printing.'],
@@ -333,18 +333,18 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                            'maintained destination lets you update the menu or loyalty information '
                            'without changing the printed link.'],
                           ['Can we change the artwork for another season?',
-                           'Yes. Discuss the new design when planning the next order. Printing '
+                           'Yes. Send the new design when you plan the next order. Printing '
                            'quantity, proof approval and production timing need to be confirmed '
                            'for each artwork.'],
                           ['Does carton water also suit takeaway service?',
                            'A resealable cap makes the format suitable to consider for takeaway. '
-                           'Share the size and expected volume so the team can assess the order '
-                           'alongside your storage and serving needs.'],
+                           'Share the size and expected volume, and we size the order to your '
+                           'storage and serving needs.'],
                           ['Can you help with packaging for a dairy-based cafe drink?',
                            'Gable top cartons are also used for refrigerated dairy drinks. See <a '
-                           'href="/dairy-in-gabletop-pak/">milk carton packaging</a> and send the '
-                           'formulation, filling and cold-chain requirements for a separate '
-                           'assessment.']],
+                           'href="/dairy-in-gabletop-pak/">milk carton packaging</a> and send us '
+                           'the formulation, filling and cold-chain needs; dairy drinks are '
+                           'planned separately.']],
                   'title': 'Branded Water Bottles for Cafes | Gable Top Pak',
                   'desc': 'Branded water bottles for cafes in printed paper carton bottles. Add '
                           'your logo and menu QR for counter and takeaway service. Request a '
@@ -411,21 +411,21 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                        'closing': 'Your company’s identity at every meeting.',
                        'faq': [['Can we order company logo water for everyday office use?',
                                 'Yes. Share estimated monthly usage, preferred size and delivery '
-                                'addresses. Discuss a reusable company design for repeat orders '
-                                'and keep event-specific requirements separate.'],
+                                'addresses. Use one company design for repeat orders and keep '
+                                'event artwork separate.'],
                                ['Can we create artwork for one conference or launch?',
                                 'Yes. Share the date, attendee estimate and event artwork early. '
                                 'Confirm the printing quantity for that design and the delivery '
                                 'schedule before approving production.'],
                                ['Can several offices receive the same design?',
-                                'List each office address, quantity and receiving contact. The '
-                                'team will assess the delivery arrangement and confirm whether a '
-                                'shared production order suits your requirements.'],
+                                'List each office address, quantity and receiving contact. We plan '
+                                'delivery to each office and tell you whether one shared '
+                                'production run covers them all.'],
                                ['Can the cartons be used in a sponsored water campaign?',
                                 'Yes. For water distributed free to recipients with '
                                 'advertiser-funded artwork, see our <a '
                                 'href="/free-water-campaign/">free water advertising service</a>. '
-                                'Confirm the campaign and distribution responsibilities '
+                                'Campaign and distribution responsibilities are agreed '
                                 'separately.'],
                                ['How does the planting programme relate to our order?',
                                 'Under the Grow Billion Trees programme, every 1,000 Gable Top Pak '
@@ -461,9 +461,8 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                             'identity on a printed paperboard carton bottle. Use the panels for '
                             'the event name, sponsor artwork and a QR code to the programme or '
                             'venue map. Confirm the attendee estimate, distribution points and '
-                            'delivery deadline early. For sports events, choose the pack size and '
-                            'serving method with the organiser rather than assuming one format '
-                            'suits every station.',
+                            'delivery deadline early. For sports events, we match the pack size to '
+                            'each station with the organiser.',
                     'tags': ['Marathons and runs',
                              'Music festivals',
                              'Concerts',
@@ -509,8 +508,8 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                              'printing.'],
                             ['Can we order water for a marathon or sports event?',
                              'Share the route or venue, participant estimate, serving points and '
-                             'deadline. Discuss the pack size and handout method with the '
-                             'organiser so the carton format suits the event plan.'],
+                             'deadline. We agree the pack size and handout method with the '
+                             'organiser so the cartons fit the event plan.'],
                             ['Are QR scan reports included with the cartons?',
                              'Printing a QR code does not automatically provide reporting. Use a '
                              'destination or tracking service you manage, and agree the '
@@ -539,7 +538,7 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                             'carry your brand around the venue.',
                     'uses_title': 'Branded water across your event',
                     'prints_title': 'Plan the event and sponsor panels',
-                    'sizes_title': 'Event carton bottle sizes to discuss with your organiser',
+                    'sizes_title': 'Event carton bottle sizes for every station',
                     'steps_title': 'From event brief to venue delivery',
                     'hub_copy': 'Event water is part of our <a '
                                 'href="/white-labeling-services/">white label water service</a>. '
@@ -580,8 +579,7 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                                        'Add a maintained website or QR destination for product '
                                        'details, stockist information or future orders.']],
                            'sizes': [['250 ml',
-                                      'A compact option to discuss for hospitality, events or '
-                                      'sampling.'],
+                                      'A compact size for hospitality, events and sampling.'],
                                      ['330 ml',
                                       'For on-the-go service and hospitality placements.'],
                                      ['500 ml',
@@ -594,9 +592,8 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                                       'Share who will buy the water, where it will be sold and the '
                                       'expected launch volume.'],
                                      ['Build the product brief',
-                                      'Choose the water type and carton size. Discuss current '
-                                      'specifications, filling requirements and the delivery '
-                                      'market.'],
+                                      'Choose the water type and carton size. Bring your '
+                                      'specifications, filling requirements and delivery market.'],
                                      ['Approve the brand and pack',
                                       'Prepare the logo, artwork and product information, then '
                                       'check the proof and commercial proposal before production.'],
@@ -614,33 +611,33 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                                     'Both involve water supplied under your brand. The terms can '
                                     'overlap; a private label brief often focuses on developing a '
                                     'retail range, while white label orders also include branded '
-                                    'water for hospitality and events. Agree the exact water, '
-                                    'packaging and production requirements in your proposal.'],
+                                    'water for hospitality and events. Your proposal sets out the '
+                                    'exact water, packaging and production plan.'],
                                    ['Can we start a water brand without owning a filling plant?',
-                                    'Yes. You can discuss a production arrangement with Gable Top '
-                                    'Pak rather than setting up your own filling line. Share your '
-                                    'market, water type and expected volume so the team can assess '
-                                    'a practical starting order.'],
-                                   ['Which water types and carton sizes can we discuss?',
+                                    'Yes. Gable Top Pak fills it at our plants, so you never need '
+                                    'a filling line of your own. Share your market, water type and '
+                                    'expected volume, and we recommend a practical starting '
+                                    'order.'],
+                                   ['Which water types and carton sizes can we choose?',
                                     'Our existing range includes natural mineral, packaged '
                                     'drinking and alkaline water. This page shows 250 ml, 330 ml, '
-                                    '500 ml and 750 ml cartons. Confirm the available water and '
-                                    'size combination for your production order.'],
+                                    '500 ml and 750 ml cartons. Your quote confirms the water and '
+                                    'size combination for your order.'],
                                    ['What determines the minimum order and price?',
                                     'The chosen water, carton size, total quantity, number of '
-                                    'artworks and delivery plan affect the proposal. Ask for the '
-                                    'confirmed production quantity per design and full commercial '
-                                    'terms for your intended range.'],
+                                    'artworks and delivery plan affect the proposal. Your quote '
+                                    'states the minimum per design and full commercial terms for '
+                                    'your range.'],
                                    ['Can we use our own specifications and artwork?',
-                                    'Send your proposed requirements and artwork for assessment. '
-                                    'Finalise the available water specifications, product '
-                                    'information, carton format and production responsibilities '
-                                    'with the team before approving the pack.'],
+                                    'Yes. Send your requirements and artwork, and we check them '
+                                    'before production. Finalise the available water '
+                                    'specifications, product information, carton format and '
+                                    'production responsibilities with the team before approving '
+                                    'the pack.'],
                                    ['How long does it take to receive the first order?',
                                     'First delivery typically takes 3 to 5 weeks from artwork '
-                                    'approval. Brand development, specification discussions and '
-                                    'artwork preparation take place before that point, so include '
-                                    'them in the launch schedule.']],
+                                    'approval. Brand development, specifications and artwork come '
+                                    'before that, so build them into your launch schedule.']],
                            'title': 'Private Label Water Manufacturer in India | Gable Top Pak',
                            'desc': 'Private label water manufacturer for branded paper carton '
                                    'bottles. Plan your water type, artwork, filling and delivery '
@@ -660,5 +657,4 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                                        'cartons</a> for the packaging range. If you have a defined '
                                        'production brief, explore <a '
                                        'href="/contract-manufacturing/">water contract '
-                                       'manufacturing</a> and discuss the specifications with our '
-                                       'team.'}}
+                                       'manufacturing</a> and send us your specifications.'}}
