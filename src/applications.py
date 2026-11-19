@@ -376,20 +376,11 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
 
 EXTRAS = {
     "water_map": """
-  <section class="net" aria-labelledby="net-title">
-    <div class="net__copy">
-      <p class="eyebrow">Production</p>
-      <h2 id="net-title" data-split>Filled close to your market</h2>
-      <p class="lede">Use the production information below to discuss a filling site for your water type and delivery market. Confirm availability, freight and the schedule for your specific order.</p>
-      <div class="net__lists">
-        <div><h3>Natural mineral water</h3><ul><li>Haryana</li><li>Maharashtra</li><li>Uttarakhand</li><li class="soon">Himachal Pradesh <i>Coming soon</i></li></ul></div>
-        <div><h3>Packaged drinking water</h3><ul><li>Coimbatore</li><li class="soon">West Bengal <i>Coming soon</i></li><li class="soon">Assam <i>Coming soon</i></li><li class="soon">Karnataka <i>Coming soon</i></li></ul></div>
-      </div>
-    </div>
-    <div class="net__map" data-map data-reveal>
-      <img src="/assets/img/map/india-co-packing-map.webp" width="1536" height="1536" alt="Map of India with highlighted co-packing states" loading="lazy">
-      <i style="left:45%;top:27.5%"></i><i style="left:42.5%;top:34%"></i><i style="left:29.5%;top:47.5%"></i><i style="left:39%;top:56.5%"></i><i style="left:64.5%;top:47%"></i><i style="left:39%;top:67.5%"></i><i style="left:46.5%;top:75.5%"></i>
-    </div>
+  <section class="band band--ink" id="plants" aria-labelledby="plants-title">
+    <p class="eyebrow">Our water plants</p>
+    <h2 id="plants-title" data-split>Filled close to <em>your market</em></h2>
+    <p class="lede" style="max-width:34em;margin:clamp(14px,1.6vw,22px) 0 8px">The filling site shapes freight, the water types on offer and your delivery schedule. Tap a water type to see where it is filled today; we confirm the site and timing with your quote.</p>
+    {{> wmap}}
   </section>""",
     "facility_oil": """
   <section class="fac" aria-labelledby="fac-title">
