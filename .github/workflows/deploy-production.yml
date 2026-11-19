@@ -1,0 +1,73 @@
+# Deploys the static pages, assets, blog theme, .htaccess, robots.txt and sitemaps from stage/ to the LIVE site
+# (gabletoppak.com, public_html) over FTP. Manual only: Actions > Deploy production > Run workflow, type LIVE.
+# Owner's decision, 19 Nov 2026: the live site is updated through this workflow.
+#
+# Safe by design:
+# - Never runs on push. Needs the word LIVE typed in the confirm box.
+# - Uploads only files that changed since the last deploy (state file on the server).
+# - Never deletes anything it did not upload: WordPress core, plugins, uploads, wp-config.php, caches and the
+#   database are untouched.
+#
+# Secrets (GitHub repo > Settings > Secrets and variables > Actions), entered by the owner only:
+#   PROD_FTP_HOST      FTP host IP from hPanel > Files > FTP Accounts (no ftp://)
+#   PROD_FTP_USER      an FTP account whose directory is public_html
+#   PROD_FTP_PASSWORD  its password
+name: Deploy production
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type LIVE to deploy to gabletoppak.com"
+        required: true
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Require confirmation
+        run: test "${{ github.event.inputs.confirm }}" = "LIVE"
+
+      - uses: actions/checkout@v4
+
+      - name: Refuse to deploy without the built site
+        run: test -f stage/index.html && test -f stage/.htaccess && test -f stage/wp-content/themes/gtp-blog/functions.php
+
+      - name: Upload changed files to public_html
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.PROD_FTP_HOST }}
+          username: ${{ secrets.PROD_FTP_USER }}
+          password: ${{ secrets.PROD_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./stage/
+          server-dir: ./
+          dangerous-clean-slate: false
+          state-name: .ftp-deploy-sync-state-production.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            wp-config.php
+            .ftp-deploy-sync-state*.json
+            _redirects
+            wp-admin/**
+            wp-includes/**
+            wp-content/plugins/**
+            wp-content/uploads/**
+            wp-content/mu-plugins/**
+            wp-content/themes/hello-elementor/**
+            wp-content/themes/twentytwentyfive/**
+            wp-content/index.php
+            wp-content/themes/index.php
+            wp-*.php
+            index.php
+            xmlrpc.php
+            license.txt
+            readme.html
+            default.php

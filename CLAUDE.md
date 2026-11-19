@@ -48,7 +48,7 @@ Add `[skip ci]` to a commit message to push without deploying.
 1. NEVER use Hostinger's "Deploy from GitHub" on a folder containing WordPress. It replaces the folder with the repo and deleted the staging WordPress twice on 1 Nov.
 2. Staging deploys only through `.github/workflows/deploy-staging.yml` (SamKirkland/FTP-Deploy-Action, `dangerous-clean-slate: false`): uploads changed files, never deletes files it did not upload, never uploads `wp-config.php`.
 3. FTP account for staging: `u699161282.claude`, directory `public_html/new` only. Secrets: `STAGING_FTP_HOST` (IP `91.108.107.204`, no `ftp://`), `STAGING_FTP_USER`, `STAGING_FTP_PASSWORD`. The main FTP account `u699161282` points at LIVE `public_html` — never use it for automated deploys.
-4. Production (`public_html`) is not wired up. Launch is a planned step with a full backup first.
+4. Production (`public_html`) went live on 19 Nov 2026. Updates go through `.github/workflows/deploy-production.yml` only: manual run, type LIVE to confirm, secrets `PROD_FTP_HOST`/`PROD_FTP_USER`/`PROD_FTP_PASSWORD` (owner enters them). Same safety as staging: changed files only, never deletes, never touches WordPress core, plugins, uploads, wp-config or the database. Ask the owner before every production run. Never use Hostinger's staging Publish again: it overwrites the live database and keeps the live `.htaccess`.
 5. Do not use the Hostinger MCP connector (owner's instruction).
 6. Zip uploads: build zips with 755 dirs / 644 files (an earlier zip carried 700/600 and the server returned 403 on assets).
 
