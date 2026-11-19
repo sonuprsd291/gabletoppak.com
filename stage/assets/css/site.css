@@ -1089,3 +1089,14 @@ table.compare--plain { padding: 0; background: none; }
   .has-3d .hero__cta { grid-template-columns: auto 1fr; }
   .has-3d .hero__cta .btn { min-height: 46px; font-size: 14px; padding: 0 14px; }
 }
+/* Phone hero v3: short lede, buttons side by side, hero sized to its content so no gap under the cartons */
+.only-phone { display: none; }
+@media (max-width: 899px) {
+  .only-phone { display: inline; }
+  .only-wide { display: none; }
+  .has-3d .hero__lede { text-wrap: balance; }
+  .has-3d .hero__lede { font-size: 16px; line-height: 1.45; max-width: 30ch; }
+  .has-3d .hero__cta { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .has-3d .hero__cta .btn { min-height: 48px; font-size: 15px; padding: 0 12px; }
+  .has-3d .hero__facts { gap: 6px 14px; }
+}
