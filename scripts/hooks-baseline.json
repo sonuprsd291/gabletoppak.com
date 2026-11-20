@@ -256,6 +256,18 @@
   "stage",
   "wmap"
  ],
+ "water-supplier-bengaluru/index.html": [
+  "footword",
+  "magnetic",
+  "mbar",
+  "mbar-quote",
+  "nav",
+  "reveal",
+  "reveal-group",
+  "sizes",
+  "split",
+  "stage"
+ ],
  "water-supplier-chandigarh/index.html": [
   "footword",
   "magnetic",
@@ -281,6 +293,18 @@
   "stage"
  ],
  "water-supplier-coimbatore/index.html": [
+  "footword",
+  "magnetic",
+  "mbar",
+  "mbar-quote",
+  "nav",
+  "reveal",
+  "reveal-group",
+  "sizes",
+  "split",
+  "stage"
+ ],
+ "water-supplier-delhi/index.html": [
   "footword",
   "magnetic",
   "mbar",
@@ -353,6 +377,18 @@
   "stage"
  ],
  "water-supplier-indore/index.html": [
+  "footword",
+  "magnetic",
+  "mbar",
+  "mbar-quote",
+  "nav",
+  "reveal",
+  "reveal-group",
+  "sizes",
+  "split",
+  "stage"
+ ],
+ "water-supplier-kerala/index.html": [
   "footword",
   "magnetic",
   "mbar",
