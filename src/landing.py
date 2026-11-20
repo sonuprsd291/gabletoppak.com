@@ -4,6 +4,7 @@ Facts come from the existing pages (sizes, materials, plants, timings). Keep eve
 prices, regulations or local offices. There are no offices in these cities, so city pages use Service schema with
 areaServed, never LocalBusiness (owner's decision, 6 Nov 2026).
 """
+import re
 from applications import render_application, wh
 
 STAT = ("9.3 Mt", "India emits about 9.3 million tonnes of plastic pollution a year, around a fifth of the global total.", "Cottom et al., Nature, 2024", "https://www.nature.com/articles/s41586-024-07758-6")
@@ -945,8 +946,17 @@ def _join(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
 
+def _kw(text, name):
+    """City pages target "white label water bottles <city>" (owner, 20 Nov 2026), not "water carton manufacturers"."""
+    text = re.sub(rf"Custom branded water carton manufacturers serving {re.escape(name)}\. Paper", f"White label water bottles in {name}: paper", text)
+    text = text.replace(f"Custom branded water carton manufacturers serving {name}", f"White label water bottles in {name}")
+    return text.replace("330 ml, 500 ml or 750 ml carton bottles", "250 to 750 ml carton bottles (natural mineral water up to 600 ml)") \
+               .replace("Choose 330 ml, 500 ml or 750 ml carton bottles", "Choose 250 to 750 ml carton bottles (natural mineral water up to 600 ml)")
+
+
 def city_entry(c):
     name = c["city"]
+    c = dict(c, hook=_kw(c["hook"], name), desc=_kw(c["desc"], name), faq=[[q, _kw(a, name)] for q, a in c["faq"]])
     x = CITY_X[name]
     uses = [USE_LINK[k.rstrip("s")] for k in c["uses"]]  # a wrong key must fail the build, not empty the page
     use_links = [(f"{u['nav']} in {name}", u["slug"]) for u in uses]
@@ -969,18 +979,18 @@ def city_entry(c):
     )
     return {
         "slug": f"/white-label-water-bottles-{c['slug']}/", "city_name": name, "state": c["state"],
-        "title": c.get("title", f"Custom Branded Water Carton Manufacturers — {name}"),
+        "title": c.get("title", f"White Label Water Bottles in {name} — Custom Branded Water"),
         "desc": c["desc"],
         "name": f"{name} water", "crumb": f"Water supplier in {name}", "word": c["word"],
         "flood": c["flood"], "flood2": c["flood2"], "ink": "#ffffff", "cartons": "hotel,wedding,corporate", "image": IMG + "hotel-water-carton-v2.webp",
-        "kicker": f"Supply / {name}", "h1": c.get("h1", f"Custom branded water carton manufacturers serving {name}"), "lede": c["hook"],
-        "answer_q": f"How do I choose custom branded water carton manufacturers for {name}?",
+        "kicker": f"Supply / {name}", "h1": c.get("h1", f"White label water bottles in {name}"), "lede": c["hook"],
+        "answer_q": f"How do I order white label water bottles in {name}?",
         "answer": c["answer"],
         "range_title": f"Branded water bottles for {_join([u['key'] for u in uses])} in {name}",
         "range": [card(f"{u['nav']}", f"{_use_line(u, name)}", USE_ART[u["slug"]]) for u in uses],
         "steps_title": x["steps_title"], "sizes_title": x["sizes_title"], "sizes_line": x["sizes_line"],
         "steps": c["steps"],
-        "sizes": [330, 500, 750], "stat": None, "extra": "", "extra_html": extra,
+        "sizes": [250, 330, 500, 600, 750], "stat": None, "extra": "", "extra_html": extra,
         "closing": f"Put your brand <em>on the water in {name}.</em>",
         "faq": c["faq"], "is_city": True,
     }
