@@ -895,7 +895,7 @@ NEW_CITIES = [
 CITIES = NEW_CITIES + CITIES
 
 USE_LINK = {u["slug"].strip("/").split("-")[0]: u for u in USE_CASES}
-CITY_LINKS = [(c["city"], f"/water-supplier-{c['slug']}/") for c in CITIES]
+CITY_LINKS = [(c["city"], f"/white-label-water-bottles-{c['slug']}/") for c in CITIES]
 HUB_ANCHOR = '<a href="/white-labeling-services/">white label water bottle service</a>'
 
 
@@ -968,7 +968,7 @@ def city_entry(c):
         + links_section(f"Branded water beyond {name}", [l for l in CITY_LINKS if l[0] != name][:6], "more-cities")
     )
     return {
-        "slug": f"/water-supplier-{c['slug']}/", "city_name": name, "state": c["state"],
+        "slug": f"/white-label-water-bottles-{c['slug']}/", "city_name": name, "state": c["state"],
         "title": c.get("title", f"Custom Branded Water Carton Manufacturers — {name}"),
         "desc": c["desc"],
         "name": f"{name} water", "crumb": f"Water supplier in {name}", "word": c["word"],

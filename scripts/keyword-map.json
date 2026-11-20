@@ -10,9 +10,9 @@
     "links_to": [
       "/white-labeling-services/",
       "/water-in-gabletop-pak/",
-      "/water-supplier-delhi/",
-      "/water-supplier-kerala/",
-      "/water-supplier-bengaluru/"
+      "/white-label-water-bottles-delhi/",
+      "/white-label-water-bottles-kerala/",
+      "/white-label-water-bottles-bengaluru/"
     ],
     "schema": [
       "Organization",
@@ -326,7 +326,7 @@
     ],
     "min_words": 500
   },
-  "/water-supplier-goa/": {
+  "/white-label-water-bottles-goa/": {
     "primary": "custom branded water carton manufacturers Goa",
     "secondary": [
       "water supplier Goa",
@@ -350,7 +350,7 @@
       "BreadcrumbList"
     ]
   },
-  "/water-supplier-hyderabad/": {
+  "/white-label-water-bottles-hyderabad/": {
     "primary": "custom branded water carton manufacturers Hyderabad",
     "secondary": [
       "water supplier Hyderabad",
@@ -374,7 +374,7 @@
       "BreadcrumbList"
     ]
   },
-  "/water-supplier-chennai/": {
+  "/white-label-water-bottles-chennai/": {
     "primary": "custom branded water carton manufacturers Chennai",
     "secondary": [
       "water supplier Chennai",
@@ -398,7 +398,7 @@
       "BreadcrumbList"
     ]
   },
-  "/water-supplier-coimbatore/": {
+  "/white-label-water-bottles-coimbatore/": {
     "primary": "custom branded water carton manufacturers Coimbatore",
     "secondary": [
       "water supplier Coimbatore",
@@ -422,7 +422,7 @@
       "BreadcrumbList"
     ]
   },
-  "/water-supplier-gurgaon/": {
+  "/white-label-water-bottles-gurgaon/": {
     "primary": "custom branded water carton manufacturers Gurgaon",
     "secondary": [
       "water supplier Gurgaon",
@@ -446,7 +446,7 @@
       "BreadcrumbList"
     ]
   },
-  "/water-supplier-chandigarh/": {
+  "/white-label-water-bottles-chandigarh/": {
     "primary": "custom branded water carton manufacturers Chandigarh",
     "secondary": [
       "water supplier Chandigarh",
@@ -470,7 +470,7 @@
       "BreadcrumbList"
     ]
   },
-  "/water-supplier-punjab/": {
+  "/white-label-water-bottles-punjab/": {
     "primary": "custom branded water carton manufacturers Punjab",
     "secondary": [
       "water supplier Punjab",
@@ -494,7 +494,7 @@
       "BreadcrumbList"
     ]
   },
-  "/water-supplier-indore/": {
+  "/white-label-water-bottles-indore/": {
     "primary": "custom branded water carton manufacturers Indore",
     "secondary": [
       "water supplier Indore",
@@ -518,7 +518,7 @@
       "BreadcrumbList"
     ]
   },
-  "/water-supplier-gujarat/": {
+  "/white-label-water-bottles-gujarat/": {
     "primary": "custom branded water carton manufacturers Gujarat",
     "secondary": [
       "water supplier Gujarat",
@@ -542,7 +542,7 @@
       "BreadcrumbList"
     ]
   },
-  "/water-supplier-himachal-pradesh/": {
+  "/white-label-water-bottles-himachal-pradesh/": {
     "primary": "custom branded water carton manufacturers Himachal Pradesh",
     "secondary": [
       "water supplier Himachal Pradesh",

@@ -101,7 +101,7 @@ T_FALLBACK = ce("lead_fallback")
 T_OTHER = ce("^(form_step|cta_click|outbound_click|faq_open|map_filter)$", regex=True)
 T_SERVICE = pageview("Service pages",
                      r"^/(white-labeling-services|contract-manufacturing|private-label-water|water-in-gabletop-pak|"
-                     r"wedding-water|hotel-water|restaurant-water|cafe-water|corporate-water|events-water|water-supplier-[a-z-]+|"
+                     r"wedding-water|hotel-water|restaurant-water|cafe-water|corporate-water|events-water|water-supplier-[a-z-]+|white-label-water-bottles-[a-z-]+|"
                      r"edible-oil-in-gabletop-pak|liquid-soap-packaging-solutions|other-possibilities|free-water-campaign)/$")
 T_QUOTE = pageview("Quote page", r"^/get-a-quote/$")
 

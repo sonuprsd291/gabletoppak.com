@@ -65,7 +65,7 @@ def main():
         elif rel.endswith('/index.html'): slug = '/' + rel[:-10]
         else: continue
         if white_label_only and slug not in white_label_urls: continue
-        if locations_only and not slug.startswith('/water-supplier-'): continue
+        if locations_only and not slug.startswith('/white-label-water-bottles-'): continue
         if contract_only and slug != '/contract-manufacturing/': continue
         if packaging_only and slug not in packaging_urls: continue
         if sustainability_only and slug != '/sustainability/': continue

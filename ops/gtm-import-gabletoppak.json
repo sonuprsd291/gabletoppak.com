@@ -544,7 +544,7 @@
        {
         "type": "TEMPLATE",
         "key": "arg1",
-        "value": "^/(white-labeling-services|contract-manufacturing|private-label-water|water-in-gabletop-pak|wedding-water|hotel-water|restaurant-water|cafe-water|corporate-water|events-water|water-supplier-[a-z-]+|edible-oil-in-gabletop-pak|liquid-soap-packaging-solutions|other-possibilities|free-water-campaign)/$"
+        "value": "^/(white-labeling-services|contract-manufacturing|private-label-water|water-in-gabletop-pak|wedding-water|hotel-water|restaurant-water|cafe-water|corporate-water|events-water|water-supplier-[a-z-]+|white-label-water-bottles-[a-z-]+|edible-oil-in-gabletop-pak|liquid-soap-packaging-solutions|other-possibilities|free-water-campaign)/$"
        }
       ]
      }
