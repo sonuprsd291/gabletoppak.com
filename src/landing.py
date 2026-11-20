@@ -956,7 +956,11 @@ def _kw(text, name):
 
 def city_entry(c):
     name = c["city"]
-    c = dict(c, hook=_kw(c["hook"], name), desc=_kw(c["desc"], name), faq=[[q, _kw(a, name)] for q, a in c["faq"]])
+    desc = _kw(c["desc"], name)
+    for add in (" Your name on every carton, filled at our own plants.", " Printed with your name."):
+        if len(desc) < 130 and len(desc) + len(add) <= 158:  # short descriptions waste the snippet
+            desc = desc.replace(" Request a quote.", add + " Request a quote.")
+    c = dict(c, hook=_kw(c["hook"], name), desc=desc, faq=[[q, _kw(a, name)] for q, a in c["faq"]])
     x = CITY_X[name]
     uses = [USE_LINK[k.rstrip("s")] for k in c["uses"]]  # a wrong key must fail the build, not empty the page
     use_links = [(f"{u['nav']} in {name}", u["slug"]) for u in uses]
@@ -979,7 +983,7 @@ def city_entry(c):
     )
     return {
         "slug": f"/white-label-water-bottles-{c['slug']}/", "city_name": name, "state": c["state"],
-        "title": c.get("title", f"White Label Water Bottles in {name} — Custom Branded Water"),
+        "title": c.get("title", f"White Label Water Bottles in {name}" + (" — Custom Branded Water" if len(name) < 12 else "")),
         "desc": c["desc"],
         "name": f"{name} water", "crumb": f"Water supplier in {name}", "word": c["word"],
         "flood": c["flood"], "flood2": c["flood2"], "ink": "#ffffff", "cartons": "hotel,wedding,corporate", "image": IMG + "hotel-water-carton-v2.webp",
