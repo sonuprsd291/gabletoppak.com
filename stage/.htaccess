@@ -21,13 +21,24 @@ Redirect 301 /edge-edible-oil-in-gabletop-pak/ /edible-oil-in-gabletop-pak/
 # Dairy retired 19 Nov 2026 (owner): send its links and ranking to the homepage
 Redirect 301 /dairy-in-gabletop-pak/ /
 Redirect 301 /private-label-water/ /contract-manufacturing/
-Redirect 301 /white-label-water-bottles-in-delhi-build-your-own-brand-easily/ /water-supplier-delhi/
-Redirect 301 /white-label-water-bottles-in-kerala-custom-branding-private-label-packaging/ /water-supplier-kerala/
-Redirect 301 /best-private-label-bottled-water-manufacturer-in-karnataka-for-growing-brands/ /water-supplier-bengaluru/
+Redirect 301 /white-label-water-bottles-in-delhi-build-your-own-brand-easily/ /white-label-water-bottles-delhi/
+Redirect 301 /white-label-water-bottles-in-kerala-custom-branding-private-label-packaging/ /white-label-water-bottles-kerala/
+Redirect 301 /best-private-label-bottled-water-manufacturer-in-karnataka-for-growing-brands/ /white-label-water-bottles-bengaluru/
+# City pages renamed to keyword URLs (owner, 20 Nov 2026)
+Redirect 301 /water-supplier-goa/ /white-label-water-bottles-goa/
+Redirect 301 /water-supplier-hyderabad/ /white-label-water-bottles-hyderabad/
+Redirect 301 /water-supplier-chennai/ /white-label-water-bottles-chennai/
+Redirect 301 /water-supplier-coimbatore/ /white-label-water-bottles-coimbatore/
+Redirect 301 /water-supplier-gurgaon/ /white-label-water-bottles-gurgaon/
+Redirect 301 /water-supplier-chandigarh/ /white-label-water-bottles-chandigarh/
+Redirect 301 /water-supplier-punjab/ /white-label-water-bottles-punjab/
+Redirect 301 /water-supplier-indore/ /white-label-water-bottles-indore/
+Redirect 301 /water-supplier-gujarat/ /white-label-water-bottles-gujarat/
+Redirect 301 /water-supplier-himachal-pradesh/ /white-label-water-bottles-himachal-pradesh/
 # MetForm removed: its form page goes to the contact page
 Redirect 301 /metform-form/contact-form/ /contact/
 Redirect 301 /paper-boxes-and-gable-top-packaging-the-future-of-sustainable-water-packaging/ /paper-bottles-and-gable-top-packaging-the-future-of-sustainable-water-packaging/
-Redirect 301 /white-label-water-bottles-in-dehi-build-your-own-brand-easily/ /white-label-water-bottles-in-delhi-build-your-own-brand-easily/
+Redirect 301 /white-label-water-bottles-in-dehi-build-your-own-brand-easily/ /white-label-water-bottles-delhi/
 ErrorDocument 404 /404.html
 
 <IfModule mod_expires.c>
