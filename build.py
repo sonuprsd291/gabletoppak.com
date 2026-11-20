@@ -42,8 +42,7 @@ ORG = {
 # 448 of 1,499 clicks in the 3 months to 31 Oct 2026). Update here if the numbers change; the footer and the
 # home hero show the same figures, and Google expects the markup to match what is visible on the page.
 RATING = {"@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "reviewCount": "9074"}
-RATED_WITHOUT_PRODUCT = {"/white-label-water-bottles-delhi/", "/white-label-water-bottles-kerala/", "/white-label-water-bottles-bengaluru/",  # carried over from the old Delhi, Kerala and Bengaluru posts
-                         "/other-possibilities/", "/white-labeling-services/", "/free-water-campaign/", "/sustainability/", "/contact/"}
+RATED_WITHOUT_PRODUCT = {"/other-possibilities/", "/white-labeling-services/", "/free-water-campaign/", "/sustainability/", "/contact/"}
 WEBSITE = {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "Gable Top Pak", "publisher": {"@id": BASE + "/#org"}, "inLanguage": "en"}
 
 
@@ -94,7 +93,7 @@ def schema_for(page, url):
                       "material": "Paperboard, polyethylene, aluminium foil", "image": BASE + p["image"],
                       "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in p.get("props", [])],
                       "aggregateRating": RATING})
-    elif page["slug"] in RATED_WITHOUT_PRODUCT:
+    elif page["slug"] in RATED_WITHOUT_PRODUCT or page["slug"].startswith("/white-label-water-bottles-"):  # all 13 location pages
         graph.append({"@type": "Product", "@id": url + "#product", "name": "Gable Top Pak", "brand": {"@type": "Brand", "name": "Gable Top Pak"},
                       "manufacturer": {"@id": BASE + "/#org"}, "aggregateRating": RATING})
     if page.get("service"):
