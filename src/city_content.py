@@ -82,4 +82,28 @@ CITY_X = {
         'sizes_title': "Carton sizes for Himachal rooms and cafes",
         'sizes_line': "330 ml for rooms and day trips, 500 ml for cafes, 750 ml for dining.",
     },
+    'Delhi': {
+        'market_title': "Delhi NCR's weddings, hotels and head offices",
+        'market': "Delhi hosts some of India's biggest weddings, from farmhouse functions in Chhatarpur and Mehrauli to banquet halls across the city, alongside five-star hotels, embassies and the head offices of hundreds of companies. Water is served at every one of those tables, which makes it one of the few items that reaches every guest, delegate and client. White label water bottles in Delhi turn that moment into branding: a couple's monogram on every function table, a hotel's crest in every room, a company logo in every meeting. A paperboard carton also answers the question many Delhi buyers now ask about plastic. Orders here often mix a large one-off event with steady supply, so plan the two separately.",
+        'steps_title': "Ordering branded water in Delhi",
+        'why_title': "One wedding, many functions; one company, many offices",
+        'sizes_title': "Carton sizes for Delhi functions, rooms and boardrooms",
+        'sizes_line': "250 ml for mehendi and sangeet, 330 ml for conferences, 500 ml for hotel rooms, 750 ml for dining.",
+    },
+    'Kerala': {
+        'market_title': "Kerala's resorts, houseboats and backwater weddings",
+        'market': "Kerala's hospitality runs from beach resorts in Kovalam and Varkala to houseboats on the Alappuzha backwaters, hill properties in Munnar and Wayanad, and a busy wedding season in Kochi and Thiruvananthapuram. Guests here notice plastic, and the state has pushed hard against single-use bottles in its tourist areas. White label water bottles in Kerala, printed on paperboard cartons, give a resort or houseboat its own water with its name on it, and fit the setting better than a plastic bottle on a backwater deck. Many Kerala buyers also want to launch a water brand of their own without building a plant. Kerala orders are filled at our Coimbatore plant, the closest to the state.",
+        'steps_title': "Ordering water for a Kerala resort or houseboat",
+        'why_title': "Planning deliveries to resorts, jetties and hill properties",
+        'sizes_title': "Carton sizes for Kerala rooms, decks and receptions",
+        'sizes_line': "250 ml for welcome drinks and weddings, 330 ml for houseboat decks, 500 ml for rooms, 750 ml for dining.",
+    },
+    'Bengaluru': {
+        'market_title': "Bengaluru's tech campuses, cafes and new brands",
+        'market': "Bengaluru is India's technology capital, with campuses along Outer Ring Road, Whitefield and Electronic City, a cafe and microbrewery scene in Indiranagar and Koramangala, and more start-ups than any other Indian city. Each of those buyers wants water that carries a name: a company logo in every meeting room, a cafe's colours on the counter, or a new water brand of its own for retail across Karnataka. A printed paperboard carton stands out in a market full of plastic bottles and fits the sustainability goals many Bengaluru companies publish. Because our packaged drinking water plant is in Bangalore, orders for the city are filled locally.",
+        'steps_title': "Ordering or launching branded water in Bengaluru",
+        'why_title': "Office supply and a private label launch are different briefs",
+        'sizes_title': "Carton sizes for Bengaluru offices, cafes and retail",
+        'sizes_line': "330 ml for meeting rooms and conferences, 500 ml for desks and retail shelves, 750 ml for cafe tables.",
+    },
 }

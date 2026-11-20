@@ -42,7 +42,8 @@ ORG = {
 # 448 of 1,499 clicks in the 3 months to 31 Oct 2026). Update here if the numbers change; the footer and the
 # home hero show the same figures, and Google expects the markup to match what is visible on the page.
 RATING = {"@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "reviewCount": "9074"}
-RATED_WITHOUT_PRODUCT = {"/other-possibilities/", "/white-labeling-services/", "/free-water-campaign/", "/sustainability/", "/contact/"}
+RATED_WITHOUT_PRODUCT = {"/water-supplier-delhi/", "/water-supplier-kerala/", "/water-supplier-bengaluru/",  # carried over from the old Delhi, Kerala and Bengaluru posts
+                         "/other-possibilities/", "/white-labeling-services/", "/free-water-campaign/", "/sustainability/", "/contact/"}
 WEBSITE = {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "Gable Top Pak", "publisher": {"@id": BASE + "/#org"}, "inLanguage": "en"}
 
 
