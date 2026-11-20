@@ -763,9 +763,7 @@ CITIES = [{'city': 'Goa',
 
 # Delhi, Kerala and Bengaluru were blog posts; owner's decision 20 Nov 2026: full location pages, old post URLs 301 here.
 NEW_CITIES = [
- {'city': 'Delhi', 'state': 'Delhi', 'slug': 'delhi',
-  'title': 'White Label Water Bottles in Delhi — Custom Branded Carton Water',
-  'h1': 'White label water bottles in Delhi', 'word': 'Delhi', 'flood': '#9f1239', 'flood2': '#7f0f2e',
+ {'city': 'Delhi', 'state': 'Delhi', 'slug': 'delhi', 'word': 'Delhi', 'flood': '#9f1239', 'flood2': '#7f0f2e',
   'hook': 'White label water bottles in Delhi, made as printed paper carton bottles for weddings, hotels and '
           'corporate offices. Your name on every carton, with the artwork, water filling and delivery '
           'coordinated for your order.',
@@ -808,9 +806,7 @@ NEW_CITIES = [
   'plant': 'Natural mineral water for Delhi is filled at our Panchkula plant in Haryana, the closest to the '
            'capital, and packaged drinking water at our Hyderabad plant. Our Delhi office in Dwarka '
            'coordinates your order.'},
- {'city': 'Kerala', 'state': 'Kerala', 'slug': 'kerala', 'own_brand': True,
-  'title': 'White Label Water Bottles in Kerala — Custom Branding & Private Label',
-  'h1': 'White label water bottles in Kerala', 'word': 'Kerala', 'flood': '#047857', 'flood2': '#035e44',
+ {'city': 'Kerala', 'state': 'Kerala', 'slug': 'kerala', 'own_brand': True, 'word': 'Kerala', 'flood': '#047857', 'flood2': '#035e44',
   'hook': 'White label water bottles in Kerala, made as printed paper carton bottles for resorts, houseboats, '
           'restaurants and weddings. Custom branding on every carton, or a private label water brand of your own.',
   'why': 'Kerala deliveries need more planning than a city address. A houseboat is supplied at a jetty, a hill '
@@ -851,9 +847,7 @@ NEW_CITIES = [
              'Give the jetty or receiving address, a contact and storage space for each site.']],
   'plant': 'Packaged drinking water for Kerala is filled at our Coimbatore plant, the closest to the state, and '
            'natural mineral water at our Panchkula plant in Haryana.'},
- {'city': 'Bengaluru', 'state': 'Karnataka', 'slug': 'bengaluru', 'own_brand': True,
-  'title': 'Private Label Bottled Water Manufacturer in Bengaluru & Karnataka',
-  'h1': 'Private label bottled water in Bengaluru', 'word': 'Bengaluru', 'flood': '#4338ca', 'flood2': '#3730a3',
+ {'city': 'Bengaluru', 'state': 'Karnataka', 'slug': 'bengaluru', 'own_brand': True, 'word': 'Bengaluru', 'flood': '#4338ca', 'flood2': '#3730a3',
   'hook': 'Private label bottled water in Bengaluru and Karnataka, in printed paper carton bottles. Launch your '
           'own water brand, or put your company or cafe name on the water, filled at our Bangalore plant.',
   'why': 'An office order and a brand launch are planned differently. For offices, estimate monthly use and list '
@@ -985,9 +979,9 @@ def city_entry(c):
         "slug": f"/white-label-water-bottles-{c['slug']}/", "city_name": name, "state": c["state"],
         "title": c.get("title", f"White Label Water Bottles in {name}" + (" — Custom Branded Water" if len(name) < 12 else "")),
         "desc": c["desc"],
-        "name": f"{name} water", "crumb": f"Water supplier in {name}", "word": c["word"],
+        "name": f"{name} water", "crumb": f"White label water bottles in {name}", "word": c["word"],
         "flood": c["flood"], "flood2": c["flood2"], "ink": "#ffffff", "cartons": "hotel,wedding,corporate", "image": IMG + "hotel-water-carton-v2.webp",
-        "kicker": f"Supply / {name}", "h1": c.get("h1", f"White label water bottles in {name}"), "lede": c["hook"],
+        "kicker": f"Locations / {name}", "h1": c.get("h1", f"White label water bottles in {name}"), "lede": c["hook"],
         "answer_q": f"How do I order white label water bottles in {name}?",
         "answer": c["answer"],
         "range_title": f"Branded water bottles for {_join([u['key'] for u in uses])} in {name}",
