@@ -1083,3 +1083,19 @@ table.compare--plain { padding: 0; background: none; }
 
 /* White labeling menu: 6 use cases after Private label was removed, so the ask card fills the row */
 @media (min-width: 900px) { .mega--uses .mega__ask { grid-column: span 2; } }
+
+/* ---------- Floating WhatsApp button, every page (owner, 21 Nov 2026) ---------- */
+.wa-float { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 50; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .28); transition: transform .25s var(--ease), bottom .35s var(--ease); }
+.wa-float:hover { transform: scale(1.06); }
+.wa-float:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.wa-float__tip { position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 600; padding: 8px 12px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.wa-float:hover .wa-float__tip, .wa-float:focus-visible .wa-float__tip { opacity: 1; }
+@media (max-width: 820px) {
+  .wa-float { width: 52px; height: 52px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .wa-float__tip { display: none; }
+  /* the phone bar already has a WhatsApp button, so the bubble steps aside while the bar is up */
+  body:has(.mbar.is-on) .wa-float { opacity: 0; transform: scale(.6); pointer-events: none; }
+  .wa-float { transition: transform .25s var(--ease), opacity .25s; }
+}
+/* One WhatsApp button: the old Joinchat plugin's bubble is hidden on blog pages */
+.joinchat { display: none !important; }
