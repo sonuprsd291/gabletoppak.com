@@ -558,6 +558,20 @@
         if (window.gsap && root.classList.contains('motion')) gsap.from(steps[i].children, { y: 16, opacity: 0, stagger: 0.05, duration: 0.5, ease: 'power3.out', clearProps: 'all' });
         if (window.ScrollTrigger) ScrollTrigger.refresh();
       };
+      // We only sell water-filled cartons: stop "Cartons only" (empty cartons) before it reaches the CRM.
+      const blockMsg = $('[data-block]', form);
+      const cartonsOnly = () => { const r = form.querySelector('[name=service]:checked'); return !!(r && /^Cartons only/i.test(r.value)); };
+      const syncBlock = () => { if (blockMsg) blockMsg.hidden = !cartonsOnly(); };
+      const blocked = () => {
+        if (!blockMsg || !cartonsOnly()) return false;
+        const at = steps.findIndex(s => s.contains(blockMsg));
+        if (at !== -1 && at !== cur) show(at);
+        syncBlock();
+        blockMsg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        return true;
+      };
+      form.addEventListener('change', e => { if (e.target.name === 'service') syncBlock(); });
+      syncBlock();
       const valid = () => {
         let ok = true, first = null;
         $$('input[required], select[required]', steps[cur]).forEach(i => {
@@ -569,7 +583,7 @@
         if (first) first.focus();
         return ok;
       };
-      next.addEventListener('click', () => { if (valid()) show(cur + 1); });
+      next.addEventListener('click', () => { if (blocked()) return; if (valid()) show(cur + 1); });
       back.addEventListener('click', () => show(cur - 1));
       form.addEventListener('change', e => {
         if (['product', 'size'].includes(e.target.name)) d.dispatchEvent(new CustomEvent('gtp:mock-set', { detail: { [e.target.name]: e.target.value } }));
@@ -579,6 +593,7 @@
 
       form.addEventListener('submit', async e => {
         e.preventDefault();
+        if (blocked()) return;
         if (!valid()) return;
         const data = Object.fromEntries(new FormData(form).entries());
         if (data.website) return; // honeypot
