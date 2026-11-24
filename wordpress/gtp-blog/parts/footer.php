@@ -16,18 +16,18 @@
     </div>
     <div>
       <h2 class="foot__h">Services</h2>
-      <a href="/white-labeling-services/">White labelling</a>
+      <a href="/white-label-carton-water/">White labelling</a>
       <a href="/free-water-campaign/">Free water ads</a>
       <a href="/get-a-quote/">Get a quote</a>
     </div>
     <div>
       <h2 class="foot__h">White labeling for</h2>
-      <a href="/wedding-water/">Weddings</a>
-      <a href="/hotel-water/">Hotels</a>
-      <a href="/restaurant-water/">Restaurants</a>
-      <a href="/cafe-water/">Cafes</a>
-      <a href="/corporate-water/">Corporate</a>
-      <a href="/events-water/">Events and sport</a>
+      <a href="/white-label-carton-water-for-weddings/">Weddings</a>
+      <a href="/white-label-carton-water-for-hotels/">Hotels</a>
+      <a href="/white-label-carton-water-for-restaurants/">Restaurants</a>
+      <a href="/white-label-carton-water-for-cafes/">Cafes</a>
+      <a href="/white-label-carton-water-for-corporate/">Corporate</a>
+      <a href="/white-label-carton-water-for-events/">Events and sport</a>
     </div>
     <div>
       <h2 class="foot__h">Where we supply</h2>

@@ -42,7 +42,7 @@ CORP_CSR = ex("csr", "Corporate gifting water carton with a partner thank-you me
 EVT_RUN = ex("run", "Marathon aid-station water carton with the race name, date and a sponsor panel", "#7fd6d3")
 EVT_FEST = ex("fest", "Music festival water carton with a QR code for the line-up and map", "#ff9cc6")
 BRAND = ex("private-label", "Private label water carton for a new water brand", "#7cc3d3")
-USE_ART = {"/wedding-water/": WED_MAIN, "/hotel-water/": HOTEL_ROOM, "/restaurant-water/": REST_TABLE, "/cafe-water/": CAFE_PHOTO, "/corporate-water/": CORP_OFFICE, "/events-water/": EVT_RUN, "/private-label-water/": BRAND}
+USE_ART = {"/white-label-carton-water-for-weddings/": WED_MAIN, "/white-label-carton-water-for-hotels/": HOTEL_ROOM, "/white-label-carton-water-for-restaurants/": REST_TABLE, "/white-label-carton-water-for-cafes/": CAFE_PHOTO, "/white-label-carton-water-for-corporate/": CORP_OFFICE, "/white-label-carton-water-for-events/": EVT_RUN, "/private-label-water/": BRAND}
 
 
 def card(title, text, art):
@@ -51,7 +51,7 @@ def card(title, text, art):
 
 USE_CASES = [
     {
-        "slug": "/wedding-water/", "key": "weddings", "nav": "Wedding water",
+        "slug": "/white-label-carton-water-for-weddings/", "key": "weddings", "nav": "Wedding water",
         "title": "Custom Water Bottles for Weddings | Gable Top Pak",
         "desc": 'Custom water bottles for weddings in paper carton bottles. Print your names, monogram and date for every function. Request a quote from Gable Top Pak.',
         "name": "Wedding water", "crumb": "Wedding water", "word": "Wedding",
@@ -78,7 +78,7 @@ USE_CASES = [
         "faq": [['What is a wedding carton bottle?', 'A wedding carton bottle is a paperboard gable top water pack with a resealable cap, printed with your names and wedding design. Your artwork can cover four sides of the carton bottle.'], ['Which sizes can we choose for wedding water?', 'The wedding range shown here includes 250 ml and 330 ml cartons. Tell us how the water will be served at each function and we recommend the size and quantity for each.'], ['How many wedding water cartons should we order?', 'Count the guests at each function and how the water will be served. Share your total and the number of designs, and your quote confirms the production quantity for each design.'], ['How far ahead should we order?', 'Allow time for the design as well as production. First delivery typically takes 3 to 5 weeks from artwork approval, depending on the order. Start around six weeks before the first function and confirm the delivery date with the team.'], ['Can planners or venues order on behalf of the couple?', 'Yes. A planner, caterer or venue can coordinate the enquiry and receiving arrangements. Nominate one person to give final artwork approval so the names, dates and design are confirmed before printing.'], ['Can different functions have different designs?', 'Yes. Share the design and quantity required for each function. Each artwork needs its own approval, and the team will confirm the batch quantities and production plan.'], ['Where can wedding water be delivered?', 'Our wedding enquiry form includes Delhi, Mumbai, Pune, Hyderabad, Udaipur, Goa, Jaipur, Chennai, Bengaluru, Ahmedabad, Vadodara, Chandigarh, Amritsar and Ludhiana. For another location, include the venue details so supply can be checked.']],
     },
     {
-        "slug": "/hotel-water/", "key": "hotels", "nav": "Hotel water",
+        "slug": "/white-label-carton-water-for-hotels/", "key": "hotels", "nav": "Hotel water",
         "title": "Custom Water Bottles for Hotels in India | Gable Top Pak",
         "desc": 'Custom water bottles for hotels in branded paper carton bottles. Plan sizes for rooms, restaurants and banquets with Gable Top Pak. Request a quote.',
         "name": "Hotel water", "crumb": "Hotel water", "word": "Hotels",
@@ -104,7 +104,7 @@ USE_CASES = [
         "faq": [['Which water types can a hotel choose?', 'Our current range includes natural mineral water, packaged drinking water and alkaline water. Your quote confirms availability for your property, carton and volume.'], ['Which sizes suit rooms and banquets?', 'The hotel range includes 330 ml, 500 ml and 750 ml. Plan the size around your serving style: a meeting place setting, an in-room welcome and restaurant service may need different quantities.'], ['Can a hotel group use one design across properties?', 'Yes. Share the properties, delivery locations and quantities. Choose one group design or artwork for each property; we set the production quantity for each design.'], ['Can we print guest service QR codes?', 'Yes. Link to your guest directory, dining page or booking service. Check the destination and scan the code on the proof before approving production.'], ['How should we plan recurring hotel orders?', 'Estimate normal usage separately from banquets and seasonal peaks. Share your forecast, receiving arrangements and storage space, and we plan order sizes and deliveries around them.'], ['How long does the first hotel water order take?', 'First delivery typically takes 3 to 5 weeks from artwork approval. Your quote confirms the schedule for your volume and location, so you can plan around an opening or major event.']],
     },
     {
-        "slug": "/restaurant-water/", "key": "restaurants", "nav": "Restaurant water",
+        "slug": "/white-label-carton-water-for-restaurants/", "key": "restaurants", "nav": "Restaurant water",
         "title": "Custom Branded Water Bottles for Restaurants | Gable Top Pak",
         "desc": 'Custom branded water bottles for restaurants in paper carton bottles. Add your logo and menu QR for table service and takeaway. Request a quote.',
         "name": "Restaurant water", "crumb": "Restaurant water", "word": "Dining",
@@ -130,7 +130,7 @@ USE_CASES = [
         "faq": [['Can an independent restaurant order branded water?', 'Yes. Independent restaurants and chains can enquire. Share your expected quantity and the number of designs so the team can confirm the production requirement and commercial terms.'], ['What is a restaurant carton bottle?', 'A restaurant carton bottle is a paperboard gable top water pack with a resealable cap. Your restaurant design is printed on four sides, with space for a menu QR code and product information.'], ['Can we include a menu QR code?', 'Yes. Supply the final menu, reservation or ordering link with the artwork. Check that the printed code is readable on the proof and keep the destination page current.'], ['Can branches use different artwork?', 'Share the design and volume for each branch. Separate artwork needs its own approval and production quantity; the team will confirm how to plan the batches.'], ['What affects the restaurant water quote?', 'The water type, carton size, total quantity, number of artworks and delivery addresses all affect the proposal. Send these together so pricing covers the intended order.'], ['How soon can we receive the first order?', 'First delivery typically takes 3 to 5 weeks from artwork approval, subject to the order and delivery plan. Include any opening or menu-launch date in the enquiry.']],
     },
     {
-        "slug": "/cafe-water/", "key": "cafes", "nav": "Cafe water",
+        "slug": "/white-label-carton-water-for-cafes/", "key": "cafes", "nav": "Cafe water",
         "title": "Branded Water Bottles for Cafes | Gable Top Pak",
         "desc": 'Branded water bottles for cafes in printed paper carton bottles. Add your logo and menu QR for counter and takeaway service. Request a quote.',
         "name": "Cafe water", "crumb": "Cafe water", "word": "Cafes",
@@ -156,7 +156,7 @@ USE_CASES = [
         "faq": [['Can a single cafe order its own branded water?', 'Yes. Share your expected usage, preferred size and delivery location. The team will confirm the suitable order quantity and pricing; a small serving size does not mean a short printing run.'], ['Which sizes are shown in the cafe range?', 'This page features 250 ml and 330 ml paper cartons. If you need another size, include it in the enquiry so the team can confirm options for your water type and order.'], ['Can we add a loyalty or menu QR code?', 'Yes. Provide a link you control and check the code on the proof. A maintained destination lets you update the menu or loyalty information without changing the printed link.'], ['Can we change the artwork for another season?', 'Yes. Send the new design when you plan the next order. Printing quantity, proof approval and production timing need to be confirmed for each artwork.'], ['Does carton water also suit takeaway service?', 'A resealable cap makes the format suitable to consider for takeaway. Share the size and expected volume, and we size the order to your storage and serving needs.']],
     },
     {
-        "slug": "/corporate-water/", "key": "offices", "nav": "Corporate water",
+        "slug": "/white-label-carton-water-for-corporate/", "key": "offices", "nav": "Corporate water",
         "title": "Corporate Branded Water Bottles with Logo | Gable Top Pak",
         "desc": 'Corporate branded water bottles in paper carton bottles with your company logo. Plan water for offices, conferences and launches. Request a quote.',
         "name": "Corporate water", "crumb": "Corporate water", "word": "Corporate",
@@ -182,7 +182,7 @@ USE_CASES = [
         "faq": [['Can we order company logo water for everyday office use?', 'Yes. Share estimated monthly usage, preferred size and delivery addresses. Use one company design for repeat orders and keep event artwork separate.'], ['Can we create artwork for one conference or launch?', 'Yes. Share the date, attendee estimate and event artwork early. Confirm the printing quantity for that design and the delivery schedule before approving production.'], ['Can several offices receive the same design?', 'List each office address, quantity and receiving contact. We plan delivery to each office and tell you whether one shared production run covers them all.'], ['Can the cartons be used in a sponsored water campaign?', 'Yes. For water distributed free to recipients with advertiser-funded artwork, see our <a href="/free-water-campaign/">free water advertising service</a>. Campaign and distribution responsibilities are agreed separately.'], ['How does the planting programme relate to our order?', 'Under the Grow Billion Trees programme, every 1,000 Gable Top Pak cartons plant ten trees. See <a href="/sustainability/">the sustainability programme</a> for the calculator and information about planting and monitoring.'], ['What should a corporate procurement enquiry include?', 'Send the company name, use case, water type, carton size, quantity and delivery locations. Include the artwork status, event date if relevant, and the person coordinating the approval.']],
     },
     {
-        "slug": "/events-water/", "key": "events", "nav": "Event water",
+        "slug": "/white-label-carton-water-for-events/", "key": "events", "nav": "Event water",
         "title": 'Branded Water for Events & Sponsors | Gable Top Pak',
         "desc": 'Branded water for events in paper carton bottles. Plan event artwork, sponsor panels and venue delivery with Gable Top Pak. Request a quote.',
         "name": "Event water", "crumb": "Event water", "word": "Events",
@@ -889,9 +889,21 @@ NEW_CITIES = [
 ]
 CITIES = NEW_CITIES + CITIES
 
-USE_LINK = {u["slug"].strip("/").split("-")[0]: u for u in USE_CASES}
+# Lookup keys were once the first word of each slug ("wedding-water" -> "wedding"). Slugs now carry the SEO phrase,
+# so the key is kept explicit.
+SLUG_KEY = {"/white-label-carton-water-for-weddings/": "wedding", "/white-label-carton-water-for-hotels/": "hotel",
+            "/white-label-carton-water-for-restaurants/": "restaurant", "/white-label-carton-water-for-cafes/": "cafe",
+            "/white-label-carton-water-for-corporate/": "corporate", "/white-label-carton-water-for-events/": "events",
+            "/private-label-water/": "private"}
+
+
+def slug_key(slug):
+    return SLUG_KEY[slug]
+
+
+USE_LINK = {slug_key(u["slug"]): u for u in USE_CASES}
 CITY_LINKS = [(c["city"], f"/white-label-water-bottles-{c['slug']}/") for c in CITIES]
-HUB_ANCHOR = '<a href="/white-labeling-services/">white label water bottle service</a>'
+HUB_ANCHOR = '<a href="/white-label-carton-water/">white label water bottle service</a>'
 
 
 def links_section(heading, links, id_):
@@ -925,7 +937,7 @@ def use_case_entry(u):
         + links_section("Branded water for other businesses", others, "more-uses")
     )
     # Hero cartons: the client's new mockups only (19 Nov 2026). Restaurant has no mockup of its own, so it leads with the cafe one.
-    sku = {"/wedding-water/": "wedding", "/hotel-water/": "hotel", "/restaurant-water/": "cafe", "/cafe-water/": "cafe", "/corporate-water/": "corporate", "/events-water/": "run"}[u["slug"]]
+    sku = {"/white-label-carton-water-for-weddings/": "wedding", "/white-label-carton-water-for-hotels/": "hotel", "/white-label-carton-water-for-restaurants/": "cafe", "/white-label-carton-water-for-cafes/": "cafe", "/white-label-carton-water-for-corporate/": "corporate", "/white-label-carton-water-for-events/": "run"}[u["slug"]]
     file = sku
     sats = {"wedding": "hotel,cafe", "hotel": "wedding,corporate", "cafe": "hotel,wedding", "corporate": "hotel,run", "run": "corporate,cafe"}[sku]
     wl = WL.get(u["slug"], {})
@@ -972,7 +984,7 @@ def city_entry(c):
     <h2 id="why-title" data-split>{x['why_title']}</h2>
     <p class="answer" data-reveal>{c['why']}</p>
   </section>"""
-        + links_section(f"Branded water solutions in {name}", use_links + ([("Start your own water brand", "/contract-manufacturing/")] if c.get("own_brand") else []) + [("White label water bottles", "/white-labeling-services/")], "city-uses")
+        + links_section(f"Branded water solutions in {name}", use_links + ([("Start your own water brand", "/contract-manufacturing/")] if c.get("own_brand") else []) + [("White label water bottles", "/white-label-carton-water/")], "city-uses")
         + links_section(f"Branded water beyond {name}", [l for l in CITY_LINKS if l[0] != name][:6], "more-cities")
     )
     return {
@@ -1003,17 +1015,17 @@ def _use_line(u, city):
         "cafe": f"A grab-and-go carton in your cafe's colours, on counters across {city}.",
         "corporate": f"Company logo water for offices, conferences and client gifting in {city}.",
         "private": f"Launch your own water brand from {city}, without building a plant.",
-    }[u["slug"].strip("/").split("-")[0]]
+    }[slug_key(u["slug"])]
 
 
 
 HUB_H2 = {
-    "/wedding-water/": "Wedding water bottles, part of our white label service",
-    "/hotel-water/": "Hotel branded water, part of our white label service",
-    "/restaurant-water/": "Restaurant water branding, part of our white label service",
-    "/cafe-water/": "Cafe water branding, part of our white label service",
-    "/corporate-water/": "Corporate branded water bottles, part of our white label service",
-    "/events-water/": "Event water bottles, part of our white label service",
+    "/white-label-carton-water-for-weddings/": "Wedding water bottles, part of our white label service",
+    "/white-label-carton-water-for-hotels/": "Hotel branded water, part of our white label service",
+    "/white-label-carton-water-for-restaurants/": "Restaurant water branding, part of our white label service",
+    "/white-label-carton-water-for-cafes/": "Cafe water branding, part of our white label service",
+    "/white-label-carton-water-for-corporate/": "Corporate branded water bottles, part of our white label service",
+    "/white-label-carton-water-for-events/": "Event water bottles, part of our white label service",
     "/private-label-water/": "Create your own water brand with our white label service",
 }
 
@@ -1085,7 +1097,7 @@ def render_landing(entry):
         a, b = main.index('<div class="after"'), main.index('  <section class="ask"')
         a = main.index('>', a) + 1
         main = main[:a] + _wl_body(entry) + main[b:]
-        page["crumbs"] = [{"name": "White label", "url": "/white-labeling-services/"}, {"name": entry["crumb"], "url": entry["slug"]}]
+        page["crumbs"] = [{"name": "White label", "url": "/white-label-carton-water/"}, {"name": entry["crumb"], "url": entry["slug"]}]
         page["service"] = {
             "name": entry["name"], "type": "White-label and private-label water in gable top cartons", "desc": entry["answer"],
         }
