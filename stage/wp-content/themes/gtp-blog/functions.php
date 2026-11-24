@@ -193,12 +193,12 @@ foreach (['rank_math/frontend/description', 'rank_math/opengraph/facebook/og_des
 function gtp_post_service() {
     $t = strtolower(get_the_title());
     $map = [
-        '/(wedding|shaadi|marriage)/' => ['/wedding-water/', 'Custom water bottles for weddings'],
-        '/(hotel|resort)/' => ['/hotel-water/', 'Custom water bottles for hotels'],
-        '/(restaurant)/' => ['/restaurant-water/', 'Branded water for restaurants'],
-        '/(cafe|caf\x{e9}|coffee)/u' => ['/cafe-water/', 'Branded water for cafes'],
-        '/(corporate|office|gift)/' => ['/corporate-water/', 'Corporate branded water bottles'],
-        '/(event|marathon|festival|concert)/' => ['/events-water/', 'Branded water for events'],
+        '/(wedding|shaadi|marriage)/' => ['/white-label-carton-water-for-weddings/', 'Custom water bottles for weddings'],
+        '/(hotel|resort)/' => ['/white-label-carton-water-for-hotels/', 'Custom water bottles for hotels'],
+        '/(restaurant)/' => ['/white-label-carton-water-for-restaurants/', 'Branded water for restaurants'],
+        '/(cafe|caf\x{e9}|coffee)/u' => ['/white-label-carton-water-for-cafes/', 'Branded water for cafes'],
+        '/(corporate|office|gift)/' => ['/white-label-carton-water-for-corporate/', 'Corporate branded water bottles'],
+        '/(event|marathon|festival|concert)/' => ['/white-label-carton-water-for-events/', 'Branded water for events'],
         '/(free water|advertis)/' => ['/free-water-campaign/', 'Free water advertising'],
         '/(private label|own brand|own water brand|oem)/' => ['/private-label-water/', 'Private label water manufacturer'],
         '/(sustainab|eco|plastic|biodegrad|recycl|green)/' => ['/sustainability/', 'Sustainable water packaging'],
@@ -216,7 +216,7 @@ add_filter('the_content', function ($content) {
     [$url, $label] = gtp_post_service();
     return $content . '<aside class="bnext" aria-label="Our services"><p class="mono">Put this into practice</p><ul>'
         . '<li><a href="' . esc_url($url) . '">' . esc_html($label) . '</a></li>'
-        . '<li><a href="/white-labeling-services/">White label water bottle manufacturer</a></li>'
+        . '<li><a href="/white-label-carton-water/">White label water bottle manufacturer</a></li>'
         . '</ul></aside>';
 }, 25);
 

@@ -8,7 +8,7 @@
       "carton water"
     ],
     "links_to": [
-      "/white-labeling-services/",
+      "/white-label-carton-water/",
       "/water-in-gabletop-pak/",
       "/white-label-water-bottles-delhi/",
       "/white-label-water-bottles-kerala/",
@@ -22,7 +22,7 @@
     "h1kw": "gable top cartons",
     "max_title": 67
   },
-  "/white-labeling-services/": {
+  "/white-label-carton-water/": {
     "primary": "white label water bottle manufacturer",
     "secondary": [
       "private label water bottles",
@@ -30,11 +30,11 @@
       "white label drinking water"
     ],
     "links_to": [
-      "/wedding-water/",
-      "/hotel-water/",
-      "/restaurant-water/",
-      "/cafe-water/",
-      "/corporate-water/"
+      "/white-label-carton-water-for-weddings/",
+      "/white-label-carton-water-for-hotels/",
+      "/white-label-carton-water-for-restaurants/",
+      "/white-label-carton-water-for-cafes/",
+      "/white-label-carton-water-for-corporate/"
     ],
     "schema": [
       "Service",
@@ -54,7 +54,7 @@
       "water carton packaging"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
@@ -78,7 +78,7 @@
       "edible oil carton bottles"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
@@ -101,7 +101,7 @@
       "liquid soap carton bottles"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
@@ -127,7 +127,7 @@
       "tea packaging"
     ],
     "links_to": [
-      "/white-labeling-services/",
+      "/white-label-carton-water/",
       "/get-a-quote/"
     ],
     "schema": [
@@ -143,7 +143,7 @@
       "water bottle advertising"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
@@ -163,7 +163,7 @@
       "tree planting programme"
     ],
     "links_to": [
-      "/white-labeling-services/",
+      "/white-label-carton-water/",
       "/water-in-gabletop-pak/",
       "/get-a-quote/"
     ],
@@ -183,7 +183,7 @@
       "carton packaging questions"
     ],
     "links_to": [
-      "/white-labeling-services/",
+      "/white-label-carton-water/",
       "/water-in-gabletop-pak/",
       "/edible-oil-in-gabletop-pak/",
       "/liquid-soap-packaging-solutions/",
@@ -205,7 +205,7 @@
       "paper carton bottles"
     ],
     "links_to": [
-      "/white-labeling-services/",
+      "/white-label-carton-water/",
       "/contract-manufacturing/",
       "/get-a-quote/"
     ],
@@ -221,7 +221,7 @@
       "carton bottle pricing"
     ],
     "links_to": [
-      "/white-labeling-services/",
+      "/white-label-carton-water/",
       "/contract-manufacturing/",
       "/faq/"
     ],
@@ -231,14 +231,14 @@
     ],
     "min_words": 120
   },
-  "/wedding-water/": {
+  "/white-label-carton-water-for-weddings/": {
     "primary": "custom water bottles for weddings",
     "secondary": [
       "wedding water bottles",
       "personalised wedding water"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
@@ -250,14 +250,14 @@
     ],
     "min_words": 500
   },
-  "/hotel-water/": {
+  "/white-label-carton-water-for-hotels/": {
     "primary": "custom water bottles for hotels",
     "secondary": [
       "hotel branded water",
       "luxury hotel water"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
@@ -269,14 +269,14 @@
     ],
     "min_words": 500
   },
-  "/restaurant-water/": {
+  "/white-label-carton-water-for-restaurants/": {
     "primary": "custom branded water bottles for restaurants",
     "secondary": [
       "restaurant water branding",
       "private label water for restaurants"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
@@ -288,14 +288,14 @@
     ],
     "min_words": 500
   },
-  "/cafe-water/": {
+  "/white-label-carton-water-for-cafes/": {
     "primary": "branded water bottles for cafes",
     "secondary": [
       "cafe water branding",
       "white label water for cafes"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
@@ -307,14 +307,14 @@
     ],
     "min_words": 500
   },
-  "/corporate-water/": {
+  "/white-label-carton-water-for-corporate/": {
     "primary": "corporate branded water bottles",
     "secondary": [
       "corporate gifting water bottles",
       "company logo water bottles"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
@@ -335,13 +335,13 @@
       "private label water Goa"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
     },
     "links_to": [
-      "/white-labeling-services/"
+      "/white-label-carton-water/"
     ],
     "min_words": 450,
     "schema": [
@@ -359,13 +359,13 @@
       "private label water Hyderabad"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
     },
     "links_to": [
-      "/white-labeling-services/"
+      "/white-label-carton-water/"
     ],
     "min_words": 450,
     "schema": [
@@ -383,13 +383,13 @@
       "private label water Chennai"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
     },
     "links_to": [
-      "/white-labeling-services/"
+      "/white-label-carton-water/"
     ],
     "min_words": 450,
     "schema": [
@@ -407,13 +407,13 @@
       "private label water Coimbatore"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
     },
     "links_to": [
-      "/white-labeling-services/"
+      "/white-label-carton-water/"
     ],
     "min_words": 450,
     "schema": [
@@ -431,13 +431,13 @@
       "private label water Gurgaon"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
     },
     "links_to": [
-      "/white-labeling-services/"
+      "/white-label-carton-water/"
     ],
     "min_words": 450,
     "schema": [
@@ -455,13 +455,13 @@
       "private label water Chandigarh"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
     },
     "links_to": [
-      "/white-labeling-services/"
+      "/white-label-carton-water/"
     ],
     "min_words": 450,
     "schema": [
@@ -479,13 +479,13 @@
       "private label water Punjab"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
     },
     "links_to": [
-      "/white-labeling-services/"
+      "/white-label-carton-water/"
     ],
     "min_words": 450,
     "schema": [
@@ -503,13 +503,13 @@
       "private label water Indore"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
     },
     "links_to": [
-      "/white-labeling-services/"
+      "/white-label-carton-water/"
     ],
     "min_words": 450,
     "schema": [
@@ -527,13 +527,13 @@
       "private label water Gujarat"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
     },
     "links_to": [
-      "/white-labeling-services/"
+      "/white-label-carton-water/"
     ],
     "min_words": 450,
     "schema": [
@@ -551,13 +551,13 @@
       "private label water Himachal Pradesh"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
     },
     "links_to": [
-      "/white-labeling-services/"
+      "/white-label-carton-water/"
     ],
     "min_words": 450,
     "schema": [
@@ -566,7 +566,7 @@
       "BreadcrumbList"
     ]
   },
-  "/events-water/": {
+  "/white-label-carton-water-for-events/": {
     "primary": "branded water for events",
     "secondary": [
       "marathon water",
@@ -574,7 +574,7 @@
       "event water bottles"
     ],
     "anchor": {
-      "/white-labeling-services/": [
+      "/white-label-carton-water/": [
         "white label",
         "private label"
       ]
@@ -598,7 +598,7 @@
     ],
     "links_to": [
       "/get-a-quote/",
-      "/white-labeling-services/"
+      "/white-label-carton-water/"
     ],
     "schema": [
       "Service",

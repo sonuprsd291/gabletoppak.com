@@ -21,7 +21,7 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
             'roof-shaped top and a resealable cap. Our carton bottles contain 74% FSC-certified '
             'paperboard, 21% polyethylene and 5% aluminium. The inner and barrier layers hold the '
             'water and help protect it from light and moisture. Explore the range below, then use '
-            'our <a href="/white-labeling-services/">white label water service</a> for design, '
+            'our <a href="/white-label-carton-water/">white label water service</a> for design, '
             'sourcing, filling and delivery under your own brand.',
   'image': '/assets/img/cartons/hotel-water-carton-v2.webp',
   'range_title': 'Gable top carton water: choose the water, then the pack',
@@ -80,7 +80,7 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'the size by how the water will be served, then lock the water and pack combination '
            'before ordering.'],
           ['Can I sell or serve carton water under my own brand?',
-           'Yes. Use our <a href="/white-labeling-services/">white label water service</a> for '
+           'Yes. Use our <a href="/white-label-carton-water/">white label water service</a> for '
            'branded hospitality or event supply, or <a href="/contract-manufacturing/">start your '
            'own water brand</a> to sell.'],
           ['What information helps me choose the water packaging?',
@@ -348,7 +348,7 @@ def render_application(a):
     <p class="lede">{a['lede']}</p>
     <div class="hero__cta">
       <a class="btn btn--on" href="{'#order' if a.get('form') else '/get-a-quote/'}" data-magnetic><span>Get a quote</span></a>
-      <a class="btn btn--ghost" href="{a.get('secondary_url', '/white-labeling-services/')}"><span>{a.get('secondary_label', 'White label')}</span></a>
+      <a class="btn btn--ghost" href="{a.get('secondary_url', '/white-label-carton-water/')}"><span>{a.get('secondary_label', 'White label')}</span></a>
     </div>
   </div>
   <div class="ahero__stage">

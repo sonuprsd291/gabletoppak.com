@@ -5,7 +5,7 @@
     <p class="lede">Water, dairy, oil or soap in 74% paperboard cartons, printed on all four sides. First delivery typically 3 to 5 weeks from artwork approval.</p>
     <div class="bcta__btns">
       <a class="btn" href="/get-a-quote/" data-magnetic><span>Get a quote</span></a>
-      <a class="btn btn--ghost" href="/white-labeling-services/"><span>How white labelling works</span></a>
+      <a class="btn btn--ghost" href="/white-label-carton-water/"><span>How white labelling works</span></a>
     </div>
   </div>
 </section>

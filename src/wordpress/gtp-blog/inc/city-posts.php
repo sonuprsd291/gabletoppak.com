@@ -23,7 +23,7 @@ add_filter('the_content', function ($content) {
     $name = esc_html($c['city']);
     $html = '<section class="citybox"><h2>Custom branded water carton manufacturers serving ' . $name . '</h2><p>' . esc_html($c['lead']) . '</p><p>' . esc_html($c['planning']) . '</p><ul>';
     foreach ($c['uses'] as [$label, $url]) $html .= '<li><a href="' . esc_url($url) . '">' . esc_html($label) . '</a></li>';
-    $html .= '<li><a href="/white-labeling-services/">White label water in carton bottles</a></li></ul><h3>' . $name . ' questions</h3>';
+    $html .= '<li><a href="/white-label-carton-water/">White label water in carton bottles</a></li></ul><h3>' . $name . ' questions</h3>';
     foreach ($c['faq'] as [$q, $a]) $html .= '<h4>' . esc_html($q) . '</h4><p>' . esc_html($a) . '</p>';
     $html .= '<p><a class="btn" href="/get-a-quote/"><span>Get a quote</span></a></p></section>';
     return $content . $html;

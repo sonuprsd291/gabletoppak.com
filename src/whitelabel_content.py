@@ -3,7 +3,7 @@
 Carton bottles are paperboard gable top water packs with resealable caps.
 """
 
-WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
+WL = {'/white-label-carton-water-for-weddings/': {'eyebrow': 'White label · Weddings',
                      'qa_q': 'How do custom water bottles for weddings work?',
                      'qa_a': 'Custom water bottles for weddings are personalised drinking-water '
                              'packs for your guests. Ours are paperboard carton bottles rather '
@@ -92,13 +92,13 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                      'sizes_title': 'Wedding water carton bottle sizes',
                      'steps_title': 'From your invitation to the guest table',
                      'hub_copy': 'Wedding water is part of our <a '
-                                 'href="/white-labeling-services/">white label water service</a>. '
+                                 'href="/white-label-carton-water/">white label water service</a>. '
                                  'We coordinate artwork, printing, water filling and delivery so '
                                  'your planner can focus on the celebration. Compare <a '
                                  'href="/water-in-gabletop-pak/">water types and carton '
-                                 'packaging</a>, or explore <a href="/hotel-water/">hotel branded '
+                                 'packaging</a>, or explore <a href="/white-label-carton-water-for-hotels/">hotel branded '
                                  'water</a> for a venue’s regular guest supply.'},
- '/hotel-water/': {'eyebrow': 'White label · Hotels &amp; resorts',
+ '/white-label-carton-water-for-hotels/': {'eyebrow': 'White label · Hotels &amp; resorts',
                    'qa_q': 'What should hotels consider when ordering branded water?',
                    'qa_a': 'Custom water bottles for hotels can be supplied as printed gable top '
                            'carton bottles carrying your property name, logo and guest '
@@ -179,13 +179,13 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                    'prints_title': 'Turn the carton into part of the guest service',
                    'sizes_title': 'Hotel carton bottle sizes by serving occasion',
                    'steps_title': 'Plan your hotel’s branded water supply',
-                   'hub_copy': 'Our <a href="/white-labeling-services/">white label water '
+                   'hub_copy': 'Our <a href="/white-label-carton-water/">white label water '
                                'service</a> brings carton design, sourcing, filling and delivery '
                                'together for your property. See <a '
                                'href="/water-in-gabletop-pak/">water types and packaging</a> '
                                'before choosing your range. For a couple’s event-specific design, '
-                               'explore <a href="/wedding-water/">personalised wedding water</a>.'},
- '/restaurant-water/': {'eyebrow': 'White label · Restaurants',
+                               'explore <a href="/white-label-carton-water-for-weddings/">personalised wedding water</a>.'},
+ '/white-label-carton-water-for-restaurants/': {'eyebrow': 'White label · Restaurants',
                         'qa_q': 'How can restaurants introduce their own branded water?',
                         'qa_a': 'Custom branded water bottles for restaurants let your house '
                                 'identity carry through to the water served with a meal. Our '
@@ -267,13 +267,13 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                         'sizes_title': 'Restaurant water carton bottle sizes',
                         'steps_title': 'Bring your own water to the table',
                         'hub_copy': 'Restaurant water is one application of our <a '
-                                    'href="/white-labeling-services/">white label water '
+                                    'href="/white-label-carton-water/">white label water '
                                     'service</a>. We coordinate printing, sourcing, filling and '
                                     'delivery under your identity. Compare <a '
                                     'href="/water-in-gabletop-pak/">water types and cartons</a>, '
-                                    'or see <a href="/cafe-water/">branded water for cafes</a> for '
+                                    'or see <a href="/white-label-carton-water-for-cafes/">branded water for cafes</a> for '
                                     'counter and grab-and-go service.'},
- '/cafe-water/': {'eyebrow': 'White label · Cafés',
+ '/white-label-carton-water-for-cafes/': {'eyebrow': 'White label · Cafés',
                   'qa_q': 'How do branded water bottles for cafes fit the counter?',
                   'qa_a': 'Branded water bottles for cafes can be made as gable top paper carton '
                           'bottles for counter sales, dine-in service and takeaway orders. Use the '
@@ -349,13 +349,13 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                   'prints_title': 'Brand the water like the rest of your cafe',
                   'sizes_title': 'Compact cafe carton bottles',
                   'steps_title': 'Plan your cafe’s first branded water order',
-                  'hub_copy': 'Cafe water is part of our <a href="/white-labeling-services/">white '
+                  'hub_copy': 'Cafe water is part of our <a href="/white-label-carton-water/">white '
                               'label water service</a>, with printing, sourcing, filling and '
                               'delivery coordinated for your brand. Explore <a '
                               'href="/water-in-gabletop-pak/">paper carton water</a> for the '
-                              'packaging details, or <a href="/restaurant-water/">restaurant '
+                              'packaging details, or <a href="/white-label-carton-water-for-restaurants/">restaurant '
                               'branded water</a> for larger table-service formats.'},
- '/corporate-water/': {'eyebrow': 'White label · Corporate',
+ '/white-label-carton-water-for-corporate/': {'eyebrow': 'White label · Corporate',
                        'qa_q': 'What should corporate branded water bottles include?',
                        'qa_a': 'Corporate branded water bottles are water packs printed with your '
                                'company or event identity. Gable Top Pak supplies them as '
@@ -441,14 +441,14 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                        'prints_title': 'Keep the carton within your brand guidelines',
                        'sizes_title': 'Corporate carton bottle sizes for individual service',
                        'steps_title': 'From procurement brief to branded water',
-                       'hub_copy': 'Our <a href="/white-labeling-services/">white label water '
+                       'hub_copy': 'Our <a href="/white-label-carton-water/">white label water '
                                    'service</a> coordinates the carton artwork, water production '
                                    'and delivery for corporate orders. Explore <a '
-                                   'href="/events-water/">branded water for events</a> for sponsor '
+                                   'href="/white-label-carton-water-for-events/">branded water for events</a> for sponsor '
                                    'and venue planning, and <a href="/sustainability/">the '
                                    'planting programme</a> for the environmental information '
                                    'behind the pack.'},
- '/events-water/': {'eyebrow': 'White label · Events &amp; sport',
+ '/white-label-carton-water-for-events/': {'eyebrow': 'White label · Events &amp; sport',
                     'qa_q': 'How do you plan branded water for events?',
                     'qa_a': 'Branded water for events combines drinking water with the event '
                             'identity on a printed paperboard carton bottle. Use the panels for '
@@ -534,9 +534,9 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                     'sizes_title': 'Event carton bottle sizes for every station',
                     'steps_title': 'From event brief to venue delivery',
                     'hub_copy': 'Event water is part of our <a '
-                                'href="/white-labeling-services/">white label water service</a>. '
+                                'href="/white-label-carton-water/">white label water service</a>. '
                                 'For a company-only design, see <a '
-                                'href="/corporate-water/">corporate branded water</a>. For '
+                                'href="/white-label-carton-water-for-corporate/">corporate branded water</a>. For '
                                 'sponsor-funded distribution, explore <a '
                                 'href="/free-water-campaign/">free water advertising</a> and agree '
                                 'the campaign responsibilities alongside production.'},
@@ -644,7 +644,7 @@ WL = {'/wedding-water/': {'eyebrow': 'White label · Weddings',
                            'sizes_title': 'Choose your carton bottle size',
                            'steps_title': 'Launch your own water brand in four steps',
                            'hub_copy': 'Private label water is part of our <a '
-                                       'href="/white-labeling-services/">white label water '
+                                       'href="/white-label-carton-water/">white label water '
                                        'manufacturing service</a>. See <a '
                                        'href="/water-in-gabletop-pak/">water types and paperboard '
                                        'cartons</a> for the packaging range. If you have a defined '

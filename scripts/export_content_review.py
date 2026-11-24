@@ -53,9 +53,9 @@ def main():
     packaging_urls = ['/water-in-gabletop-pak/', 
                       '/edible-oil-in-gabletop-pak/', '/liquid-soap-packaging-solutions/',
                       '/other-possibilities/']
-    white_label_urls = {'/white-labeling-services/', '/wedding-water/', '/hotel-water/',
-                        '/restaurant-water/', '/cafe-water/', '/corporate-water/',
-                        '/events-water/', '/private-label-water/'}
+    white_label_urls = {'/white-label-carton-water/', '/white-label-carton-water-for-weddings/', '/white-label-carton-water-for-hotels/',
+                        '/white-label-carton-water-for-restaurants/', '/white-label-carton-water-for-cafes/', '/white-label-carton-water-for-corporate/',
+                        '/white-label-carton-water-for-events/', '/private-label-water/'}
     keyword_map = json.loads((ROOT / 'scripts/keyword-map.json').read_text())
     pages = []
     for p in (ROOT / 'site').rglob('*.html'):
@@ -82,12 +82,12 @@ def main():
             parser.blocks = [('h2', 'Custom branded water carton manufacturers serving ' + city['city']),
                              ('p', city['lead']), ('p', city['planning'])]
             parser.blocks += [('p', label + ' — ' + url) for label, url in city['uses']]
-            parser.blocks.append(('p', 'White label water in carton bottles — /white-labeling-services/'))
+            parser.blocks.append(('p', 'White label water in carton bottles — /white-label-carton-water/'))
             for question, answer in city['faq']:
                 parser.blocks += [('h3', question), ('p', answer)]
             keyword_map[slug] = {'primary': city['primary'], 'secondary': city.get('secondary', [])}
             pages.append((slug, parser))
-    first_page = '/white-labeling-services/' if white_label_only else '/'
+    first_page = '/white-label-carton-water/' if white_label_only else '/'
     pages.sort(key=lambda item: (item[0] != first_page, item[0]))
     if packaging_only: pages.sort(key=lambda item: packaging_urls.index(item[0]))
     if enquiries_only: pages.sort(key=lambda item: enquiry_urls.index(item[0]))

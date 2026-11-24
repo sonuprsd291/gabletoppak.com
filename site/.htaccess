@@ -21,6 +21,14 @@ Redirect 301 /edge-edible-oil-in-gabletop-pak/ /edible-oil-in-gabletop-pak/
 # Dairy retired 19 Nov 2026 (owner): send its links and ranking to the homepage
 Redirect 301 /dairy-in-gabletop-pak/ /
 Redirect 301 /private-label-water/ /contract-manufacturing/
+# SEO URL rename 24 Nov 2026 (owner): white label hub and use-case pages
+Redirect 301 /white-labeling-services/ /white-label-carton-water/
+Redirect 301 /wedding-water/ /white-label-carton-water-for-weddings/
+Redirect 301 /hotel-water/ /white-label-carton-water-for-hotels/
+Redirect 301 /restaurant-water/ /white-label-carton-water-for-restaurants/
+Redirect 301 /cafe-water/ /white-label-carton-water-for-cafes/
+Redirect 301 /corporate-water/ /white-label-carton-water-for-corporate/
+Redirect 301 /events-water/ /white-label-carton-water-for-events/
 Redirect 301 /white-label-water-bottles-in-delhi-build-your-own-brand-easily/ /white-label-water-bottles-delhi/
 Redirect 301 /white-label-water-bottles-in-kerala-custom-branding-private-label-packaging/ /white-label-water-bottles-kerala/
 Redirect 301 /best-private-label-bottled-water-manufacturer-in-karnataka-for-growing-brands/ /white-label-water-bottles-bengaluru/
