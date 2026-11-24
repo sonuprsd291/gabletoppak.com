@@ -584,6 +584,9 @@ html:not(.js) .lead__step { display: block; margin-bottom: 28px; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 0; border-color: var(--lime); }
 .field__err { display: none; font-style: normal; font-size: 13px; color: #ff9d86; margin-top: 4px; }
 .field.has-err .field__err { display: block; }
+.lead__block { margin: 14px 0 0; padding: 14px 16px; border: 1.5px solid #ff9d86; border-radius: 14px; background: rgba(255,157,134,.1); color: #ffd2c6; font-size: 15px; line-height: 1.45; }
+.lead__block[hidden] { display: none; }
+.lead__block strong { color: #fff; }
 .field.has-err input { border-color: #ff9d86; }
 .fields2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 @media (max-width: 560px) { .fields2 { grid-template-columns: 1fr; } }
