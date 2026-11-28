@@ -530,6 +530,19 @@
      Set window.GTP_LEAD_ENDPOINT (see /assets/js/config.js) to POST leads as JSON to your CRM or form service.
      With no endpoint set, the form falls back to a pre-filled email / WhatsApp message so no enquiry is lost. */
   function initForms() {
+    // Two forms (owner, 28 Nov 2026): white label water, and contract manufacturing for an own water brand.
+    const pick = $('[data-leadpick]');
+    if (pick) {
+      const forms = $$('[data-lead][data-kind]', pick.parentElement);
+      const want = new URLSearchParams(location.search).get('service') === 'contract' ? 'contract' : 'white-label';
+      const setKind = k => {
+        forms.forEach(f => { f.hidden = f.dataset.kind !== k; });
+        const r = pick.querySelector(`[value="${k}"]`); if (r) r.checked = true;
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      };
+      pick.addEventListener('change', e => { if (e.target.name === 'leadkind') { setKind(e.target.value); if (window.GTP.track) window.GTP.track('form_choice', { form_id: e.target.value, page: location.pathname }); } });
+      setKind(want);
+    }
     $$('[data-lead]').forEach(form => {
       const steps = $$('[data-step]', form);
       const next = $('[data-next]', form), back = $('[data-back]', form), submit = $('[data-submit]', form);
@@ -538,9 +551,9 @@
       const qs = new URLSearchParams(location.search);
       ['product', 'size'].forEach(k => { const v = qs.get(k); if (v) { const r = form.querySelector(`[name="${k}"][value="${CSS.escape(v)}"]`); if (r) r.checked = true; } });
       if (qs.get('brand') && form.elements.brand) form.elements.brand.value = qs.get('brand');
-      if (qs.get('service') === 'campaign') { const r = form.querySelector('[name=service][value^="Free water"]'); if (r) r.checked = true; }
+      if (qs.get('service') === 'campaign') { const r = form.querySelector('[name=service][value^="Free water"]'); if (r) r.checked = true; if (form.elements.use) form.elements.use.value = 'Free water advertising campaign'; }
 
-      const formId = form.dataset.gf || 'quote';
+      const formId = form.dataset.gf || form.dataset.kind || 'quote';
       const ev = (name, p) => window.GTP.track && window.GTP.track(name, Object.assign({ form_id: formId, page: location.pathname }, p));
       let started = false;
       const start = () => { if (!started) { started = true; ev('form_start'); } };
@@ -574,8 +587,8 @@
       syncBlock();
       // Contract manufacturing / co-packing minimums (owner, 28 Nov 2026): 50,000 cartons for hotels and restaurants, 1,00,000 for others.
       const moq = $('[data-moq]', form), moqType = $('[data-moq-type]', form), moqBlock = $('[data-moq-block]', form);
-      const contract = () => { const r = form.querySelector('[name=service]:checked'); return !!(r && /^(Contract manufacturing|Co-packing)/i.test(r.value)); };
-      const VOL_MIN = { 'Under 10,000 cartons': 0, '10,000 to 50,000 cartons': 10000, '50,000 to 1,00,000 cartons': 50000, '1,00,000 to 2,00,000 cartons': 100000, 'Over 2,00,000 cartons': 200000 };
+      const contract = () => form.dataset.kind === 'contract';
+      const VOL_MIN = { 'Under 50,000 cartons': 0, 'Under 10,000 cartons': 0, '10,000 to 50,000 cartons': 10000, '50,000 to 1,00,000 cartons': 50000, '1,00,000 to 2,00,000 cartons': 100000, 'Over 2,00,000 cartons': 200000 };
       const syncMoq = () => {
         if (!moq) return;
         const on = contract();
@@ -648,7 +661,7 @@
         const text = [
           'New enquiry from gabletoppak.com', '',
           `Name: ${data.name}`, `Company: ${data.company || '-'}`, `Email: ${data.email}`, `Phone: ${data.phone}`,
-          `Product: ${data.product}`, `Size: ${String(data.size).replace(/\s*ml$/, '')} ml`, `Monthly volume: ${data.volume || '-'}`, `Brand: ${data.brand || '-'}`, `Service: ${data.service}`, `Notes: ${data.message || '-'}`, ...[['Quantity', data.quantity], ['Printing', data.printing], ['Location', data.location], ['Date', data.date]].filter(x => x[1]).map(x => x.join(': '))
+          `Product: ${data.product}`, `Size: ${String(data.size).replace(/\s*ml$/, '')} ml`, `Quantity: ${data.volume || '-'}`, `Brand: ${data.brand || '-'}`, `Service: ${data.service}`, `Notes: ${data.message || '-'}`, ...[['For', data.use], ['Business type', data.business], ['Water', data.water], ['Sales channels', data.channels], ['Quantity', data.quantity], ['Printing', data.printing], ['Location', data.location], ['Date', data.date]].filter(x => x[1]).map(x => x.join(': '))
         ].join('\n');
         const finish = sent => {
           $$('.lead__step, .lead__nav, .lead__progress, .lead__stepno', form).forEach(x => { x.style.display = 'none'; });

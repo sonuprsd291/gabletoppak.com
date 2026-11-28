@@ -128,6 +128,10 @@ function gtp_lead_submit(WP_REST_Request $request) {
         'Printing' => $text('printing'),
         'Location' => $text('location'),
         'Date'    => $text('date'),
+        'For'     => $text('use'),       // white label form: wedding, hotel, event...
+        'Business type' => $text('business'), // contract manufacturing form (minimum order depends on it)
+        'Water'   => $text('water'),
+        'Sales channels' => $text('channels'),
         'Page'    => $page,
     ]);
 
