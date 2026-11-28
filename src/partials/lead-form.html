@@ -24,7 +24,8 @@
         <option value="">Choose a range</option>
         <option>Under 10,000 cartons</option>
         <option>10,000 to 50,000 cartons</option>
-        <option>50,000 to 2,00,000 cartons</option>
+        <option>50,000 to 1,00,000 cartons</option>
+        <option>1,00,000 to 2,00,000 cartons</option>
         <option>Over 2,00,000 cartons</option>
         <option>Not sure yet</option>
       </select>
@@ -39,10 +40,22 @@
     <p class="field__label">What do you need from us?</p>
     <div class="choice choice--stack" role="group" aria-label="Service">
       <label><input type="radio" name="service" value="White label: you fill, print and deliver under my brand" checked><span>White label <small>You source, fill, print and deliver under my brand</small></span></label>
-      <label><input type="radio" name="service" value="Co-packing: I supply the product, you fill it"><span>Co-packing <small>I supply the product, you fill it in cartons</small></span></label>
+      <label><input type="radio" name="service" value="Contract manufacturing / co-packing: my own brand to sell"><span>Contract manufacturing / co-packing <small>My own brand to sell; you fill and pack it</small></span></label>
       <label><input type="radio" name="service" value="Cartons only: I have my own filling line"><span>Cartons only <small>I have my own filling line</small></span></label>
       <label><input type="radio" name="service" value="Free water advertising campaign"><span>Free water campaign <small>Distribute free water carrying my ad</small></span></label>
     </div>
+    <div class="lead__moq" data-moq hidden>
+      <label class="field"><span class="field__label">Type of business *</span>
+        <select name="business" data-moq-type>
+          <option value="">Choose one</option>
+          <option value="Hotel">Hotel or resort</option>
+          <option value="Restaurant">Restaurant or cafe</option>
+          <option value="Other">Other business (retail brand, distributor, corporate...)</option>
+        </select>
+        <em class="field__err">Please choose your type of business</em></label>
+      <p class="lead__note">Minimum order for contract manufacturing and co-packing: <strong>50,000 cartons</strong> for hotels and restaurants, <strong>1,00,000 cartons</strong> for other businesses.</p>
+    </div>
+    <p class="lead__block" data-moq-block role="alert" hidden><strong>This is below our minimum for contract manufacturing.</strong> <span data-moq-text></span> Change the volume in step 1, or choose White label for a smaller order.</p>
     <p class="lead__block" data-block role="alert" hidden><strong>We don't supply empty cartons.</strong> Every Gable Top Pak carton comes filled with water. Please choose White label, Co-packing or Free water campaign to continue.</p>
   </fieldset>
 

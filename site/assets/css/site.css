@@ -1102,3 +1102,8 @@ table.compare--plain { padding: 0; background: none; }
 }
 /* One WhatsApp button: the old Joinchat plugin's bubble is hidden on blog pages */
 .joinchat { display: none !important; }
+
+/* Quote form: contract manufacturing / co-packing minimums (owner, 28 Nov 2026) */
+.lead__moq { margin-top: 16px; }
+.lead__moq[hidden] { display: none; }
+.lead__note { margin: 10px 0 0; font-size: 15px; line-height: 1.45; opacity: .85; }

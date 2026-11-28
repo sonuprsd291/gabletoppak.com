@@ -572,6 +572,39 @@
       };
       form.addEventListener('change', e => { if (e.target.name === 'service') syncBlock(); });
       syncBlock();
+      // Contract manufacturing / co-packing minimums (owner, 28 Nov 2026): 50,000 cartons for hotels and restaurants, 1,00,000 for others.
+      const moq = $('[data-moq]', form), moqType = $('[data-moq-type]', form), moqBlock = $('[data-moq-block]', form);
+      const contract = () => { const r = form.querySelector('[name=service]:checked'); return !!(r && /^(Contract manufacturing|Co-packing)/i.test(r.value)); };
+      const VOL_MIN = { 'Under 10,000 cartons': 0, '10,000 to 50,000 cartons': 10000, '50,000 to 1,00,000 cartons': 50000, '1,00,000 to 2,00,000 cartons': 100000, 'Over 2,00,000 cartons': 200000 };
+      const syncMoq = () => {
+        if (!moq) return;
+        const on = contract();
+        moq.hidden = !on;
+        if (moqType) moqType.required = on;
+        if (moqBlock && !on) moqBlock.hidden = true;
+      };
+      const belowMoq = () => {
+        if (!moq || !contract() || !moqType || !moqType.value) return false;
+        const need = /^(Hotel|Restaurant)$/.test(moqType.value) ? 50000 : 100000;
+        const vol = form.elements.volume ? form.elements.volume.value : '';
+        if (!(vol in VOL_MIN) || VOL_MIN[vol] >= need) { if (moqBlock) moqBlock.hidden = true; return false; }
+        if (moqBlock) {
+          $('[data-moq-text]', moqBlock).textContent = need === 50000
+            ? 'Hotels and restaurants start at 50,000 cartons.'
+            : 'Other businesses start at 1,00,000 cartons.';
+          moqBlock.hidden = false;
+          const at = steps.findIndex(s => s.contains(moqBlock));
+          if (at !== -1 && at !== cur) show(at);
+          moqBlock.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+        ev('moq_block', { business: moqType.value, volume: vol });
+        return true;
+      };
+      form.addEventListener('change', e => {
+        if (e.target.name === 'service') syncMoq();
+        if (['business', 'volume', 'service'].includes(e.target.name) && moqBlock && !moqBlock.hidden) belowMoq();
+      });
+      syncMoq();
       const valid = () => {
         let ok = true, first = null;
         $$('input[required], select[required]', steps[cur]).forEach(i => {
@@ -583,7 +616,7 @@
         if (first) first.focus();
         return ok;
       };
-      next.addEventListener('click', () => { if (blocked()) return; if (valid()) show(cur + 1); });
+      next.addEventListener('click', () => { if (blocked()) return; if (!valid()) return; if (steps[cur] && moq && steps[cur].contains(moq) && belowMoq()) return; show(cur + 1); });
       back.addEventListener('click', () => show(cur - 1));
       form.addEventListener('change', e => {
         if (['product', 'size'].includes(e.target.name)) d.dispatchEvent(new CustomEvent('gtp:mock-set', { detail: { [e.target.name]: e.target.value } }));
@@ -595,6 +628,7 @@
         e.preventDefault();
         if (blocked()) return;
         if (!valid()) return;
+        if (belowMoq()) return;
         const data = Object.fromEntries(new FormData(form).entries());
         if (data.website) return; // honeypot
         delete data.website; delete data.logo;
