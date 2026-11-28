@@ -40,6 +40,8 @@ function gtp_lead_input($form, $values) {
         'company name' => 'Company', 'carton size' => 'Size', 'sizes' => 'Size', 'monthly volume' => 'Volume', 'brand name' => 'Brand',
         'which size are you interested in?' => 'Size', 'approximate quantity required?' => 'Quantity',
         'do you need custom printing with your wedding design?' => 'Printing', 'delivery location' => 'Location', 'when is the wedding?' => 'Date',
+        'service they need' => 'Service', 'service you need' => 'Service', 'which service do you need?' => 'Service', // CRM automations read this field
+        'business type' => 'Business type', 'type of business' => 'Business type', 'water type' => 'Water',
     ];
     $used = [];
     $message_field = 0;
@@ -71,7 +73,7 @@ function gtp_lead_input($form, $values) {
         $skip = empty($used['Location']) ? [] : ['Product', 'Service'];
         // Quantity and Volume hold the same answer, so a form with a Quantity field does not repeat it.
         if (!empty($used['Quantity'])) $skip[] = 'Volume';
-        foreach (array_diff(['Company', 'Product', 'Size', 'Quantity', 'Printing', 'Location', 'Date', 'Volume', 'Brand', 'Service'], $skip) as $key) {
+        foreach (array_diff(['Company', 'Product', 'Size', 'Quantity', 'Printing', 'Location', 'Date', 'Volume', 'Brand', 'Service', 'For', 'Business type', 'Water', 'Sales channels'], $skip) as $key) {
             if (empty($used[$key]) && ($values[$key] ?? '') !== '') $lines[] = $key . ': ' . $values[$key];
         }
         if ($values['Message'] !== '') $lines[] = $values['Message'];
