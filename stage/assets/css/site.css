@@ -1115,3 +1115,5 @@ table.compare--plain { padding: 0; background: none; }
 .leadpick .choice--pick small { display: block; margin-top: 6px; font-size: 14px; font-weight: 400; line-height: 1.35; opacity: .8; }
 @media (max-width: 560px) { .leadpick .choice--pick { grid-template-columns: 1fr; } }
 .lead[hidden] { display: none; }
+
+.leadpick__note { margin-top: 12px; }
