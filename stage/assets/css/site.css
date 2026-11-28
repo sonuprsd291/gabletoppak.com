@@ -479,7 +479,7 @@ html:not(.motion) .shelf__track figure, .no-pin .shelf__track figure { flex: non
 .band { padding: clamp(70px, 9vw, 130px) var(--gut); }
 .band--ink { background: var(--ink); color: var(--paper); }
 .band--lime { background: var(--lime); color: var(--ink); }
-.band--paper2 { background: var(--paper2); }
+.band--paper2 { background: var(--paper2); color: var(--ink); }
 .band h2 { margin-bottom: 26px; max-width: 13em; }
 .hscore { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
 .hscore > div { background: var(--ink); color: var(--paper); border-radius: 22px; padding: clamp(24px, 3.4vw, 50px); }
