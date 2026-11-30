@@ -1146,10 +1146,18 @@ h4, .wpc h4 { font-size: var(--fs-h4); }
 /* Large decorative lines follow the same, smaller scale */
 .foot__line { font-size: clamp(48px, 8vw, 140px); }
 .hero__capname { font-size: clamp(24px, 2.4vw, 36px); }
-/* Homepage hero: the one display headline on the site, a step above H1, left-aligned with the kicker and copy */
+/* Homepage hero, desktop: split layout (owner, 30 Nov 2026). Words on the left on one edge
+   (kicker, two-line headline, copy, buttons); the 3D ring is centred in the right half by stage.js. */
 .has-3d .hero__h1 { font-size: var(--fs-h1); text-align: left; }
 @media (min-width: 900px) {
-  .has-3d .hero__h1 { font-size: min(7.4vw, 14vh); padding-top: 104px; }
-  .has-3d .hero__kicker { top: 80px; }
-  .has-3d .hero__fallback { top: calc(104px + min(7.4vw, 14vh) * 1.05); height: calc(100vh - 104px - min(7.4vw, 14vh) * 1.05 - 260px); }
+  :root { --hero-fs: clamp(56px, min(6vw, 11vh), 112px); --hero-top: max(124px, calc((100vh - var(--hero-fs) * 1.84 - 300px) / 2)); }
+  .has-3d .hero__h1 { font-size: var(--hero-fs); line-height: .9; padding-top: var(--hero-top); max-width: 46vw; }
+  .has-3d .hero__giant { white-space: normal; }
+  .has-3d .hero__giant [data-hero-line] { display: block; }
+  .has-3d .hero__kicker { top: calc(var(--hero-top) - 30px); }
+  .has-3d .hero__ui { grid-template-columns: minmax(0, 46vw) 1fr; grid-template-rows: auto 1fr auto; }
+  .has-3d .hero__copy { grid-row: 1; align-self: start; padding-top: calc(var(--hero-top) + var(--hero-fs) * 1.84 + 30px); }
+  .has-3d .hero__lede { max-width: 26em; }
+  .has-3d .hero__facts { grid-row: 3; }
+  .has-3d .hero__fallback { left: 72%; top: 50%; height: min(56vh, 34vw); transform: translate(-50%, -50%); }
 }

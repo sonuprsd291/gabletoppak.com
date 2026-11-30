@@ -364,7 +364,7 @@ async function initHome(canvas) {
   const anatCopy = anatEl.querySelector('.anat__copy');
   const appsSticky = appsEl.querySelector('.apps__sticky');
   const anatSticky = anatEl.querySelector('.anat__sticky');
-  const mBox = { cy: 0, scale: 0.72 }, aBox = { cy: 0, scale: 0.6 }, hBox = { cy: 0.22, scale: 0.8 };
+  const mBox = { cy: 0, scale: 0.72 }, aBox = { cy: 0, scale: 0.6 }, hBox = { cy: 0.22, scale: 0.8, split: false };
   // fit a carton (about `h` units tall at scale 1) into the band between two screen y's
   const fitBox = (box, top, bottom, maxScale, h = 3.6) => {
     const u = stage.viewH / stage.h;
@@ -380,11 +380,19 @@ async function initHome(canvas) {
     fitAbove(mBox, Math.min(...panels.map(p => p.offsetTop)), 0.72);
     if (anatCopy) fitAbove(aBox, anatCopy.offsetTop, 0.6);
     if (giant && heroCopy) {
-      const fs = parseFloat(getComputedStyle(giant).fontSize);
-      const top = giant.offsetTop + giant.offsetHeight + fs * 0.12;
-      const capTop = heroCap && heroCap.offsetParent ? heroCap.offsetTop : Infinity;
-      const bottom = Math.max(Math.min(heroCopy.offsetTop, capTop) - 24, top + stage.h * 0.3);
-      fitBox(hBox, top, bottom, 0.86, 4.3); // ring fills the band under the (smaller) headline // 4.3: the nearest cartons render larger and lower than the ring centre
+      // Desktop (owner, 30 Nov 2026): split hero, words on the left, the ring centred in the right half.
+      hBox.split = innerWidth >= 900;
+      if (hBox.split) {
+        const facts = heroFront.querySelector('.hero__facts');
+        const bottom = facts ? facts.getBoundingClientRect().top - 20 : stage.h - 80;
+        fitBox(hBox, 110, bottom, 0.6, 4.3);
+      } else {
+        const fs = parseFloat(getComputedStyle(giant).fontSize);
+        const top = giant.offsetTop + giant.offsetHeight + fs * 0.12;
+        const capTop = heroCap && heroCap.offsetParent ? heroCap.offsetTop : Infinity;
+        const bottom = Math.max(Math.min(heroCopy.offsetTop, capTop) - 24, top + stage.h * 0.3);
+        fitBox(hBox, top, bottom, 0.72, 4.3); // 4.3: the nearest cartons render larger and lower than the ring centre
+      }
     }
   };
   measure();
@@ -416,7 +424,8 @@ async function initHome(canvas) {
     document.documentElement.classList.toggle('ring-hover', !!hovered);
 
     /* ring + app poses */
-    const R = mobile ? Math.min(stage.viewW * 0.62, 3.4) : Math.min(stage.viewW * 0.43, 5.2);
+    const R = mobile ? Math.min(stage.viewW * 0.62, 3.4) : hBox.split ? Math.min(stage.viewW * 0.2, 3.9) : Math.min(stage.viewW * 0.43, 5.2);
+    const cx = !mobile && hBox.split ? stage.viewW * 0.21 * (1 - S.ring) : 0; // ring centre in the right half
     // Every screen shape: fit the ring into the clear band under the headline, so cartons never cover the words.
     const ringScale = mobile ? Math.min(0.56, hBox.scale) : hBox.scale;
     let front = null, frontZ = -Infinity;
@@ -427,7 +436,7 @@ async function initHome(canvas) {
       const rx = sn * R * (1 + S.ring * 0.9);
       const rz = cs * R - R + 1.2 - S.ring * 1.2;
       const ry = hBox.cy + Math.sin(t * 0.55 + i * 1.7) * 0.12 - (1 - intro) * 7 + (S.my * -0.08);
-      let px = rx, py = ry, pz = rz, sc = ringScale * (hovered === c ? 1.1 : 1);
+      let px = rx + cx, py = ry, pz = rz, sc = ringScale * (hovered === c ? 1.1 : 1);
       let rotY = th * 0.5 - 0.52 + Math.sin(t * 0.35 + i) * 0.2 + (1 - intro) * 3;
       let rotX = Math.sin(t * 0.3 + i * 2.1) * 0.05 + 0.06, rotZ = Math.sin(t * 0.42 + i * 1.3) * 0.09;
       let dim = lerp(0.32, 1, sstep(-0.5, 0.75, cs));
