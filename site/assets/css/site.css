@@ -1146,5 +1146,10 @@ h4, .wpc h4 { font-size: var(--fs-h4); }
 /* Large decorative lines follow the same, smaller scale */
 .foot__line { font-size: clamp(48px, 8vw, 140px); }
 .hero__capname { font-size: clamp(24px, 2.4vw, 36px); }
-/* the 3D homepage hero follows the same H1 size */
-.has-3d .hero__h1 { font-size: var(--fs-h1); }
+/* Homepage hero: the one display headline on the site, a step above H1, left-aligned with the kicker and copy */
+.has-3d .hero__h1 { font-size: var(--fs-h1); text-align: left; }
+@media (min-width: 900px) {
+  .has-3d .hero__h1 { font-size: min(7.4vw, 14vh); padding-top: 104px; }
+  .has-3d .hero__kicker { top: 80px; }
+  .has-3d .hero__fallback { top: calc(104px + min(7.4vw, 14vh) * 1.05); height: calc(100vh - 104px - min(7.4vw, 14vh) * 1.05 - 260px); }
+}
