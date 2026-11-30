@@ -3,7 +3,7 @@ Theme Name: Gable Top Pak Blog
 Theme URI: https://gabletoppak.com/blog/
 Author: Digital Branding Studio
 Description: Blog theme in the same design as the static gabletoppak.com pages. Loads CSS, fonts and scripts from the site's /assets/ folder, so the header, footer, motion, EasyCRM tracking and Tag Manager match the rest of the site. Generated header and footer: do not edit parts/head.php, parts/header.php or parts/footer.php here; edit src/partials/ and run build.py.
-Version: 1.0.5
+Version: 1.0.6
 Requires at least: 6.0
 Requires PHP: 7.4
 License: Proprietary
@@ -12,7 +12,7 @@ Text Domain: gtp-blog
 
 /* Page head */
 .bhero { padding-top: clamp(120px, 12vw, 160px); }
-.bhero .bhero__h { font-size: clamp(40px, 6.4vw, 104px); max-width: 15em; text-wrap: balance; margin-bottom: 18px; }
+.bhero .bhero__h { font-size: var(--fs-h1, clamp(40px, 5.6vw, 92px)); max-width: 15em; text-wrap: balance; margin-bottom: 18px; }
 .bhero__meta { font-size: 14px; color: var(--mute); display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* Article */
@@ -22,9 +22,9 @@ Text Domain: gtp-blog
 .wpc { font-size: clamp(17px, 1.25vw, 19px); line-height: 1.65; }
 .wpc.prose { max-width: 42em; }
 .wpc--builder { max-width: 1100px; }
-.wpc h2 { font-size: clamp(30px, 3.4vw, 48px); line-height: .98; margin: 1.6em 0 .5em; }
-.wpc h3 { font-family: inherit; font-size: clamp(21px, 1.8vw, 26px); font-weight: 700; text-transform: none; line-height: 1.2; margin: 1.4em 0 .4em; }
-.wpc h4 { font-size: 19px; font-weight: 700; margin: 1.2em 0 .3em; }
+.wpc h2 { font-size: var(--fs-h2, clamp(32px, 4.2vw, 64px)); line-height: .98; margin: 1.6em 0 .5em; }
+.wpc h3 { font-family: inherit; font-size: var(--fs-h3, clamp(19px, 1.6vw, 24px)); font-weight: 700; text-transform: none; line-height: 1.2; margin: 1.4em 0 .4em; }
+.wpc h4 { font-size: var(--fs-h4, 18px); font-weight: 700; margin: 1.2em 0 .3em; }
 .wpc p, .wpc ul, .wpc ol, .wpc table, .wpc blockquote, .wpc figure { margin-bottom: 1.1em; }
 .wpc ul { list-style: disc; padding-left: 1.3em; }
 .wpc ol { list-style: decimal; padding-left: 1.3em; }
@@ -49,7 +49,7 @@ Text Domain: gtp-blog
 .bcard .bcard__h { max-width: none; margin: 0; font-family: inherit; font-stretch: 100%; font-size: clamp(19px, 1.5vw, 22px); font-weight: 700; text-transform: none; line-height: 1.22; letter-spacing: 0; }
 .bcard__a:hover .bcard__h { text-decoration: underline; text-underline-offset: 3px; }
 .bcard__x { margin-top: 2px; font-size: 15px; color: var(--mute); line-height: 1.45; }
-.brel__h { font-size: clamp(36px, 5vw, 72px); margin-bottom: 28px; }
+.brel__h { font-size: var(--fs-h2, clamp(32px, 4.2vw, 64px)); margin-bottom: 28px; }
 
 /* Pagination */
 .bpager { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 44px; font-size: 14px; }
@@ -59,7 +59,7 @@ Text Domain: gtp-blog
 /* Quote CTA */
 .bcta { padding-top: 0; }
 .bcta__box { background: var(--lime); color: var(--ink); border-radius: 28px; padding: clamp(32px, 5vw, 64px); }
-.bcta__h { font-size: clamp(40px, 6vw, 96px); max-width: 11em; margin-bottom: 16px; }
+.bcta__h { font-size: var(--fs-h2, clamp(32px, 4.2vw, 64px)); max-width: 11em; margin-bottom: 16px; }
 .bcta__btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
 .bcta .btn { --bg: var(--ink); --fg: var(--paper); }
 .bcta .btn::before { background: var(--paper); }
