@@ -753,18 +753,23 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 .svc { background: var(--paper); padding: 0 var(--gut) clamp(70px, 9vw, 130px); }
 .svc header { margin-bottom: clamp(24px, 3vw, 40px); }
 .svc__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.svc__card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(120px, 30%, 210px); grid-template-rows: auto auto 1fr auto auto; align-items: start; grid-template-areas: "num num" "title title" "body img" "list img" "link img"; column-gap: clamp(16px, 2.4vw, 36px); min-height: 500px; padding: clamp(24px, 3vw, 44px); border-radius: 24px; background: var(--c); color: var(--t); text-decoration: none; overflow: hidden; }
+.svc__grid { margin-top: clamp(40px, 6vw, 90px); }
+.svc__card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 34%, 260px); grid-template-rows: auto auto auto auto 1fr auto; grid-template-areas: "num img" "title img" "body img" "stat img" "list img" "link img"; align-items: start; column-gap: clamp(12px, 2vw, 28px); padding: clamp(24px, 3vw, 44px); border-radius: 24px; background: var(--c); color: var(--t); text-decoration: none; }
 .svc__card > span.mono { grid-area: num; font-size: 13px; opacity: .6; }
-.svc__card h3 { grid-area: title; font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(32px, 3.3vw, 54px); line-height: .92; margin: 12px 0 18px; text-wrap: balance; }
+.svc__card h3 { grid-area: title; font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(36px, 3.6vw, 62px); line-height: .88; letter-spacing: -.005em; margin: 14px 0 22px; }
 .svc__card p { grid-area: body; max-width: 30em; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.5; opacity: .88; }
-.svc__card ul { grid-area: list; display: grid; font-size: 12.5px; margin: 26px 0 22px; }
+.svc__card .svc__stat { grid-area: stat; display: flex; align-items: baseline; gap: 12px; margin-top: 26px; opacity: 1; }
+.svc__stat b { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: clamp(40px, 3.6vw, 60px); line-height: 1; }
+.svc__stat span { font-family: var(--mono, ui-monospace, monospace); font-size: 12px; white-space: nowrap; line-height: 1.35; opacity: .7; }
+.svc__card ul { grid-area: list; display: grid; font-size: 12.5px; margin: 22px 0 24px; }
 .svc__card ul li { padding: 10px 0; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
 .svc__card ul li:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
 .svc__card .link { grid-area: link; justify-self: start; }
-.svc__card img { grid-area: img; align-self: end; justify-self: center; width: 100%; height: auto; max-height: 380px; object-fit: contain; filter: drop-shadow(0 22px 22px rgba(0, 0, 0, .28)); transition: transform .6s var(--ease); }
-.svc__card:hover img { transform: translateY(-8px); }
-@media (max-width: 1100px) and (min-width: 861px) { .svc__card { grid-template-columns: minmax(0, 1fr) 120px; } }
-@media (max-width: 860px) { .svc__grid { grid-template-columns: 1fr; } .svc__card { min-height: 0; grid-template-columns: minmax(0, 1fr) 96px; grid-template-areas: "num img" "title img" "body body" "list list" "link link"; } .svc__card img { align-self: end; max-height: 130px; } .svc__card h3 { margin-bottom: 14px; } }
+.svc__card img { grid-area: 1 / 2 / 5 / 3; justify-self: center; width: 100%; height: auto; max-height: 470px; object-fit: contain; margin-top: calc(-1 * clamp(70px, 8vw, 130px)); transform: rotate(var(--r, -6deg)); filter: drop-shadow(0 30px 28px rgba(0, 0, 0, .3)); transition: transform .6s var(--ease); }
+.svc__card + .svc__card img { --r: 5deg; }
+.svc__card:hover img { transform: rotate(0deg) translateY(-10px); }
+@media (max-width: 1100px) and (min-width: 861px) { .svc__card { grid-template-columns: minmax(0, 1fr) 150px; } }
+@media (max-width: 860px) { .svc__grid { grid-template-columns: 1fr; gap: clamp(56px, 14vw, 80px); } .svc__card { grid-template-columns: minmax(0, 1fr) 110px; grid-template-areas: "num img" "title img" "body body" "stat stat" "list list" "link link"; } .svc__card img { grid-area: 1 / 2 / 3 / 3; max-height: 200px; margin-top: -56px; } .svc__card h3 { font-size: min(8vw, 44px); } }
 
 .sizes__note { max-width: 34em; margin-top: 14px; }
 
