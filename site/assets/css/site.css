@@ -753,15 +753,18 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 .svc { background: var(--paper); padding: 0 var(--gut) clamp(70px, 9vw, 130px); }
 .svc header { margin-bottom: clamp(24px, 3vw, 40px); }
 .svc__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.svc__card { position: relative; display: flex; flex-direction: column; gap: 14px; min-height: 520px; padding: clamp(24px, 3vw, 44px); border-radius: 24px; background: var(--c); color: var(--t); text-decoration: none; overflow: hidden; }
-.svc__card h3 { font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(46px, 5.4vw, 92px); line-height: .9; max-width: 6.5em; position: relative; z-index: 1; }
-.svc__card p { max-width: 24em; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.4; position: relative; z-index: 1; }
-.svc__card ul { display: grid; gap: 6px; font-size: 13px; margin-top: auto; position: relative; z-index: 1; }
-.svc__card ul li::before { content: "+ "; }
-.svc__card .link { position: relative; z-index: 1; align-self: flex-start; }
-.svc__card img { position: absolute; right: clamp(-10px, 1vw, 24px); bottom: -40px; height: 72%; width: auto; opacity: .95; transition: transform .6s var(--ease); filter: drop-shadow(0 24px 24px rgba(0, 0, 0, .25)); }
-.svc__card:hover img { transform: translateY(-12px) rotate(-4deg); }
-@media (max-width: 860px) { .svc__grid { grid-template-columns: 1fr; } .svc__card { min-height: 460px; } .svc__card img { height: 55%; } }
+.svc__card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(120px, 30%, 210px); grid-template-rows: auto auto 1fr auto auto; align-items: start; grid-template-areas: "num num" "title title" "body img" "list img" "link img"; column-gap: clamp(16px, 2.4vw, 36px); min-height: 500px; padding: clamp(24px, 3vw, 44px); border-radius: 24px; background: var(--c); color: var(--t); text-decoration: none; overflow: hidden; }
+.svc__card > span.mono { grid-area: num; font-size: 13px; opacity: .6; }
+.svc__card h3 { grid-area: title; font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(32px, 3.3vw, 54px); line-height: .92; margin: 12px 0 18px; text-wrap: balance; }
+.svc__card p { grid-area: body; max-width: 30em; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.5; opacity: .88; }
+.svc__card ul { grid-area: list; display: grid; font-size: 12.5px; margin: 26px 0 22px; }
+.svc__card ul li { padding: 10px 0; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.svc__card ul li:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.svc__card .link { grid-area: link; justify-self: start; }
+.svc__card img { grid-area: img; align-self: end; justify-self: center; width: 100%; height: auto; max-height: 380px; object-fit: contain; filter: drop-shadow(0 22px 22px rgba(0, 0, 0, .28)); transition: transform .6s var(--ease); }
+.svc__card:hover img { transform: translateY(-8px); }
+@media (max-width: 1100px) and (min-width: 861px) { .svc__card { grid-template-columns: minmax(0, 1fr) 120px; } }
+@media (max-width: 860px) { .svc__grid { grid-template-columns: 1fr; } .svc__card { min-height: 0; grid-template-columns: minmax(0, 1fr) 96px; grid-template-areas: "num img" "title img" "body body" "list list" "link link"; } .svc__card img { align-self: end; max-height: 130px; } .svc__card h3 { margin-bottom: 14px; } }
 
 .sizes__note { max-width: 34em; margin-top: 14px; }
 
@@ -785,9 +788,6 @@ h1 .h1-kicker { display: block; font-family: var(--mono); font-size: 13px; font-
 .hcontact dd { font-size: clamp(17px, 1.4vw, 21px); }
 .hcontact dd a { color: inherit; }
 @media (max-width: 900px) { .hcontact { grid-template-columns: 1fr; } }
-.svc__card p, .svc__card ul { max-width: min(24em, 62%); }
-.svc__card img { height: 64%; bottom: -30px; }
-@media (max-width: 860px) { .svc__card { padding-bottom: 46%; } .svc__card p, .svc__card ul { max-width: none; } .svc__card img { height: 46%; right: 16px; bottom: -24px; } }
 
 /* Water portfolio: pinned colour floods with one panel per water (same motion as the hero's application panels, flat cartons) */
 .wport { position: relative; background: var(--ink); color: #fff; }
