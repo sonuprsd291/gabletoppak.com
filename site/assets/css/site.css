@@ -1117,3 +1117,34 @@ table.compare--plain { padding: 0; background: none; }
 .lead[hidden] { display: none; }
 
 .leadpick__note { margin-top: 12px; }
+
+/* ==========================================================================
+   One heading scale for the whole site (owner, 30 Nov 2026): smaller, and the
+   same size for the same level on every page and in the blog.
+   H1 = page title, H2 = section title, H3 display = card/panel title,
+   H3 = text heading (FAQ, steps), H4 = small heading.
+   ========================================================================== */
+:root {
+  --fs-h1: clamp(40px, 5.6vw, 92px);
+  --fs-h2: clamp(32px, 4.2vw, 64px);
+  --fs-h3d: clamp(24px, 2.4vw, 36px);
+  --fs-h3: clamp(19px, 1.6vw, 24px);
+  --fs-h4: clamp(17px, 1.3vw, 19px);
+}
+/* H1: every page title */
+h1, .hero__h1, .ahero h1, .page-landing .ahero h1, .phero h1, .wl-hero h1, .leadpage h1, .bhero .bhero__h { font-size: var(--fs-h1); }
+.phero h1, .ahero h1 { max-width: 14em; }
+/* H2: every section title, including the big statement sections */
+h2, .anat h2, .cost__head h2, .try__copy h2, .shelf__head h2, .also h2, .ask h2, .qa h2, .net h2, .closing h2,
+.topic h2, .prose h2, .relinks h2, .order h2, .compare h2, .svc h2, .plants h2, .hcontact h2,
+.panel h3, .brel__h, .bcta__h, .wpc h2 { font-size: var(--fs-h2); }
+/* H3 display: titles on cards and panels */
+.scard h3, .hscore h3, .rcard h3, .howsteps h3, .steps__list h3, .lead legend, .lead__doneh { font-size: var(--fs-h3d); }
+/* H3 text: FAQ questions, step and grid headings */
+h3, .faq__item h3, .wlgrid h3, .wpc h3 { font-size: var(--fs-h3); }
+h4, .wpc h4 { font-size: var(--fs-h4); }
+/* Large decorative lines follow the same, smaller scale */
+.foot__line { font-size: clamp(48px, 8vw, 140px); }
+.hero__capname { font-size: clamp(24px, 2.4vw, 36px); }
+/* the 3D homepage hero follows the same H1 size */
+.has-3d .hero__h1 { font-size: var(--fs-h1); }
