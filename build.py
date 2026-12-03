@@ -225,7 +225,7 @@ def main():
         sm.append(f"  <url><loc>{BASE}{u}</loc><lastmod>{modified_dates[u]}</lastmod><priority>{prio(u)}</priority></url>")
     sm.append("</urlset>")
     open(os.path.join(OUT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
-    for name in ("robots.txt", "llms.txt", ".htaccess", "_redirects"):
+    for name in ("robots.txt", "llms.txt", ".htaccess", "_redirects", "google9953a0b6d3a2c2e9.html"):
         with open(os.path.join(SRC, "root", name), encoding="utf8") as f:
             open(os.path.join(OUT, name), "w", encoding="utf8").write(f.read())
     print(f"built {len(pages)} pages -> site/")
