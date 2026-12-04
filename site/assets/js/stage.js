@@ -29,6 +29,10 @@ const SKUS = {
   spa:      { file: 'spa-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#5f8a74', name: 'The Palms Spa', kind: 'Alkaline water' },
   mira:     { file: 'private-label-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#0b5c72', name: 'Mira Springs', kind: 'Private label water' },
   savora:   { file: 'savora-shampoo-carton-v2.webp', W: 567, H: 1420, x0: 0, y0: 0, c: { LT: [12, 265], MT: [170, 246], RT: [553, 269], LB: [12, 1366], MB: [170, 1406], RB: [553, 1389] }, top: '#d5d0c8', name: 'Body Soap', kind: 'Body wash' },
+  // Kevala Niru (owner, 4 Dec 2026): flat side + front panels laid side by side, so the faces map 1:1
+  knArt:    { file: 'kevala-niru-artesian-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#eef1f3', name: 'Kevala Niru', kind: 'Artesian water' },
+  knVol:    { file: 'kevala-niru-volcanic-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#eef1f3', name: 'Kevala Niru', kind: 'Volcanic water' },
+  knSah:    { file: 'kevala-niru-sahyadri-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#eef1f3', name: 'Kevala Niru', kind: 'Volcanic water' },
 };
 // Face corners relative to (x0,y0). Every render comes from one mockup, so these hold for all SKUs.
 const C = { LT: [3, 264], MT: [235, 245], RT: [624, 257], LB: [3, 1453], MB: [235, 1491], RB: [624, 1465] };
@@ -612,11 +616,12 @@ async function initSpinner(canvas) {
 async function initWater(canvas) {
   const sec = canvas.closest('[data-wport]');
   const PANELS = [
-    { lead: 'aqua', sat: ['corporate', 'restaurant'] },
-    { lead: 'nice', sat: ['hotel', 'wedding'] },
-    { lead: 'spa', sat: ['cafe'] },
-    { lead: 'klyn', sat: ['corporate'] },
-    { lead: 'mira', sat: ['wedding', 'hotel'] },
+    // Kevala Niru only in this section (owner, 4 Dec 2026)
+    { lead: 'knVol', sat: ['knArt', 'knSah'] },
+    { lead: 'knArt', sat: ['knVol'] },
+    { lead: 'knSah', sat: ['knArt'] },
+    { lead: 'knArt', sat: ['knSah', 'knVol'] },
+    { lead: 'knVol', sat: ['knArt'] },
   ];
   const stage = new Stage(canvas, { dist: 11 });
   stage.observe(sec);
