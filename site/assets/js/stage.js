@@ -38,6 +38,8 @@ const SKUS = {
   akLav: { file: 'alkind-lavender-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#d9d8e6', name: 'alKind wtr', kind: 'Naturally alkaline water' },
   akPh: { file: 'alkind-ph-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#e7eaee', name: 'alKind wtr', kind: 'Naturally alkaline water' },
   akVert: { file: 'alkind-vertical-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#e7eaee', name: 'alKind wtr', kind: 'Naturally alkaline water' },
+  // Boxed Aqua (owner, 4 Dec 2026): mineral water panel
+  baMin: { file: 'boxed-aqua-mineral-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#dbe7ee', name: 'Boxed Aqua', kind: 'Natural mineral water' },
 };
 // Face corners relative to (x0,y0). Every render comes from one mockup, so these hold for all SKUs.
 const C = { LT: [3, 264], MT: [235, 245], RT: [624, 257], LB: [3, 1453], MB: [235, 1491], RB: [624, 1465] };
@@ -623,7 +625,7 @@ async function initWater(canvas) {
   const PANELS = [
     // Kevala Niru only in this section (owner, 4 Dec 2026)
     { lead: 'knVol', sat: ['knArt', 'knSah'] },
-    { lead: 'knArt', sat: ['knVol'] },
+    { lead: 'baMin', sat: ['knArt'] },
     { lead: 'akLav', sat: ['akPurple'] },
     { lead: 'akPh', sat: ['akVert', 'akPurple'] },
     { lead: 'knVol', sat: ['knArt'] },
