@@ -33,6 +33,11 @@ const SKUS = {
   knArt:    { file: 'kevala-niru-artesian-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#eef1f3', name: 'Kevala Niru', kind: 'Artesian water' },
   knVol:    { file: 'kevala-niru-volcanic-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#eef1f3', name: 'Kevala Niru', kind: 'Volcanic water' },
   knSah:    { file: 'kevala-niru-sahyadri-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#eef1f3', name: 'Kevala Niru', kind: 'Volcanic water' },
+  // alKind wtr (owner, 4 Dec 2026): old (purple, lavender) and new (white, rock) designs for the alkaline panels
+  akPurple: { file: 'alkind-purple-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#f1f0f4', name: 'alKind wtr', kind: 'Naturally alkaline water' },
+  akLav: { file: 'alkind-lavender-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#d9d8e6', name: 'alKind wtr', kind: 'Naturally alkaline water' },
+  akPh: { file: 'alkind-ph-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#e7eaee', name: 'alKind wtr', kind: 'Naturally alkaline water' },
+  akVert: { file: 'alkind-vertical-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#e7eaee', name: 'alKind wtr', kind: 'Naturally alkaline water' },
 };
 // Face corners relative to (x0,y0). Every render comes from one mockup, so these hold for all SKUs.
 const C = { LT: [3, 264], MT: [235, 245], RT: [624, 257], LB: [3, 1453], MB: [235, 1491], RB: [624, 1465] };
@@ -619,8 +624,8 @@ async function initWater(canvas) {
     // Kevala Niru only in this section (owner, 4 Dec 2026)
     { lead: 'knVol', sat: ['knArt', 'knSah'] },
     { lead: 'knArt', sat: ['knVol'] },
-    { lead: 'knSah', sat: ['knArt'] },
-    { lead: 'knArt', sat: ['knSah', 'knVol'] },
+    { lead: 'akLav', sat: ['akPurple'] },
+    { lead: 'akPh', sat: ['akVert', 'akPurple'] },
     { lead: 'knVol', sat: ['knArt'] },
   ];
   const stage = new Stage(canvas, { dist: 11 });
