@@ -387,17 +387,17 @@ CITIES = [{'city': 'Goa',
   'flood': '#15803d',
   'flood2': '#116331',
   'hook': 'Custom branded water carton manufacturers serving Coimbatore for hospitality, offices '
-          'and private label brands. Serve or sell your own water in paper carton bottles with '
+          'and new water brands. Serve or sell your own water in paper carton bottles with '
           'sourcing, filling, artwork and delivery support.',
   'why': 'Coimbatore is included in our existing packaged drinking water production information. '
          'Each water type is filled at its own plant, and your quote names the site for your '
          'order. For a new brand, plan the first order around the outlets or channels that will '
          'actually receive it.',
   'uses': ['restaurants', 'corporate', 'hotels'],
-  'faq': [['Is packaged drinking water produced in Coimbatore?',
+  'faq': [['Is water filled locally in Coimbatore?',
            'Coimbatore is listed in our existing packaged drinking water production information. '
            'The team will confirm the plant and water option for your specific order.'],
-          ['Can I launch a private label water brand from Coimbatore?',
+          ['Can I launch my own water brand from Coimbatore?',
            'Yes. Share your intended market, sales channels, carton bottle size and estimated '
            'launch volume. We handle production, so you never set up a filling line of your own.'],
           ['Can Coimbatore hotels and offices order branded water?',
@@ -418,9 +418,9 @@ CITIES = [{'city': 'Goa',
            'when a nearby plant fills your order. Share your numbers and your quote shows the '
            'minimum per design with delivery included.']],
   'desc': 'Custom branded water carton manufacturers serving Coimbatore. Paper carton bottles for '
-          'hotels and private label brands. Request a quote.',
+          'hotels and new water brands. Request a quote.',
   'answer': 'For water in Coimbatore, first decide whether the order is for guest service or for a '
-            'brand you plan to sell. A hotel or office needs a usage forecast; a private label '
+            'brand you plan to sell. A hotel or office needs a usage forecast; a brand '
             'launch needs a market and sales-channel brief. Gable Top Pak coordinates the printed '
             'carton bottles, water filling and delivery for the agreed product and order.',
   'steps': [['Define service or retail',
@@ -658,7 +658,7 @@ CITIES = [{'city': 'Goa',
   'word': 'Gujarat',
   'flood': '#c026d3',
   'flood2': '#9b1fab',
-  'hook': 'Custom branded water carton manufacturers serving Gujarat for private label brands, '
+  'hook': 'Custom branded water carton manufacturers serving Gujarat for new water brands, '
           'corporate events and weddings. Plan paper carton bottles with your own design and a '
           'supply proposal for the delivery cities you need.',
   'why': 'For a water brand, split your first-order quantity by the outlets or sales channels that '
@@ -666,7 +666,7 @@ CITIES = [{'city': 'Goa',
          'quantities separately. Include the actual city in the enquiry so the proposal can cover '
          'the intended delivery plan across Gujarat.',
   'uses': ['hotels', 'weddings', 'corporate'],
-  'faq': [['Can I launch a private label water brand in Gujarat?',
+  'faq': [['Can I launch my own water brand in Gujarat?',
            'Yes. Share the water type, carton bottle size, intended sales channels and first-order '
            'volume. We handle production and delivery, so you never set up a filling plant.'],
           ['Which Gujarat wedding cities are included in your form?',
@@ -690,7 +690,7 @@ CITIES = [{'city': 'Goa',
            'minimum per design with delivery included.']],
   'desc': 'Custom branded water carton manufacturers serving Gujarat. Paper carton bottles for '
           'water brands and events. Request a quote.',
-  'answer': 'A Gujarat private label launch needs a product and sales-channel brief; a wedding or '
+  'answer': 'A Gujarat water brand launch needs a product and sales-channel brief; a wedding or '
             'conference needs quantities tied to a venue and date. Tell us which order you are '
             'planning. Gable Top Pak coordinates printed carton bottles, water sourcing, filling '
             'and delivery, with the water option and production requirements agreed before '
@@ -714,7 +714,7 @@ CITIES = [{'city': 'Goa',
   'flood': '#0369a1',
   'flood2': '#02537f',
   'hook': 'Custom branded water carton manufacturers serving Himachal Pradesh for hotels, cafes, '
-          'homestays and private label brands. Serve branded paper carton bottles with a delivery '
+          'homestays and new water brands. Serve branded paper carton bottles with a delivery '
           'plan based on your property’s location and receiving needs.',
   'why': 'A seasonal property needs an order forecast that reflects when guests will arrive and '
          'how much stock can be stored. Share the first required date and any receiving '
@@ -808,7 +808,7 @@ NEW_CITIES = [
            'coordinates your order.'},
  {'city': 'Kerala', 'state': 'Kerala', 'slug': 'kerala', 'own_brand': True, 'word': 'Kerala', 'flood': '#047857', 'flood2': '#035e44',
   'hook': 'White label water bottles in Kerala, made as printed paper carton bottles for resorts, houseboats, '
-          'restaurants and weddings. Custom branding on every carton, or a private label water brand of your own.',
+          'restaurants and weddings. Custom branding on every carton, or a water brand of your own.',
   'why': 'Kerala deliveries need more planning than a city address. A houseboat is supplied at a jetty, a hill '
          'resort may have limited road access, and a beach property may have little storage. Give the actual '
          'handover point, contact and storage space for each site, and keep regular room supply separate from '
@@ -834,7 +834,7 @@ NEW_CITIES = [
            'Each carton is 74% FSC-certified paperboard, 21% polyethylene and 5% aluminium, and BPA-free, with a '
            'resealable cap.']],
   'desc': 'White label water bottles in Kerala: custom branded paper carton water for resorts, houseboats, '
-          'restaurants and private label brands. Request a quote.',
+          'restaurants and new water brands. Request a quote.',
   'answer': 'For white label water in Kerala, start with how guests receive it: in a resort room, on a houseboat '
             'or at a restaurant table. Gable Top Pak prints your design on paper carton bottles with a resealable '
             'cap and fills them at our Coimbatore plant. Share the size, quantity and handover point, and we plan '
@@ -848,13 +848,13 @@ NEW_CITIES = [
   'plant': 'Packaged drinking water for Kerala is filled at our Coimbatore plant, the closest to the state, and '
            'natural mineral water at our Panchkula plant in Haryana.'},
  {'city': 'Bengaluru', 'state': 'Karnataka', 'slug': 'bengaluru', 'own_brand': True, 'word': 'Bengaluru', 'flood': '#4338ca', 'flood2': '#3730a3',
-  'hook': 'Private label bottled water in Bengaluru and Karnataka, in printed paper carton bottles. Launch your '
+  'hook': 'White label bottled water in Bengaluru and Karnataka, in printed paper carton bottles. Launch your '
           'own water brand, or put your company or cafe name on the water, filled at our Bangalore plant.',
   'why': 'An office order and a brand launch are planned differently. For offices, estimate monthly use and list '
-         'each campus address. For a private label launch across Karnataka, define the first sales channels and '
+         'each campus address. For a brand launch across Karnataka, define the first sales channels and '
          'the quantity each will take. They can share a carton size, but they are separate production plans.',
   'uses': ['corporate', 'cafes', 'hotels'],
-  'faq': [['Can I start a private label water brand in Karnataka?',
+  'faq': [['Can I start my own water brand in Karnataka?',
            'Yes. Share the water type, carton size, target market and first-order quantity. We source, fill and '
            'pack the water under your brand, so you launch without a plant of your own.'],
           ['Can Bengaluru offices order one design for several sites?',
@@ -872,9 +872,9 @@ NEW_CITIES = [
           ['What affects the price and production quantity?',
            'Five things set the price: water type, carton size, quantity, number of designs and delivery '
            'distance. Larger runs per design lower the cost per carton.']],
-  'desc': 'Private label bottled water manufacturer in Bengaluru and Karnataka: your brand on paper carton water, '
+  'desc': 'White label water bottles in Bengaluru and Karnataka: your brand on paper carton water, '
           'filled at our Bangalore plant. Request a quote.',
-  'answer': 'For private label or branded water in Bengaluru, decide first whether you are supplying your own '
+  'answer': 'For white label or branded water in Bengaluru, decide first whether you are supplying your own '
             'offices and venues or launching a water brand to sell. Gable Top Pak prints your design on paper '
             'carton bottles and fills them at our Bangalore plant. Share the size, quantity and delivery plan, and '
             'we plan production with you.',
@@ -968,7 +968,7 @@ def city_entry(c):
             desc = desc.replace(" Request a quote.", add + " Request a quote.")
     c = dict(c, hook=_kw(c["hook"], name), desc=desc, faq=[[q, _kw(a, name)] for q, a in c["faq"]])
     x = CITY_X[name]
-    uses = [USE_LINK[k.rstrip("s")] for k in c["uses"]]  # a wrong key must fail the build, not empty the page
+    uses = [USE_LINK[k.rstrip("s")] for k in sorted(c["uses"], key=lambda k: k != "hotels")]  # hotels first: 'branded water bottles for hotels in <city>'  # a wrong key must fail the build, not empty the page
     use_links = [(f"{u['nav']} in {name}", u["slug"]) for u in uses]
     extra = (
         f"""
@@ -989,7 +989,7 @@ def city_entry(c):
     )
     return {
         "slug": f"/white-label-water-bottles-{c['slug']}/", "city_name": name, "state": c["state"],
-        "title": c.get("title", f"White Label Water Bottles in {name}" + (" — Custom Branded Water" if len(name) < 12 else "")),
+        "title": c.get("title", f"White Label Water Bottles in {name} | Gable Top Pak"),
         "desc": c["desc"],
         "name": f"{name} water", "crumb": f"White label water bottles in {name}", "word": c["word"],
         "flood": c["flood"], "flood2": c["flood2"], "ink": "#ffffff", "cartons": "hotel,wedding,corporate", "image": IMG + "hotel-water-carton-v2.webp",

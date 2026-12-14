@@ -175,7 +175,7 @@ WL = {'/white-label-carton-water-for-weddings/': {'eyebrow': 'White label · Wed
                    'lede': 'Hotels refill the same water in every room, every day. Make it part of '
                            'the stay: printed with your crest, your services and your '
                            'sustainability story, in a carton guests are happy to take with them.',
-                   'uses_title': 'Branded water across your property',
+                   'uses_title': 'Paper carton water for rooms, restaurants and banquets',
                    'prints_title': 'Turn the carton into part of the guest service',
                    'sizes_title': 'Hotel carton bottle sizes by serving occasion',
                    'steps_title': 'Plan your hotel’s branded water supply',
@@ -438,7 +438,7 @@ WL = {'/white-label-carton-water-for-weddings/': {'eyebrow': 'White label · Wed
                                'pantry shelf. Make it say something: your brand, your campaign, '
                                'your commitment to less plastic.',
                        'uses_title': 'From meeting rooms to company launches',
-                       'prints_title': 'Keep the carton within your brand guidelines',
+                       'prints_title': 'Company logo water bottles, within your brand guidelines',
                        'sizes_title': 'Corporate carton bottle sizes for individual service',
                        'steps_title': 'From procurement brief to branded water',
                        'hub_copy': 'Our <a href="/white-label-carton-water/">white label water '
