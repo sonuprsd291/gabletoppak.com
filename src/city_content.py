@@ -68,7 +68,7 @@ CITY_X = {
     },
     'Gujarat': {
         'market_title': "Gujarat's business cities and new water brands",
-        'market': "Gujarat pairs a strong entrepreneurial culture with large business cities: Ahmedabad, Surat, Vadodara and Rajkot, plus GIFT City in Gandhinagar. That makes it a natural market for private label water, where a trader or distributor launches a water brand under their own name, as well as for weddings and corporate events across several cities. A paperboard carton gives a new brand a pack that stands out on a shelf full of plastic bottles. Gujarat orders often involve more than one delivery city, so list each address and quantity. Water is filled at our Hyderabad plant for packaged drinking water or our Panchkula plant for natural mineral water.",
+        'market': "Gujarat pairs a strong entrepreneurial culture with large business cities: Ahmedabad, Surat, Vadodara and Rajkot, plus GIFT City in Gandhinagar. That makes it a natural market for new water brands, where a trader or distributor launches a water brand under their own name, as well as for weddings and corporate events across several cities. A paperboard carton gives a new brand a pack that stands out on a shelf full of plastic bottles. Gujarat orders often involve more than one delivery city, so list each address and quantity. Water is filled at our Hyderabad plant for packaged drinking water or our Panchkula plant for natural mineral water.",
         'steps_title': "Launching or ordering water in Gujarat",
         'why_title': "Planning multi-city supply across Gujarat",
         'sizes_title': "Carton sizes for Gujarat brands and events",
@@ -102,7 +102,7 @@ CITY_X = {
         'market_title': "Bengaluru's tech campuses, cafes and new brands",
         'market': "Bengaluru is India's technology capital, with campuses along Outer Ring Road, Whitefield and Electronic City, a cafe and microbrewery scene in Indiranagar and Koramangala, and more start-ups than any other Indian city. Each of those buyers wants water that carries a name: a company logo in every meeting room, a cafe's colours on the counter, or a new water brand of its own for retail across Karnataka. A printed paperboard carton stands out in a market full of plastic bottles and fits the sustainability goals many Bengaluru companies publish. Because our packaged drinking water plant is in Bangalore, orders for the city are filled locally.",
         'steps_title': "Ordering or launching branded water in Bengaluru",
-        'why_title': "Office supply and a private label launch are different briefs",
+        'why_title': "Office supply and launching your own water brand are different briefs",
         'sizes_title': "Carton sizes for Bengaluru offices, cafes and retail",
         'sizes_line': "330 ml for meeting rooms and conferences, 500 ml for desks and retail shelves, 750 ml for cafe tables.",
     },
