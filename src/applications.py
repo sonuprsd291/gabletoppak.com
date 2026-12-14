@@ -1,9 +1,9 @@
 """Data and template for the four application pages. Facts come from the existing gabletoppak.com pages."""
 
 APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
-  'title': 'Gable Top Carton Water & Paper Carton Bottles | Gable Top Pak',
-  'desc': 'Gable top carton water in branded paper carton bottles. Explore water types, 250 to 750 '
-          'ml sizes, filling and delivery with Gable Top Pak. Get a quote.',
+  'title': 'Paper Water Bottle & Carton Water for Brands | Gable Top Pak',
+  'desc': 'Paper water bottles filled with mineral, drinking or alkaline water under your brand. '
+          '250 to 750 ml cartons, filled in India. See what drives the price.',
   'name': 'Water',
   'crumb': 'Water in Gable Top Pak',
   'flood': '#0e9fd8',
@@ -11,13 +11,13 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'ink': '#ffffff',
   'cartons': 'hotel,wedding,corporate',
   'kicker': 'Application 01 / Water',
-  'h1': 'Gable top carton water for your brand',
+  'h1': 'Paper water bottles for your water brand',
   'word': 'Water',
-  'lede': 'Gable top carton water in resealable paper carton bottles for hotels, restaurants, '
-          'events and retail brands. Choose the water type and size, then put your identity across '
+  'lede': 'Paper water bottles: gable top carton water in resealable paper carton bottles for '
+          'hotels, restaurants, events and retail brands. Choose the water type and size, then put your identity across '
           'four printable panels.',
-  'answer_q': 'What is gable top carton water in a paper carton bottle?',
-  'answer': 'Gable top carton water is drinking water packed in a paperboard bottle with a folded, '
+  'answer_q': 'What is a paper water bottle?',
+  'answer': 'A paper water bottle is gable top carton water: drinking water packed in a paperboard bottle with a folded, '
             'roof-shaped top and a resealable cap. Our carton bottles contain 74% FSC-certified '
             'paperboard, 21% polyethylene and 5% aluminium. The inner and barrier layers hold the '
             'water and help protect it from light and moisture. Explore the range below, then use '
@@ -92,6 +92,15 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'and are BPA-free. They are designed for recycling where carton collection and '
            'processing are available. They should not be described as entirely plastic-free or '
            'biodegradable.'],
+          ['What affects the price of a paper water bottle?',
+           'Five things set the price: water type, carton size, quantity, number of artworks and '
+           'delivery location. Larger runs per design lower the cost per carton. Share your numbers '
+           'and your <a href="/get-a-quote/">quote</a> gives the price for your order.'],
+          ['Can I launch my own paper water bottle brand?',
+           'Yes. We print your design on the carton and fill it with the water you choose, so you '
+           'need no plant of your own. See <a href="/white-label-carton-water/">white label water '
+           'bottles</a> to serve it, or <a href="/contract-manufacturing/">contract manufacturing</a> '
+           'to sell it.'],
           ['Where will my water be filled?',
            'The production site depends on your water type, available capacity and delivery '
            'market. Your quote names the filling site for your order.'],
@@ -107,9 +116,9 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
                   'drinking and alkaline water, printed under your own brand. Water sizes shown '
                   'are 250 ml, 330 ml, 500 ml, 600 ml and 750 ml.'},
  {'slug': '/edible-oil-in-gabletop-pak/',
-  'title': 'Edible Oil Carton Packaging, 250 ml to 1 Litre | Gable Top Pak',
-  'desc': 'Edible oil carton packaging in resealable paperboard packs up to 1 litre. Bring your '
-          'oil, pour and artwork; we match the carton to all three.',
+  'title': 'Edible Oil Packaging in Paper Cartons | Gable Top Pak',
+  'desc': 'Edible oil packaging in resealable paperboard cartons, 250 ml to 1 litre, for mustard, '
+          'sesame, sunflower and coconut oil. Get a quote.',
   'name': 'Edible oil',
   'crumb': 'Edible oil in Gable Top Pak',
   'flood': '#f2c11d',
@@ -117,9 +126,9 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'ink': '#141109',
   'cartons': 'mustard,sesame,lemon',
   'kicker': 'Application 03 / Edible oil',
-  'h1': 'Edible oil carton packaging',
+  'h1': 'Edible oil packaging in cartons',
   'word': 'Oil',
-  'lede': 'Edible oil carton packaging for mustard, sesame, sunflower, coconut and other cooking '
+  'lede': 'Edible oil packaging in cartons for mustard, sesame, sunflower, coconut and other cooking '
           'oils. Put your brand on an opaque paperboard carton bottle with a resealable spout for '
           'repeated pouring.',
   'answer_q': 'What should edible oil carton packaging protect?',

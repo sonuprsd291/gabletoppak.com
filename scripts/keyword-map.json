@@ -1,5 +1,5 @@
 {
-  "_note": "One primary keyword per page (no two pages share one). Source: Master Growth Plan 2026 keyword map + Search Console. Used by scripts/seo_audit.py.",
+  "_note": "One primary keyword per page (no two pages share one). Source: Master Growth Plan 2026 keyword map + Search Console. Used by scripts/seo_audit.py. Updated 14 Dec 2026 from the approved Page Keyword Plan.",
   "/": {
     "primary": "gable top packaging",
     "secondary": [
@@ -19,15 +19,16 @@
       "WebSite"
     ],
     "min_words": 500,
-    "h1kw": "gable top cartons",
+    "h1kw": "gable top packaging",
     "max_title": 67
   },
   "/white-label-carton-water/": {
-    "primary": "white label water bottle manufacturer",
+    "primary": "white label water bottle",
     "secondary": [
-      "private label water bottles",
-      "custom branded water bottles",
-      "white label drinking water"
+      "white label water bottle manufacturer",
+      "custom water bottle manufacturer",
+      "customized packaged drinking water",
+      "private label water bottles"
     ],
     "links_to": [
       "/white-label-carton-water-for-weddings/",
@@ -45,13 +46,13 @@
     "max_title": 65
   },
   "/water-in-gabletop-pak/": {
-    "primary": "gable top carton water",
+    "primary": "paper water bottle",
     "secondary": [
-      "paper water bottle",
+      "paper water bottle price",
+      "paper water bottle brands",
+      "gable top carton water",
       "carton water",
-      "eco friendly water packaging",
-      "paper carton bottles",
-      "water carton packaging"
+      "bottled water carton"
     ],
     "anchor": {
       "/white-label-carton-water/": [
@@ -71,11 +72,11 @@
     ]
   },
   "/edible-oil-in-gabletop-pak/": {
-    "primary": "edible oil carton packaging",
+    "primary": "edible oil packaging",
     "secondary": [
+      "cooking oil packaging",
       "oil packaging carton",
-      "cooking oil carton",
-      "edible oil carton bottles"
+      "edible oil packaging companies"
     ],
     "anchor": {
       "/white-label-carton-water/": [
@@ -117,14 +118,12 @@
     ]
   },
   "/other-possibilities/": {
-    "primary": "dry food carton packaging",
+    "primary": "dry food packaging",
     "secondary": [
+      "tea packaging box",
       "masala packaging",
       "rice packaging",
-      "dal packaging",
-      "spice carton packaging",
-      "rice and dal packaging",
-      "tea packaging"
+      "dry food carton packaging"
     ],
     "links_to": [
       "/white-label-carton-water/",
@@ -139,8 +138,9 @@
   "/free-water-campaign/": {
     "primary": "free water advertising",
     "secondary": [
+      "water advertising",
       "advertising on water bottles",
-      "water bottle advertising"
+      "promotional water bottles"
     ],
     "anchor": {
       "/white-label-carton-water/": [
@@ -157,10 +157,9 @@
   "/sustainability/": {
     "primary": "sustainable water packaging",
     "secondary": [
-      "paper carton bottles",
-      "FSC-certified paperboard",
-      "carton recycling",
-      "tree planting programme"
+      "environmentally friendly bottled water",
+      "sustainable bottled water",
+      "eco friendly water packaging"
     ],
     "links_to": [
       "/white-label-carton-water/",
@@ -216,9 +215,10 @@
     "min_words": 120
   },
   "/get-a-quote/": {
-    "primary": "gable top carton quote",
+    "primary": "gable top carton water quote",
     "secondary": [
-      "carton bottle pricing"
+      "white label water quote",
+      "water bottle carton price"
     ],
     "links_to": [
       "/white-label-carton-water/",
@@ -588,13 +588,11 @@
     "max_title": 66
   },
   "/contract-manufacturing/": {
-    "primary": "water contract manufacturing",
+    "primary": "packaged drinking water manufacturer",
     "secondary": [
-      "contract manufacturing water",
+      "water contract manufacturing",
       "water co-packing",
-      "private label water manufacturer",
-      "water contract manufacturing in carton bottles",
-      "custom branded water cartons"
+      "mineral water manufacturers"
     ],
     "links_to": [
       "/get-a-quote/",
