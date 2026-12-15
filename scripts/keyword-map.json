@@ -681,6 +681,7 @@
       "FAQPage",
       "BreadcrumbList"
     ],
-    "min_words": 450
+    "min_words": 450,
+    "max_title": 64
   }
 }
