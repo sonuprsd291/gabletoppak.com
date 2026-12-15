@@ -38,11 +38,6 @@ ORG = {
     "sameAs": ["https://www.instagram.com/gabletoppak/", "https://www.linkedin.com/company/gabletop-pak/"],
     "knowsAbout": ["Gable top cartons", "Paperboard packaging", "White-label water", "Private-label water", "Co-packing", "Sustainable packaging", "Non-aseptic dairy cartons"],
 }
-# The owner's customer rating, carried over from the live site's Product markup (it earns the review snippets:
-# 448 of 1,499 clicks in the 3 months to 31 Oct 2026). Update here if the numbers change; the footer and the
-# home hero show the same figures, and Google expects the markup to match what is visible on the page.
-RATING = {"@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "reviewCount": "9074"}
-RATED_WITHOUT_PRODUCT = {"/other-possibilities/", "/white-label-carton-water/", "/free-water-campaign/", "/sustainability/", "/contact/"}
 WEBSITE = {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "Gable Top Pak", "publisher": {"@id": BASE + "/#org"}, "inLanguage": "en"}
 
 
@@ -91,11 +86,7 @@ def schema_for(page, url):
         graph.append({"@type": "Product", "@id": url + "#product", "name": p["name"], "description": p["desc"], "category": p.get("category", "Paperboard packaging"),
                       "brand": {"@type": "Brand", "name": "Gable Top Pak"}, "manufacturer": {"@id": BASE + "/#org"},
                       "material": "Paperboard, polyethylene, aluminium foil", "image": BASE + p["image"],
-                      "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in p.get("props", [])],
-                      "aggregateRating": RATING})
-    elif page["slug"] in RATED_WITHOUT_PRODUCT or page["slug"].startswith("/white-label-water-bottles-"):  # all 13 location pages
-        graph.append({"@type": "Product", "@id": url + "#product", "name": "Gable Top Pak", "brand": {"@type": "Brand", "name": "Gable Top Pak"},
-                      "manufacturer": {"@id": BASE + "/#org"}, "aggregateRating": RATING})
+                      "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in p.get("props", [])]})
     if page.get("service"):
         s = page["service"]
         graph.append({"@type": "Service", "@id": url + "#service", "name": s["name"], "serviceType": s["type"], "description": s["desc"], "provider": {"@id": BASE + "/#org"},
