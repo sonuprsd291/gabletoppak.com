@@ -71,6 +71,84 @@
       "/contract-manufacturing/"
     ]
   },
+  "/packaged-water-in-carton/": {
+    "primary": "packaged drinking water supplier",
+    "secondary": [
+      "packaged drinking water in carton",
+      "packaged drinking water price per carton",
+      "packaged drinking water bulk order",
+      "packaged drinking water for office",
+      "eco friendly packaged drinking water"
+    ],
+    "anchor": {
+      "/white-label-carton-water/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Product",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 500,
+    "links_to": [
+      "/get-a-quote/",
+      "/water-in-gabletop-pak/"
+    ]
+  },
+  "/natural-mineral-water-in-carton/": {
+    "primary": "mineral water companies",
+    "secondary": [
+      "natural mineral water in carton",
+      "mineral water carton",
+      "mineral water carton price",
+      "mineral water 250ml carton",
+      "mineral water for hotels"
+    ],
+    "anchor": {
+      "/white-label-carton-water/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Product",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 500,
+    "links_to": [
+      "/get-a-quote/",
+      "/water-in-gabletop-pak/"
+    ]
+  },
+  "/alkaline-water-in-carton/": {
+    "primary": "alkaline water manufacturer",
+    "secondary": [
+      "alkaline water bottle price",
+      "naturally alkaline water",
+      "private label alkaline water",
+      "alkaline water carton",
+      "alkaline water bottle manufacturer"
+    ],
+    "anchor": {
+      "/white-label-carton-water/": [
+        "white label",
+        "private label"
+      ]
+    },
+    "schema": [
+      "Product",
+      "FAQPage",
+      "BreadcrumbList"
+    ],
+    "min_words": 500,
+    "links_to": [
+      "/get-a-quote/",
+      "/water-in-gabletop-pak/"
+    ]
+  },
   "/edible-oil-in-gabletop-pak/": {
     "primary": "edible oil packaging",
     "secondary": [
