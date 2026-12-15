@@ -233,9 +233,9 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'secondary_url': '#faq-title',
   'secondary_label': 'Oil packaging questions'},
  {'slug': '/liquid-soap-packaging-solutions/',
-  'title': 'Liquid Soap Packaging in Paper Cartons | Gable Top Pak',
-  'desc': 'Liquid soap packaging in printed paperboard carton bottles. Bring your formulation; we '
-          'match the closure, size and co-packing to it.',
+  'title': 'Liquid Soap Packaging & Filling in Cartons | Gable Top Pak',
+  'desc': 'Liquid soap packaging in gable top cartons: you supply the hand wash, dishwash or '
+          'detergent, and we print, fill and seal it under your brand. Get a quote.',
   'name': 'Liquid soap',
   'crumb': 'Liquid soap in Gable Top Pak',
   'flood': '#e8359b',
@@ -245,9 +245,9 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'kicker': 'Application 04 / Liquid soap',
   'h1': 'Liquid soap packaging in cartons',
   'word': 'Soap',
-  'lede': 'Liquid soap packaging in printed paperboard carton bottles for hand wash, shampoo, '
-          'detergent and other care products. Match the barrier, closure and filling requirements '
-          'to the formulation you want to pack.',
+  'lede': 'Liquid soap packaging and filling for hand wash, dishwash and liquid detergent brands. '
+          'You supply the soap in bulk; we print your gable top cartons, then fill, seal and pack '
+          'them on our own lines. Orders start at 1,00,000 cartons.',
   'answer_q': 'How do you choose liquid soap packaging in a carton bottle?',
   'answer': 'Liquid soap packaging must suit the formulation, filling process and way the product '
             'will be poured and stored. A gable top carton bottle offers paperboard print panels '
@@ -271,14 +271,14 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
              '#b9ad97')],
   'steps_title': 'Build a formulation-specific packaging brief',
   'steps': [['Share the formulation requirements',
-             'Send product details, fill volume, filling method and storage conditions, and we '
-             'confirm compatibility.'],
+             'Send product details, fill volume and storage conditions, and we confirm '
+             'compatibility with the carton and our filling line.'],
             ['Check barrier and closure fit',
              'Choose the carton construction, pour and resealable closure. We confirm suitability '
              'for your liquid before final artwork approval.'],
-            ['Agree print and co-packing scope',
-             'Send the brand design and confirmed product directions. Clarify packaging-only or '
-             'co-packing requirements, quantity and delivery location.']],
+            ['Approve the pack and order',
+             'Check the artwork and product directions, then confirm the production quantity, '
+             'delivery of your bulk soap to our plant and dispatch plan.']],
   'sizes': [250, 500, 1000],
   'extra': '',
   'stat': ('9.3 Mt',
@@ -287,10 +287,17 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'Cottom et al., Nature, 2024',
            'https://www.nature.com/articles/s41586-024-07758-6'),
   'closing': 'Your care product. <em>A carton bottle built around it.</em>',
-  'faq': [['Which products can go in liquid soap carton packaging?',
-           'Our range includes hand wash, body wash, shampoo, conditioner, liquid detergent, '
-           'dishwashing liquids and fabric conditioners. Each formulation is checked for barrier, '
-           'closure and filling compatibility.'],
+  'faq': [['Do you fill the soap, or only supply cartons?',
+           'We fill it. You supply your liquid soap in bulk; we print your cartons, then fill, seal '
+           'and pack them on our own gable top lines. We do not make the soap, and we do not sell '
+           'empty cartons.'],
+          ['What is the minimum order for liquid soap cartons?',
+           'Liquid soap orders start at 1,00,000 cartons. The exact minimum per design depends on '
+           'the size and number of artworks; your quote confirms it.'],
+          ['Which products can go in liquid soap carton packaging?',
+           'Hand wash, body wash, dishwashing liquid and liquid detergent are the usual fits. Each '
+           'formulation is checked for barrier, closure and compatibility with our filling line '
+           'before you approve the pack.'],
           ['Can every household cleaner use the same carton?',
            'No single construction should be assumed suitable for every formulation. Share the '
            'product, filling and storage requirements, and we specify the right barrier and '
@@ -306,9 +313,9 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'Follow the product’s disposal directions and the local collection service’s '
            'instructions; do not assume every formula or residue should be rinsed into a drain.'],
           ['What information is needed for a liquid soap packaging quote?',
-           'Share the product and formulation requirements, fill volume, filling method, expected '
-           'quantity, artwork status and delivery location. State whether you need packaging only '
-           'or co-packing as well.']],
+           'Share the product and formulation details, fill volume, expected quantity, artwork '
+           'status and delivery location. Include a sample or safety data sheet for the soap so '
+           'we can confirm compatibility.']],
   'product_desc': 'Printed paperboard gable top carton bottle packaging for selected personal-care '
                   'and household liquids. Available in 250 ml, 500 ml and 1 litre, with '
                   'barrier and closure matched to the formulation.',
