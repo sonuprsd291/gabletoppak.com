@@ -1158,3 +1158,8 @@ h4, .wpc h4 { font-size: var(--fs-h4); }
   .has-3d .hero__fallback { top: calc(98px + min(8vw, 15vh) * 1.05); height: calc(100vh - 98px - min(8vw, 15vh) * 1.05 - 260px); }
 }
 @media (max-width: 899px) { .has-3d .hero__h1 { font-size: min(13.6vw, 18vh); } }
+
+/* Water-type pages: linked range cards, and client-to-confirm placeholders (must never reach live) */
+.rcard h3 a { color: inherit; text-decoration: none; }
+.rcard h3 a:hover, .rcard h3 a:focus-visible { text-decoration: underline; text-underline-offset: .12em; }
+mark.todo { background: #ffe14d; color: #111; padding: 0 .3em; font-family: var(--mono); font-size: .85em; }

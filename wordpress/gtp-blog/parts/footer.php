@@ -10,6 +10,9 @@
     <div>
       <h2 class="foot__h">Applications</h2>
       <a href="/water-in-gabletop-pak/">Water in Gable Top Pak</a>
+      <a href="/packaged-water-in-carton/">Packaged drinking water</a>
+      <a href="/natural-mineral-water-in-carton/">Natural mineral water</a>
+      <a href="/alkaline-water-in-carton/">Alkaline water</a>
       <a href="/edible-oil-in-gabletop-pak/">Edible oil in Gable Top Pak</a>
       <a href="/liquid-soap-packaging-solutions/">Liquid soap in Gable Top Pak</a>
       <a href="/other-possibilities/">Dry food products</a>
