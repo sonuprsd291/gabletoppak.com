@@ -238,11 +238,12 @@ def main():
         sync_stage.main()
     for page, _ in pages:
         print(f"  {page['slug']:<42} title {len(page['title']):>3}  desc {len(page['desc']):>3}")
-    todo = [(p["slug"], n) for p, b in pages for n in [len(re.findall(r"\[TO CONFIRM:", b + json.dumps(p.get("faq", ""))))] if n]
-    if todo:
-        print("\nWARNING: client placeholders still on these pages. Do not deploy them live until filled:")
-        for slug, n in todo:
-            print(f"  {slug:<42} {n} x [TO CONFIRM]")
+    from water_types import PENDING, SHOW_TODO
+    if PENDING:
+        print(f"\nNOTE: {len(PENDING)} client details still missing on the water-type pages "
+              f"({'shown as [TO CONFIRM] marks' if SHOW_TODO else 'hidden behind neutral text'}; src/water_types.py):")
+        for w in PENDING:
+            print("  -", w)
 
 
 if __name__ == "__main__":

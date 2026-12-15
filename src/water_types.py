@@ -11,8 +11,15 @@ CARTON = "74% FSC-certified paperboard, 21% polyethylene, 5% aluminium. BPA-free
 LEAD = "Typically 3 to 5 weeks from artwork approval"
 
 
-def TODO(what):
-    return f'<mark class="todo">[TO CONFIRM: {what}]</mark>'
+# False = live-safe: each placeholder shows its neutral public text instead of a yellow mark.
+# True = review mode: shows [TO CONFIRM: ...] marks (owner's preview). build.py lists PENDING either way.
+SHOW_TODO = False
+PENDING = []
+
+
+def TODO(what, public="Shared with your quote"):
+    PENDING.append(what)
+    return f'<mark class="todo">[TO CONFIRM: {what}]</mark>' if SHOW_TODO else public
 
 
 def facts(title_id, heading, rows, note=""):
@@ -198,8 +205,8 @@ MINERAL = {
              'Yes. It is natural mineral water made to IS 13428, filled at our Panchkula plant. The carton changes '
              'the pack, not the water.'],
             ['Where does your natural mineral water come from?',
-             'From the foothills of the Himalayas, filled in Panchkula, Haryana. Source: '
-             + TODO('source name and location') + '.'],
+             'From the foothills of the Himalayas, filled in Panchkula, Haryana.'
+             + TODO('source name and location', '').join([' Source: ', '.'] if SHOW_TODO else ['', ''])],
             ['What is the mineral water carton price?',
              'The price depends on carton size, quantity, number of artworks and delivery location. Larger runs per '
              'design lower the cost per carton. Send your numbers and your <a href="/get-a-quote/">quote</a> gives '
@@ -274,7 +281,7 @@ ALKALINE = {
         ('Water', 'Alkaline water (minerals added) or naturally alkaline water (alkaline at the source)'),
         ('pH', TODO('pH range for each water, from the lab report')),
         ('Naturally alkaline source', TODO('source name and location, plus lab pH report')),
-        ('Filled in', TODO('plant that fills alkaline water') + ' Until then: ask us for the plant nearest your market'),
+        ('Filled in', TODO('plant that fills alkaline water', 'Ask us for the plant nearest your market')),
         ('FSSAI licence', TODO('FSSAI licence number for the alkaline plant')),
         ('Carton sizes', '250, 330, 500 and 750 ml'),
         ('Carton', CARTON),
