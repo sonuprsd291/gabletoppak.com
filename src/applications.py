@@ -1,4 +1,4 @@
-"""Data and template for the four application pages. Facts come from the existing gabletoppak.com pages."""
+"""Data and template for the application pages and the three water-type pages (src/water_types.py). Facts come from the existing gabletoppak.com pages."""
 
 APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'title': 'Paper Water Bottle & Carton Water for Brands | Gable Top Pak',
@@ -30,25 +30,25 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
              'and filling site of each water before you choose one for your brand.',
              '/assets/img/cartons/nice-water-natural-mineral-water-carton.webp',
              'Nice Water natural mineral water carton',
-             '#4f97c4'),
+             '#4f97c4', '/natural-mineral-water-in-carton/'),
             ('Packaged drinking water',
              'Water purified through filtration and mineralisation stages. We confirm the product '
              'specification and production plan for your market.',
              '/assets/img/cartons/aqua-veda-packaged-drinking-water-carton.webp',
              'Aqua Veda packaged drinking water carton',
-             '#0e9fd8'),
+             '#0e9fd8', '/packaged-water-in-carton/'),
             ('Alkaline water',
              'Purified water with minerals added to lift the pH above neutral, for gyms, spas, '
              'resorts and premium retail.',
              '/assets/img/cartons/spa-water-carton.webp',
              'Alkaline water in a printed gable top carton',
-             '#5a8f86'),
+             '#5a8f86', '/alkaline-water-in-carton/'),
             ('Naturally alkaline water',
              'Alkaline at the source, from the minerals it gathers underground. Nothing added, '
              'nothing adjusted.',
              '/assets/img/cartons/klyn-naturally-alkaline-water-carton.webp',
              'Klyn naturally alkaline water carton',
-             '#2c2433')],
+             '#2c2433', '/alkaline-water-in-carton/')],
   'steps_title': 'Plan your branded carton bottle water',
   'steps': [['Define the use',
              'Tell us whether the cartons are for hotel rooms, restaurant tables, events or '
@@ -73,7 +73,9 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'panels carry the print, while the inner and barrier layers hold and protect the water. '
            'It is not made entirely from paper.'],
           ['Which water types can I choose?',
-           'Our range includes natural mineral water, packaged drinking water, alkaline water and naturally alkaline water. '
+           'Our range includes <a href="/natural-mineral-water-in-carton/">natural mineral water</a>, '
+           '<a href="/packaged-water-in-carton/">packaged drinking water</a>, and '
+           '<a href="/alkaline-water-in-carton/">alkaline and naturally alkaline water</a>. '
            'Your quote confirms the water specification and filling site for your size and order.'],
           ['Which sizes are shown on this page?',
            'Packaged drinking water comes in 250, 330, 500 and 750 ml, and natural mineral water in 250, 330, 500 and 600 ml. Pick '
@@ -329,10 +331,11 @@ SIZE_DIM = {250: (500, 787), 300: (510, 933), 330: (510, 933), 500: (640, 1357),
 
 
 def render_application(a):
-    range_html = "".join(
-        f'<article class="rcard" style="--c:{c}"><div class="rcard__img"><img src="{img}" alt="{alt}" loading="lazy" width="{wh(img)[0]}" height="{wh(img)[1]}"></div>'
-        f"<h3>{t}</h3><p>{d}</p></article>"
-        for t, d, img, alt, c in a["range"])
+    def rcard(t, d, img, alt, c, url=""):
+        h3 = f'<a href="{url}">{t}</a>' if url else t
+        return (f'<article class="rcard" style="--c:{c}"><div class="rcard__img"><img src="{img}" alt="{alt}" loading="lazy" width="{wh(img)[0]}" height="{wh(img)[1]}"></div>'
+                f"<h3>{h3}</h3><p>{d}</p></article>")
+    range_html = "".join(rcard(*r) for r in a["range"])
     steps_html = "".join(
         f'<li><span class="mono">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>'
         for i, (t, d) in enumerate(a["steps"]))
@@ -386,7 +389,7 @@ def render_application(a):
     <header><p class="eyebrow">Sizes</p><h2 id="sizes-title" data-split>{a.get('sizes_title', 'Available carton sizes')}</h2>{f'<p class="lede">{a["sizes_line"]}</p>' if a.get("sizes_line") else ""}</header>
     <div class="sizes__row" data-sizes>{sizes_html}</div>
   </section>
-  {a.get('extra_html') or EXTRAS[a['extra']]}{stat_html}
+  {a.get('pre_extra', '')}{a.get('extra_html') or EXTRAS[a['extra']]}{stat_html}
 
   <section class="closing" style="--c:{a['flood2'] if a['ink'] == '#ffffff' else a['flood']};--t:{a['ink']}">
     <h2 data-split>{a['closing']}</h2>
@@ -401,10 +404,14 @@ def render_application(a):
 """
     page = {
         "slug": a["slug"], "title": a["title"], "desc": a["desc"], "bodyClass": "page-app" + (" body-light" if a["ink"] != "#ffffff" else ""), "theme": a["flood"], "image": a["image"],
-        "crumbs": [{"name": a["crumb"], "url": a["slug"]}], "faq": [list(x) for x in a["faq"]],
+        "crumbs": ([a["parent"]] if a.get("parent") else []) + [{"name": a["crumb"], "url": a["slug"]}], "faq": [list(x) for x in a["faq"]],
         "product": {
             "name": f"{a['name']} gable top carton", "desc": a.get("product_desc", a["answer"]), "image": a["image"], "category": "Paperboard liquid packaging",
             "props": [["Sizes", ", ".join(f"{s} ml" for s in a["sizes"])], ["Paperboard", "74% FSC-certified"], ["BPA", "BPA-free"]],
         },
     }
     return page, main
+
+
+from water_types import WATER_TYPES  # noqa: E402  packaged, natural mineral, alkaline: children of the water page
+APPLICATIONS[1:1] = WATER_TYPES

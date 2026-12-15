@@ -7,16 +7,20 @@
   "nav",
   "split"
  ],
- "white-label-carton-water-for-cafes/index.html": [
+ "alkaline-water-in-carton/index.html": [
   "footword",
+  "kind",
   "magnetic",
   "mbar",
   "mbar-quote",
   "nav",
+  "pin",
   "reveal",
   "reveal-group",
+  "sizes",
   "split",
-  "stage"
+  "stage",
+  "wmap"
  ],
  "contact/index.html": [
   "back",
@@ -24,11 +28,17 @@
   "done-fallback",
   "done-msg",
   "footword",
+  "kind",
   "lead",
+  "leadpick",
   "magnetic",
   "mailto",
   "mbar",
   "mbar-quote",
+  "moq",
+  "moq-block",
+  "moq-text",
+  "moq-type",
   "nav",
   "next",
   "reveal-group",
@@ -40,6 +50,7 @@
  ],
  "contract-manufacturing/index.html": [
   "footword",
+  "kind",
   "magnetic",
   "mbar",
   "mbar-quote",
@@ -50,17 +61,6 @@
   "split",
   "wmap"
  ],
- "white-label-carton-water-for-corporate/index.html": [
-  "footword",
-  "magnetic",
-  "mbar",
-  "mbar-quote",
-  "nav",
-  "reveal",
-  "reveal-group",
-  "split",
-  "stage"
- ],
  "edible-oil-in-gabletop-pak/index.html": [
   "footword",
   "magnetic",
@@ -70,17 +70,6 @@
   "reveal",
   "reveal-group",
   "sizes",
-  "split",
-  "stage"
- ],
- "white-label-carton-water-for-events/index.html": [
-  "footword",
-  "magnetic",
-  "mbar",
-  "mbar-quote",
-  "nav",
-  "reveal",
-  "reveal-group",
   "split",
   "stage"
  ],
@@ -112,8 +101,14 @@
   "done",
   "done-fallback",
   "done-msg",
+  "kind",
   "lead",
+  "leadpick",
   "mailto",
+  "moq",
+  "moq-block",
+  "moq-text",
+  "moq-type",
   "nav",
   "next",
   "reveal-group",
@@ -123,17 +118,7 @@
   "submit",
   "whatsapp"
  ],
- "white-label-carton-water-for-hotels/index.html": [
-  "footword",
-  "magnetic",
-  "mbar",
-  "mbar-quote",
-  "nav",
-  "reveal",
-  "reveal-group",
-  "split",
-  "stage"
- ],
+ "google9953a0b6d3a2c2e9.html": [],
  "index.html": [
   "anat-callouts",
   "anat-tag",
@@ -148,13 +133,19 @@
   "flood",
   "footword",
   "hero-line",
+  "kind",
   "layer",
   "lead",
+  "leadpick",
   "magnetic",
   "mailto",
   "marquee",
   "mbar",
   "mbar-quote",
+  "moq",
+  "moq-block",
+  "moq-text",
+  "moq-type",
   "nav",
   "next",
   "pin",
@@ -186,6 +177,21 @@
   "split",
   "stage"
  ],
+ "natural-mineral-water-in-carton/index.html": [
+  "footword",
+  "kind",
+  "magnetic",
+  "mbar",
+  "mbar-quote",
+  "nav",
+  "pin",
+  "reveal",
+  "reveal-group",
+  "sizes",
+  "split",
+  "stage",
+  "wmap"
+ ],
  "other-possibilities/index.html": [
   "footword",
   "magnetic",
@@ -195,6 +201,21 @@
   "reveal-group",
   "split"
  ],
+ "packaged-water-in-carton/index.html": [
+  "footword",
+  "kind",
+  "magnetic",
+  "mbar",
+  "mbar-quote",
+  "nav",
+  "pin",
+  "reveal",
+  "reveal-group",
+  "sizes",
+  "split",
+  "stage",
+  "wmap"
+ ],
  "privacy-policy/index.html": [
   "footword",
   "magnetic",
@@ -202,17 +223,6 @@
   "mbar-quote",
   "nav",
   "split"
- ],
- "white-label-carton-water-for-restaurants/index.html": [
-  "footword",
-  "magnetic",
-  "mbar",
-  "mbar-quote",
-  "nav",
-  "reveal",
-  "reveal-group",
-  "split",
-  "stage"
  ],
  "sustainability/index.html": [
   "calc-grove",
@@ -244,6 +254,7 @@
  ],
  "water-in-gabletop-pak/index.html": [
   "footword",
+  "kind",
   "magnetic",
   "mbar",
   "mbar-quote",
@@ -255,6 +266,61 @@
   "split",
   "stage",
   "wmap"
+ ],
+ "white-label-carton-water-for-cafes/index.html": [
+  "footword",
+  "magnetic",
+  "mbar",
+  "mbar-quote",
+  "nav",
+  "reveal",
+  "reveal-group",
+  "split",
+  "stage"
+ ],
+ "white-label-carton-water-for-corporate/index.html": [
+  "footword",
+  "magnetic",
+  "mbar",
+  "mbar-quote",
+  "nav",
+  "reveal",
+  "reveal-group",
+  "split",
+  "stage"
+ ],
+ "white-label-carton-water-for-events/index.html": [
+  "footword",
+  "magnetic",
+  "mbar",
+  "mbar-quote",
+  "nav",
+  "reveal",
+  "reveal-group",
+  "split",
+  "stage"
+ ],
+ "white-label-carton-water-for-hotels/index.html": [
+  "footword",
+  "magnetic",
+  "mbar",
+  "mbar-quote",
+  "nav",
+  "reveal",
+  "reveal-group",
+  "split",
+  "stage"
+ ],
+ "white-label-carton-water-for-restaurants/index.html": [
+  "footword",
+  "magnetic",
+  "mbar",
+  "mbar-quote",
+  "nav",
+  "reveal",
+  "reveal-group",
+  "split",
+  "stage"
  ],
  "white-label-carton-water-for-weddings/index.html": [
   "back",
@@ -277,6 +343,25 @@
   "stepno",
   "submit",
   "whatsapp"
+ ],
+ "white-label-carton-water/index.html": [
+  "configurator",
+  "cursor",
+  "footword",
+  "kind",
+  "magnetic",
+  "marquee",
+  "mbar",
+  "mbar-quote",
+  "mock-link",
+  "nav",
+  "pin",
+  "reveal",
+  "reveal-group",
+  "set",
+  "sizes",
+  "split",
+  "wmap"
  ],
  "white-label-water-bottles-bengaluru/index.html": [
   "footword",
@@ -433,23 +518,5 @@
   "sizes",
   "split",
   "stage"
- ],
- "white-label-carton-water/index.html": [
-  "configurator",
-  "cursor",
-  "footword",
-  "magnetic",
-  "marquee",
-  "mbar",
-  "mbar-quote",
-  "mock-link",
-  "nav",
-  "pin",
-  "reveal",
-  "reveal-group",
-  "set",
-  "sizes",
-  "split",
-  "wmap"
  ]
 }
