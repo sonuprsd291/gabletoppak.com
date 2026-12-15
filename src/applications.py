@@ -128,9 +128,9 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
                   'drinking and alkaline water, printed under your own brand. Water sizes shown '
                   'are 250 ml, 330 ml, 500 ml, 600 ml and 750 ml.'},
  {'slug': '/edible-oil-in-gabletop-pak/',
-  'title': 'Edible Oil Packaging in Paper Cartons | Gable Top Pak',
-  'desc': 'Edible oil packaging in resealable paperboard cartons, 250 ml to 1 litre, for mustard, '
-          'sesame, sunflower and coconut oil. Get a quote.',
+  'title': 'Edible Oil Packaging & Filling in Cartons | Gable Top Pak',
+  'desc': 'Edible oil packaging for oil brands: send your oil, we print your cartons and fill them. '
+          '250 ml to 1 litre for cold-pressed, mustard and coconut oil.',
   'name': 'Edible oil',
   'crumb': 'Edible oil in Gable Top Pak',
   'flood': '#f2c11d',
@@ -138,39 +138,43 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'ink': '#141109',
   'cartons': 'mustard,sesame,lemon',
   'kicker': 'Application 03 / Edible oil',
-  'h1': 'Edible oil packaging in cartons',
+  'h1': 'Edible oil packaging in cartons, filled for your brand',
   'word': 'Oil',
-  'lede': 'Edible oil packaging in cartons for mustard, sesame, sunflower, coconut and other cooking '
-          'oils. Put your brand on an opaque paperboard carton bottle with a resealable spout for '
-          'repeated pouring.',
+  'lede': 'For cold-pressed, mustard, sesame, sunflower and coconut oil brands. You supply the oil; '
+          'we print your design on opaque paperboard cartons, then fill, seal and pack them on our '
+          'own gable top lines. Orders start at 1,00,000 cartons.',
   'answer_q': 'What should edible oil carton packaging protect?',
   'answer': 'Edible oil carton packaging needs to limit exposure to light and support the product '
-            'through filling, storage and use. An opaque gable top carton bottle combines barrier '
-            'layers with a resealable pouring spout. The oil does not sit directly against bare '
-            'paperboard. Share the oil type, fill volume, filling conditions and storage, and we '
-            'match the packaging to your product.',
+            'through filling, storage and use, because light and air speed up rancidity. An opaque '
+            'gable top carton keeps light out, its laminated layers keep the oil off the '
+            'paperboard, and a resealable spout closes the pack between uses. That matters most '
+            'for cold-pressed and wood-pressed oils, which are sold on freshness and flavour. You '
+            'send the oil in bulk; we print the cartons, fill them on our own lines and pack them '
+            'for dispatch.',
   'image': '/assets/img/cartons/mustard-oil-gable-top-carton-v2.webp',
-  'range_title': 'Edible oil carton packaging for cooking oil brands',
+  'range_title': 'Cold-pressed, mustard and coconut oil packaging in cartons',
   'range': [('Mustard oil',
-             'Printed carton packaging for mustard oil, with an opaque structure and a resealable '
-             'pouring spout.',
+             'Kachi ghani and cold-pressed mustard oil is bought for its pungency and colour. An '
+             'opaque carton keeps light off the oil on the shop shelf and in the kitchen, and the '
+             'four printed sides carry your origin story, pressing method and FSSAI details.',
              '/assets/img/cartons/mustard-oil-gable-top-carton-v2.webp',
              'Mustard oil gable top carton',
              '#f2c11d'),
             ('Sesame oil',
-             'A branded paperboard format for sesame oil, with room for product information and '
-             'usage guidance.',
+             'Cold-pressed and wood-pressed sesame (gingelly) oil for premium kitchens: a carton '
+             'that looks different from the PET and tin on the same shelf.',
              '/assets/img/cartons/sesamoir-sesame-oil-carton-v2.webp',
              'Sesame oil in a printed gable top carton',
              '#a79ad8'),
             ('Sunflower oil',
-             'A resealable cooking oil carton for an everyday kitchen product, with size and '
-             'pouring requirements agreed for the range.',
+             'Everyday cooking oil in 500 ml and 1 litre resealable cartons, for brands that want '
+             'their range to stand apart on the shelf.',
              '/assets/img/cartons/sunflower-oil-carton.webp',
              'Sunflower oil gable top carton',
              '#e9a21b'),
             ('Coconut oil',
-             'A carton bottle for coconut oil, matched to your storage and filling conditions.',
+             'Virgin and cold-pressed coconut oil turns solid below about 24°C, so we agree the '
+             'carton size and filling temperature with you before production.',
              '/assets/img/cartons/coconut-oil-carton-v2.webp',
              'Coconut oil gable top carton',
              '#5c8a5e')],
@@ -183,7 +187,7 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
              'that fits the use and your filling requirements.'],
             ['Approve the pack and order',
              'Check the artwork and product information, then confirm the production quantity, '
-             'co-packing scope and delivery plan.']],
+             'oil delivery to our plant and dispatch plan.']],
   'sizes': [250, 500, 1000],
   'extra': '',
   'stat': ('80%',
@@ -196,10 +200,19 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'Yes. Gable top cartons suit edible oils such as mustard, sunflower, sesame and coconut '
            'oil. Barrier and food-contact layers separate the oil from the paperboard. We confirm '
            'compatibility with your oil, filling process and storage before you approve the pack.'],
-          ['Which oils are included in your range?',
-           'Our range includes mustard, sesame, sunflower, coconut, soybean, olive, groundnut and '
-           'rice bran oils. Share your product and conditions, and we specify the carton and '
-           'closure.'],
+          ['Do you fill the oil, or only supply cartons?',
+           'We fill it. You supply your oil in bulk; we print your cartons, then fill, seal and '
+           'pack them on our own gable top lines. We do not supply the oil itself.'],
+          ['Which oils can you fill?',
+           'Mustard, sesame, sunflower and coconut oil, including cold-pressed and wood-pressed '
+           'oils. For any other oil, share the product and we confirm whether it suits the carton.'],
+          ['Are cartons good for cold-pressed oil?',
+           'Yes. Cold-pressed oils are unrefined and sold on freshness, so keeping light out '
+           'matters. The opaque carton does that, and its four printed sides give room for your '
+           'pressing method, source and FSSAI information.'],
+          ['What is the minimum order for edible oil cartons?',
+           'Oil orders start at 1,00,000 cartons. The exact minimum per design depends on the size '
+           'and number of artworks; your quote confirms it.'],
           ['How does the carton help protect cooking oil?',
            'The opaque structure limits light exposure and the laminated barrier layers help '
            'protect the contents. A resealable spout supports closing the pack between uses. '
@@ -209,11 +222,11 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'confirm the size, closure and production plan for your product.'],
           ['Can we use our own oil brand and artwork?',
            'Yes. Send the logo, design brief and product information, with the intended size and '
-           'quantity. Check the carton proof and agree any co-packing requirements before '
-           'production.'],
+           'quantity. Check the carton proof before production.'],
           ['What affects an edible oil carton quote?',
            'The oil and filling requirements, carton size, quantity, artwork and delivery location '
-           'affect the proposal. Tell us whether you need packaging only or full co-packing.']],
+           'affect the proposal. Include the volume of oil you will send and your dispatch '
+           'locations.']],
   'product_desc': 'Opaque, resealable paperboard gable top carton packaging for edible oils, with '
                   'four printable panels. Available in 250 ml, 500 ml and 1 litre, matched '
                   'to your product and filling.',
