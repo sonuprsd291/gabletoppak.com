@@ -21,6 +21,6 @@ $wa = 'https://wa.me/919311105047?text=' . rawurlencode('Hi Gable Top Pak, I rea
       <a class="btn" href="/get-a-quote/" data-cta="blog-sidebar"><span>Get a quote</span></a>
       <a class="bside__wa" href="<?php echo esc_url($wa); ?>" rel="noopener" data-cta="blog-sidebar-whatsapp">Ask on WhatsApp</a>
     </div>
-    <p class="bside__proof mono">Rated 4.9 from 9,074 reviews<br>India + UAE · 250 ml to 750 ml</p>
+    <p class="bside__proof mono">India + UAE · 250 ml to 750 ml</p>
   </div>
 </aside>
