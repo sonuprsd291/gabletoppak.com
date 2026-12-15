@@ -1,7 +1,7 @@
 """Data and template for the application pages and the three water-type pages (src/water_types.py). Facts come from the existing gabletoppak.com pages."""
 
 APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
-  'title': 'Paper Water Bottle & Carton Water for Brands | Gable Top Pak',
+  'title': 'Paper Water Bottle & Gable Top Carton Water | Gable Top Pak',
   'desc': 'Paper water bottles filled with mineral, drinking or alkaline water under your brand. '
           '250 to 750 ml cartons, filled in India. See what drives the price.',
   'name': 'Water',
@@ -11,9 +11,9 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
   'ink': '#ffffff',
   'cartons': 'hotel,wedding,corporate',
   'kicker': 'Application 01 / Water',
-  'h1': 'Paper water bottles for your water brand',
+  'h1': 'Paper water bottles: gable top carton water for your brand',
   'word': 'Water',
-  'lede': 'Paper water bottles: gable top carton water in resealable paper carton bottles for '
+  'lede': 'Mineral, drinking or alkaline water in resealable paper carton bottles for '
           'hotels, restaurants, events and retail brands. Choose the water type and size, then put your identity across '
           'four printable panels.',
   'answer_q': 'What is a paper water bottle?',
@@ -103,6 +103,16 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'need no plant of your own. See <a href="/white-label-carton-water/">white label water '
            'bottles</a> to serve it, or <a href="/contract-manufacturing/">contract manufacturing</a> '
            'to sell it.'],
+          ['Who makes water in paper cartons in India?',
+           'Gable Top Pak fills natural mineral, packaged drinking and alkaline water in gable top '
+           'paper cartons, filled at four plants in India: Panchkula, Hyderabad, Bangalore and Coimbatore. '
+           'The cartons carry your brand on all four sides, for hotels, restaurants, events and new '
+           'water brands. Our own drinking water brand, Kevala Niru, is filled in the same cartons.'],
+          ['Do hotels in India use carton water?',
+           'Yes. Hotels use branded carton water in rooms, banquets, spas and meetings, with the '
+           'hotel name and design printed on the carton instead of a generic plastic bottle. See '
+           '<a href="/white-label-carton-water-for-hotels/">carton water for hotels</a> for sizes '
+           'and how hotel orders work.'],
           ['Where will my water be filled?',
            'The production site depends on your water type, available capacity and delivery '
            'market. Your quote names the filling site for your order.'],
