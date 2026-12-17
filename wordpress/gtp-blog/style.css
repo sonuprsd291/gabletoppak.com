@@ -3,7 +3,7 @@ Theme Name: Gable Top Pak Blog
 Theme URI: https://gabletoppak.com/blog/
 Author: Digital Branding Studio
 Description: Blog theme in the same design as the static gabletoppak.com pages. Loads CSS, fonts and scripts from the site's /assets/ folder, so the header, footer, motion, EasyCRM tracking and Tag Manager match the rest of the site. Generated header and footer: do not edit parts/head.php, parts/header.php or parts/footer.php here; edit src/partials/ and run build.py.
-Version: 1.0.7
+Version: 1.0.8
 Requires at least: 6.0
 Requires PHP: 7.4
 License: Proprietary
@@ -141,6 +141,10 @@ body .bside a.bside__wa { display: block; text-align: center; margin-top: 10px; 
 .binline__h { font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 2.4vw, 34px); line-height: .95; margin: 0; }
 .binline__h em { font-family: var(--serif); font-style: italic; font-weight: 300; text-transform: none; font-stretch: 100%; }
 body .binline .btn { --bg: var(--lime); --fg: var(--ink); color: var(--ink); }
+/* Article text styles (.wpc p margin, .wpc.prose a colour, site.css mobile `.prose a { padding: 8px 0 }`) must not reach the CTA buttons */
+body .wpc.prose .binline__h { margin: 0; }
+body .wpc.prose .binline .btn, body .wpc.prose .citybox .btn { display: inline-flex; min-height: 52px; padding: 0 28px; color: var(--ink); text-decoration: none; flex-shrink: 0; }
+body .wpc.prose .citybox p:last-child { margin-bottom: 0; }
 @media (max-width: 1100px) { .bpost__grid { grid-template-columns: minmax(0, 1fr); } .baside { display: none; } }
 
 /* After the article: service links and author */
