@@ -61,6 +61,20 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
              'production brief, explore our <a href="/contract-manufacturing/">water contract '
              'manufacturing service</a>.']],
   'sizes': [250, 330, 500, 600, 750],
+  'pre_extra': (
+      '<section class="qa" aria-labelledby="tetra-title">'
+      '<h2 id="tetra-title" data-split>Looking for water in tetra pack? Here is how our carton compares</h2>'
+      '<p class="answer" data-reveal>Many people call any drinking-water carton a &ldquo;tetra pack&rdquo;. '
+      'Tetra Pak is the brand name of cartons made by the Tetra Pak company. Gable Top Pak cartons are our own: '
+      'gable top paper cartons of 74% FSC-certified paperboard with a resealable cap, which we make and fill with '
+      'mineral, drinking or alkaline water at our own plants. If you searched for water in a tetra pack for your '
+      'hotel, event or brand, this is the same kind of pack, a paperboard-based carton in place of a plastic bottle, '
+      'printed with your name. For the technical differences, read our guide to '
+      '<a href="/aseptic-tetra-pak-vs-non-aseptic-gable-top-choosing-the-right-carton-for-your-needs/">aseptic '
+      'brick cartons and gable top cartons</a>.</p>'
+      '<p class="mono" style="opacity:.7;font-size:12px;margin-top:12px">Tetra Pak is a registered trademark of '
+      'Tetra Laval. Gable Top Pak is not connected with Tetra Pak.</p>'
+      '</section>'),
   'extra': 'water_map',
   'stat': ('9.3 Mt',
            'India emits about 9.3 million tonnes of plastic pollution a year, around a fifth of '
@@ -103,6 +117,11 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
            'need no plant of your own. See <a href="/white-label-carton-water/">white label water '
            'bottles</a> to serve it, or <a href="/contract-manufacturing/">contract manufacturing</a> '
            'to sell it.'],
+          ['Is your water in a tetra pack?',
+           'Not in a Tetra Pak-brand carton. &ldquo;Tetra pack&rdquo; is often used for any drinking-water '
+           'carton. Ours is a Gable Top Pak: a gable top paper carton with a resealable cap that we make and fill '
+           'at our own plants, printed with your brand. Tetra Pak is a trademark of Tetra Laval and is not '
+           'connected with Gable Top Pak.'],
           ['Who makes water in paper cartons in India?',
            'Gable Top Pak fills natural mineral, packaged drinking and alkaline water in gable top '
            'paper cartons, filled at four plants in India: Panchkula, Hyderabad, Bangalore and Coimbatore. '
