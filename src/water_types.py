@@ -139,20 +139,20 @@ PACKAGED = {
 MINERAL = {
     'slug': '/natural-mineral-water-in-carton/',
     'parent': PARENT,
-    'title': 'Mineral Water Companies: Carton Mineral Water | Gable Top Pak',
-    'desc': 'Unlike most mineral water companies, we fill natural mineral water from the Himalayan foothills '
+    'title': 'Private Label Natural Mineral Water in Cartons | Gable Top Pak',
+    'desc': 'Private label natural mineral water from the Himalayan foothills, filled at our Panchkula plant '
             'into cartons printed with your brand. 250 to 600 ml.',
     'name': 'Natural mineral water',
     'crumb': 'Natural mineral water in carton',
     'flood': '#4f97c4', 'flood2': '#2f6f99', 'ink': '#ffffff',
     'cartons': 'nice,baMin,hotel',
     'kicker': 'Water / Natural mineral water',
-    'h1': 'Mineral water companies sell their brand. <em>We fill yours.</em>',
+    'h1': 'Private label natural mineral water. <em>Filled for your brand.</em>',
     'word': 'Mineral',
     'lede': 'Natural mineral water from the foothills of the Himalayas, filled at our Panchkula plant into '
             'carton bottles printed with your name. For hotels, weddings, corporate gifting and premium '
             'retail, in 250, 330, 500 and 600 ml.',
-    'answer_q': 'How are we different from other mineral water companies?',
+    'answer_q': 'How is private label mineral water different from a mineral water brand?',
     'answer': 'Most mineral water companies sell their own brand in PET bottles. We fill natural mineral water '
               'into gable top cartons printed with <em>your</em> brand, so the water carries your name and the '
               'carton gives you four panels to print. Natural mineral water in India is made to the BIS '

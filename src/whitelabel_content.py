@@ -356,9 +356,9 @@ WL = {'/white-label-carton-water-for-weddings/': {'eyebrow': 'White label · Wed
                               'packaging details, or <a href="/white-label-carton-water-for-restaurants/">restaurant '
                               'branded water</a> for larger table-service formats.'},
  '/white-label-carton-water-for-corporate/': {'eyebrow': 'White label · Corporate',
-                       'qa_q': 'What should corporate branded water bottles include?',
-                       'qa_a': 'Corporate branded water bottles are water packs printed with your '
-                               'company or event identity. Gable Top Pak supplies them as '
+                       'qa_q': 'What should company logo water bottles include?',
+                       'qa_a': 'Company logo water bottles from Gable Top Pak are filled water packs '
+                               'printed with your company or event identity, not reusable merchandise bottles. Gable Top Pak supplies them as '
                                'paperboard carton bottles, with space for a logo, message and QR '
                                'code. Use a reusable company design for regular office supply or '
                                'an event-specific design for a conference or launch. Confirm the '
@@ -430,9 +430,9 @@ WL = {'/white-label-carton-water-for-weddings/': {'eyebrow': 'White label · Wed
                                 'quantity and delivery locations. Include the artwork status, '
                                 'event date if relevant, and the person coordinating the '
                                 'approval.']],
-                       'title': 'Corporate Branded Water Bottles with Logo | Gable Top Pak',
-                       'desc': 'Corporate branded water bottles in paper carton bottles with your '
-                               'company logo. Plan water for offices, conferences and launches. '
+                       'title': 'Company Logo Water Bottles for Offices | Gable Top Pak',
+                       'desc': 'Water bottles with your company logo, filled in paper carton bottles '
+                               'for offices, conferences and launches. Orders from 10,000 cartons. '
                                'Request a quote.',
                        'lede': 'Water is on every meeting table, every conference chair and every '
                                'pantry shelf. Make it say something: your brand, your campaign, '
