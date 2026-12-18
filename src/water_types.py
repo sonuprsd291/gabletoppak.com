@@ -40,15 +40,15 @@ def facts(title_id, heading, rows, note=""):
 PACKAGED = {
     'slug': '/packaged-water-in-carton/',
     'parent': PARENT,
-    'title': 'Packaged Drinking Water Supplier in Cartons | Gable Top Pak',
-    'desc': 'Packaged drinking water supplier for brands, hotels and offices: purified water in cartons '
-            'printed with your name, 250 to 750 ml. Request a quote.',
+    'title': 'Customised Packaged Drinking Water in Cartons | Gable Top Pak',
+    'desc': 'Customised packaged drinking water: IS 14543 water filled at our own plants into cartons printed '
+            'with your brand. 250 to 750 ml, from 10,000 cartons.',
     'name': 'Packaged drinking water',
     'crumb': 'Packaged water in carton',
     'flood': '#0e9fd8', 'flood2': '#0a7eb0', 'ink': '#ffffff',
     'cartons': 'aqua,restaurant,fest',
     'kicker': 'Water / Packaged drinking water',
-    'h1': 'Packaged drinking water supplier, in your carton',
+    'h1': 'Customised packaged drinking water, in your carton',
     'word': 'Packaged',
     'lede': 'Packaged drinking water in carton bottles printed with your brand, for hotels, offices, events '
             'and retail. Purified water, filled at our plants in Hyderabad, Bangalore and Coimbatore, in '
@@ -129,6 +129,10 @@ PACKAGED = {
              'We fill in Hyderabad, Bangalore and Coimbatore and deliver beyond those cities. See our <a href="/'
              'white-label-water-bottles-bengaluru/">Bengaluru</a> and <a href="/white-label-water-bottles-hyderabad/">'
              'Hyderabad</a> pages, or tell us your city in the quote.'],
+            ['What is the minimum order for customised packaged drinking water?',
+             'Orders start at 10,000 cartons per design for hotels, offices and events. A retail water brand of '
+             'your own starts at 1,00,000 cartons; see <a href="/contract-manufacturing/">contract '
+             'manufacturing</a>. Your quote confirms the exact minimum for the size and number of artworks.'],
             ['How long does the first order take?',
              'First delivery typically takes 3 to 5 weeks from artwork approval, depending on the quantity and the '
              'delivery plan.']],
@@ -233,23 +237,23 @@ MINERAL = {
 ALKALINE = {
     'slug': '/alkaline-water-in-carton/',
     'parent': PARENT,
-    'title': 'Alkaline Water Manufacturer, in Cartons | Gable Top Pak',
-    'desc': 'Alkaline water manufacturer for brands, hotels, gyms and spas: alkaline water in cartons printed '
-            'with your name, 250 to 750 ml. Request a quote.',
+    'title': 'Private Label Alkaline Water Supplier | Gable Top Pak',
+    'desc': 'Private label alkaline water in cartons printed with your brand, for retail, gyms, spas and '
+            'resorts. 250 to 750 ml, from 10,000 cartons. Request a quote.',
     'name': 'Alkaline water',
     'crumb': 'Alkaline water in carton',
     'flood': '#6b5b95', 'flood2': '#4e4173', 'ink': '#ffffff',
     'cartons': 'akPurple,akPh,spa',
     'kicker': 'Water / Alkaline water',
-    'h1': 'Alkaline water manufacturer for your brand',
+    'h1': 'Private label alkaline water for your brand',
     'word': 'Alkaline',
     'lede': 'Alkaline water in carton bottles printed with your brand, for premium retail, gyms, spas and '
             'resorts. Choose alkaline or naturally alkaline water, in 250, 330, 500 and 750 ml.',
     'answer_q': 'What is alkaline water, and what is naturally alkaline water?',
     'answer': 'Alkaline water has a pH above 7. Most alkaline water is purified water with minerals added to '
               'lift the pH. Naturally alkaline water is alkaline at the source, from the minerals it gathers '
-              'underground, with nothing added or adjusted. As an alkaline water manufacturer for brands, we '
-              'fill either into gable top cartons printed with your name. To serve it under your brand, see '
+              'underground, with nothing added or adjusted. We supply either in gable top cartons printed with '
+              'your name, filled at a licensed plant that your quote names. To serve it under your brand, see '
               'our <a href="/white-label-carton-water/">white label water service</a>.',
     'image': IMG + 'alkind-lavender-alkaline-water-carton.webp',
     'range_title': 'Alkaline or naturally alkaline: choose your water',
@@ -290,11 +294,11 @@ ALKALINE = {
     'extra': 'water_map',
     'no_stat': True,
     'closing': 'Alkaline water. <em>Your brand.</em>',
-    'faq': [['Are you an alkaline water manufacturer or a brand?',
-             'We are an alkaline water manufacturer for other brands. We fill alkaline water into cartons printed '
-             'with your name. To drink our own water, try <a href="https://kevalaniru.com/">Kevala Niru</a>.'],
+    'faq': [['Are you an alkaline water manufacturer?',
+             'We make the cartons and supply private label alkaline water for other brands. Your quote names the '
+             'licensed plant that fills your order, with its FSSAI licence and a lab pH report. To drink our own water, try <a href="https://kevalaniru.com/">Kevala Niru</a>.'],
             ['Can I launch a private label alkaline water brand?',
-             'Yes. We fill the water and print your design, so you need no plant of your own. See <a href="/'
+             'Yes. We arrange the filling and print your design, so you need no plant of your own. See <a href="/'
              'white-label-carton-water/">white label water</a> to serve it, or <a href="/contract-manufacturing/">'
              'contract manufacturing</a> to sell it.'],
             ['What is the alkaline water bottle price?',
