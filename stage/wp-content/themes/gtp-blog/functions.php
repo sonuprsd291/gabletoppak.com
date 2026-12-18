@@ -197,7 +197,7 @@ function gtp_post_service() {
         '/(hotel|resort)/' => ['/white-label-carton-water-for-hotels/', 'Custom water bottles for hotels'],
         '/(restaurant)/' => ['/white-label-carton-water-for-restaurants/', 'Branded water for restaurants'],
         '/(cafe|caf\x{e9}|coffee)/u' => ['/white-label-carton-water-for-cafes/', 'Branded water for cafes'],
-        '/(corporate|office|gift)/' => ['/white-label-carton-water-for-corporate/', 'Corporate branded water bottles'],
+        '/(corporate|office|gift)/' => ['/white-label-carton-water-for-corporate/', 'Company logo water bottles'],
         '/(event|marathon|festival|concert)/' => ['/white-label-carton-water-for-events/', 'Branded water for events'],
         '/(free water|advertis)/' => ['/free-water-campaign/', 'Free water advertising'],
         '/(private label|own brand|own water brand|oem)/' => ['/private-label-water/', 'Private label water manufacturer'],
@@ -228,3 +228,37 @@ add_filter('gtp_post_cta', function ($cta) {
         'points' => ['Mineral, drinking or alkaline water', 'Your design on all four sides', 'First delivery in 3 to 5 weeks'],
         'img' => '/assets/img/cartons/private-label-water-carton.webp', 'c' => '#0e9fd8'];
 });
+
+/*
+ * Sitemap hygiene (18 Dec 2026): keep redirected, retired and form URLs out of the Rank Math sitemaps.
+ * Paths come from the `Redirect 301` lines in the site's .htaccess plus redirects set elsewhere
+ * (Rank Math redirections) that Google reported as "Redirects" in the sitemap.
+ */
+function gtp_sitemap_skip_paths() {
+    static $paths = null;
+    if ($paths !== null) return $paths;
+    $paths = [
+        '/advantages-of-using-gable-top-pak-for-liquid-soap-packaging/',
+        '/gable-top-carton-supplier-middle-east-for-export-ready-packaging-needs/',
+        '/grow-your-brand-with-sustainable-white-label-water-bottle-solutions/',
+        '/benefits-of-choosing-paper-water-bottle-manufacturers-in-india/',
+        '/packaging-solution/',
+        '/thank-you/',
+    ];
+    $ht = ABSPATH . '.htaccess';
+    if (is_readable($ht)) {
+        foreach (file($ht) as $line) {
+            if (preg_match('#^\s*Redirect\s+30[18]\s+(/\S*)#i', $line, $m)) $paths[] = $m[1];
+        }
+    }
+    $paths = array_flip(array_map(function ($p) { return trailingslashit(strtolower($p)); }, $paths));
+    return $paths;
+}
+add_filter('rank_math/sitemap/entry', function ($url, $type, $object) {
+    if (empty($url['loc'])) return $url;
+    $path = trailingslashit(strtolower((string) wp_parse_url($url['loc'], PHP_URL_PATH)));
+    return isset(gtp_sitemap_skip_paths()[$path]) ? false : $url;
+}, 10, 3);
+add_filter('rank_math/sitemap/exclude_post_type', function ($exclude, $type) {
+    return in_array($type, ['metform-form', 'e-landing-page', 'elementor_library'], true) ? true : $exclude;
+}, 10, 2);

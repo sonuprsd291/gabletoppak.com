@@ -98,13 +98,14 @@
     ]
   },
   "/natural-mineral-water-in-carton/": {
-    "primary": "mineral water companies",
+    "primary": "private label mineral water",
     "secondary": [
       "natural mineral water in carton",
       "mineral water carton",
       "mineral water carton price",
       "mineral water 250ml carton",
-      "mineral water for hotels"
+      "mineral water for hotels",
+      "branded mineral water bottles"
     ],
     "anchor": {
       "/white-label-carton-water/": [
@@ -387,10 +388,10 @@
     "min_words": 500
   },
   "/white-label-carton-water-for-corporate/": {
-    "primary": "corporate branded water bottles",
+    "primary": "company logo water bottles",
     "secondary": [
       "water bottle with company logo",
-      "company logo water bottles"
+      "corporate logo water bottles"
     ],
     "anchor": {
       "/white-label-carton-water/": [
