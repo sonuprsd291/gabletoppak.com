@@ -157,14 +157,14 @@ USE_CASES = [
     },
     {
         "slug": "/white-label-carton-water-for-corporate/", "key": "offices", "nav": "Corporate water",
-        "title": "Corporate Branded Water Bottles with Logo | Gable Top Pak",
-        "desc": 'Corporate branded water bottles in paper carton bottles with your company logo. Plan water for offices, conferences and launches. Request a quote.',
+        "title": "Company Logo Water Bottles for Offices | Gable Top Pak",
+        "desc": 'Water bottles with your company logo, filled in paper carton bottles for offices, conferences and launches. Orders from 10,000 cartons. Request a quote.',
         "name": "Corporate water", "crumb": "Corporate water", "word": "Corporate",
         "flood": "#1e3a8a", "flood2": "#172c6b",
-        "kicker": "Use case / Offices and events", "h1": "Corporate branded water bottles",
+        "kicker": "Use case / Offices and events", "h1": "Water bottles with your company logo",
         "lede": 'Water bottles with your company logo, filled and sealed in paper carton bottles for meeting rooms, conferences and product launches. Put your logo, event identity and useful QR links on every pack. Orders start at 10,000 cartons.',
-        "answer_q": 'What should corporate branded water bottles include?',
-        "answer": 'Corporate branded water bottles are water packs printed with your company or event identity. Gable Top Pak supplies them as paperboard carton bottles, with space for a logo, message and QR code. Use a reusable company design for regular office supply or an event-specific design for a conference or launch. Confirm the delivery site, serving date, carton size and quantity when requesting a quote.',
+        "answer_q": 'What should company logo water bottles include?',
+        "answer": 'Company logo water bottles from Gable Top Pak are filled water packs printed with your company or event identity, not reusable merchandise bottles. Gable Top Pak supplies them as paperboard carton bottles, with space for a logo, message and QR code. Use a reusable company design for regular office supply or an event-specific design for a conference or launch. Confirm the delivery site, serving date, carton size and quantity when requesting a quote.',
         "range_title": "Where companies use their own water",
         "range": [
             card("Offices and meeting rooms", "A daily reminder of your brand and values, at every desk and client meeting.", CORP_OFFICE),
@@ -1024,7 +1024,7 @@ HUB_H2 = {
     "/white-label-carton-water-for-hotels/": "Hotel branded water, part of our white label service",
     "/white-label-carton-water-for-restaurants/": "Restaurant water branding, part of our white label service",
     "/white-label-carton-water-for-cafes/": "Cafe water branding, part of our white label service",
-    "/white-label-carton-water-for-corporate/": "Corporate branded water bottles, part of our white label service",
+    "/white-label-carton-water-for-corporate/": "Company logo water bottles, part of our white label service",
     "/white-label-carton-water-for-events/": "Event water bottles, part of our white label service",
     "/private-label-water/": "Create your own water brand with our white label service",
 }
