@@ -1,0 +1,23 @@
+name: One-off WP merge of water box posts
+# Runs once on push to this ops branch only. Owner approved 18 Dec 2026. Delete the branch after the run.
+on:
+  push:
+    branches: [ops/wp-merge-water-box]
+permissions:
+  contents: read
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move 6575 text into 5571, draft 6575
+        env:
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: python3 ops/wp_merge_water_box.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wp-backup
+          path: backup/
+          retention-days: 90
