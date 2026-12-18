@@ -75,6 +75,11 @@ APPLICATIONS = [{'slug': '/water-in-gabletop-pak/',
       '<p class="mono" style="opacity:.7;font-size:12px;margin-top:12px">Tetra Pak is a registered trademark of '
       'Tetra Laval. Gable Top Pak is not connected with Tetra Pak.</p>'
       '</section>'),
+  'range_after': ('<p class="lede" style="margin-top:28px" data-reveal>Explore our water portfolio: '
+                  '<a href="/packaged-water-in-carton/">packaged drinking water in carton</a>, '
+                  '<a href="/natural-mineral-water-in-carton/">natural mineral water in carton</a> and '
+                  '<a href="/alkaline-water-in-carton/">alkaline water in carton</a>. Each page shows the '
+                  'specification, filling plant and sizes.</p>'),
   'extra': 'water_map',
   'stat': ('9.3 Mt',
            'India emits about 9.3 million tonnes of plastic pollution a year, around a fifth of '
@@ -427,6 +432,7 @@ def render_application(a):
   <section class="range" aria-labelledby="range-title">
     <h2 id="range-title" data-split>{a['range_title']}</h2>
     <div class="range__grid range__grid--{len(a['range'])}" data-reveal-group>{range_html}</div>
+    {a.get('range_after', '')}
   </section>
 
   <section class="steps" aria-labelledby="steps-title" style="--c:{a['flood2'] if a['ink'] == '#ffffff' else a['flood']};--t:{a['ink']}">
