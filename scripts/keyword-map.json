@@ -27,7 +27,6 @@
     "secondary": [
       "white label water bottle manufacturer",
       "custom water bottle manufacturer",
-      "customized packaged drinking water",
       "private label water bottles"
     ],
     "links_to": [
@@ -72,8 +71,10 @@
     ]
   },
   "/packaged-water-in-carton/": {
-    "primary": "packaged drinking water supplier",
+    "primary": "customised packaged drinking water",
     "secondary": [
+      "packaged drinking water supplier",
+      "customized packaged drinking water",
       "packaged drinking water in carton",
       "packaged drinking water price per carton",
       "packaged drinking water bulk order",
@@ -125,11 +126,12 @@
     ]
   },
   "/alkaline-water-in-carton/": {
-    "primary": "alkaline water manufacturer",
+    "primary": "private label alkaline water",
     "secondary": [
+      "alkaline water supplier",
+      "alkaline water manufacturer",
       "alkaline water bottle price",
       "naturally alkaline water",
-      "private label alkaline water",
       "alkaline water carton",
       "alkaline water bottle manufacturer"
     ],
