@@ -140,7 +140,8 @@ function gtp_post_cta_base() {
     ];
     $water = preg_match('/(water|bottle|mineral|alkaline|hydration)/', $txt);
     foreach (['wedding', 'hotel'] as $k) if (preg_match($sets[$k][0], $txt)) return $sets[$k][1];
-    if (!$water) foreach (['dairy', 'oil', 'soap'] as $k) if (preg_match($sets[$k][0], $txt)) return $sets[$k][1];
+    // Dairy is no longer offered (Dec 2026): dairy posts get the default water card
+    if (!$water) foreach (['oil', 'soap'] as $k) if (preg_match($sets[$k][0], $txt)) return $sets[$k][1];
     return ['topic' => 'white label water', 'eye' => 'White label water', 'h' => 'Launch your <em>own</em> water brand', 'points' => ['No plant, no bottling line', 'Your design on all four sides', 'First delivery in 3 to 5 weeks'], 'img' => $img('private-label-water-carton'), 'c' => '#2f7a35'];
 }
 
@@ -175,6 +176,16 @@ function gtp_seo_override() {
         'water-in-a-sustainable-box-the-future-of-eco-friendly-hydration' => [
             'title' => 'Water in a Box: Eco-Friendly Paper Carton Water | Gable Top Pak',
             'desc'  => 'Water in a sustainable box: how paper cartons replace plastic bottles, what they are made of, and how to launch boxed water under your own brand.',
+        ],
+        // 19 Dec 2026: position 4 for "is paper-packaged water safe to drink" (231 impressions / 90 days, 0 clicks)
+        'is-water-in-paper-carton-safe-to-drink' => [
+            'title' => 'Is Paper-Packaged Water Safe to Drink? | Gable Top Pak',
+            'desc'  => 'Is water in a paper carton safe to drink? What the carton layers are made of, how they keep water clean, and what brands and buyers should check.',
+        ],
+        // 19 Dec 2026: position 4 for "aseptic cartons" (1,109 impressions / 90 days, 1 click). Old description promised aseptic benefits we do not sell
+        'aseptic-tetra-pak-vs-non-aseptic-gable-top-choosing-the-right-carton-for-your-needs' => [
+            'title' => 'Aseptic Cartons vs Non-Aseptic Gable Top: Which to Choose? | Gable Top Pak',
+            'desc'  => 'Aseptic vs non-aseptic cartons explained: how each is filled, the products each suits, and how to choose the right carton for your drink or brand.',
         ],
     ];
     return $o[get_post_field('post_name', get_queried_object_id())] ?? null;
@@ -262,3 +273,49 @@ add_filter('rank_math/sitemap/entry', function ($url, $type, $object) {
 add_filter('rank_math/sitemap/exclude_post_type', function ($exclude, $type) {
     return in_array($type, ['metform-form', 'e-landing-page', 'elementor_library'], true) ? true : $exclude;
 }, 10, 2);
+
+/*
+ * Related posts (19 Dec 2026): score published posts by shared topic words in the title, never suggest
+ * off-offer (dairy/milk/juice) or redirected posts. Cached for 12 hours per post.
+ */
+function gtp_topic_words($title) {
+    $t = strtolower($title);
+    $topics = [
+        'oil' => '/\b(edible oil|oil)\b/', 'soap' => '/(soap|detergent|hand ?wash)/', 'wedding' => '/(wedding|shaadi|marriage)/',
+        'hotel' => '/(hotel|resort|restaurant|cafe)/', 'corporate' => '/(corporate|office|company)/', 'event' => '/(event|marathon|festival)/',
+        'free' => '/(free water|advertis)/', 'label' => '/(white label|private label|own brand|custom|branding)/',
+        'paper' => '/(paper bottle|paper water|paper carton)/', 'box' => '/(water in a box|boxed water|sustainable box)/',
+        'mineral' => '/(mineral|alkaline)/', 'cap' => '/(closure|\bcaps?\b)/', 'gable' => '/(gable ?top|gabletop)/', 'eco' => '/(sustainab|eco|plastic|green)/',
+        'water' => '/(water|hydration)/', 'kerala' => '/kerala/', 'delhi' => '/(delhi|dwarka|ncr|noida|gurgaon|gurugram)/',
+        'bengaluru' => '/(bengaluru|bangalore|karnataka)/', 'mumbai' => '/(mumbai|pune|maharashtra)/', 'hyderabad' => '/(hyderabad|telangana)/',
+        'chennai' => '/(chennai|tamil|coimbatore)/', 'uae' => '/(uae|dubai|ajman|middle east)/',
+    ];
+    $w = [];
+    foreach ($topics as $k => $re) if (preg_match($re, $t)) $w[$k] = true;
+    return $w;
+}
+function gtp_related_posts($id, $n = 3) {
+    $key = 'gtp_rel_' . $id;
+    $cached = get_transient($key);
+    if (is_array($cached)) return $cached;
+    $mine = gtp_topic_words(get_the_title($id));
+    // Dairy/juice posts (no longer offered) point readers to the water posts
+    if (preg_match('/(milk|dairy|juice)/i', get_the_title($id))) $mine += ['water' => true, 'paper' => true, 'gable' => true];
+    $weights = ['water' => 1, 'gable' => 1, 'eco' => 1, 'paper' => 2, 'box' => 2, 'label' => 2, 'mineral' => 2];
+    $skip = function_exists('gtp_sitemap_skip_paths') ? gtp_sitemap_skip_paths() : [];
+    $all = get_posts(['post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 300, 'post__not_in' => [$id], 'fields' => 'ids', 'no_found_rows' => true]);
+    $scored = [];
+    foreach ($all as $i => $pid) {
+        $title = get_the_title($pid);
+        if (preg_match('/(milk|dairy|juice)/i', $title)) continue;
+        $path = trailingslashit(strtolower((string) wp_parse_url(get_permalink($pid), PHP_URL_PATH)));
+        if (isset($skip[$path])) continue;
+        $score = 0;
+        foreach (gtp_topic_words($title) as $k => $_) if (isset($mine[$k])) $score += $weights[$k] ?? 3;
+        $scored[$pid] = $score * 1000 - $i; // ties: newest first
+    }
+    arsort($scored);
+    $ids = array_slice(array_keys($scored), 0, $n);
+    set_transient($key, $ids, 12 * HOUR_IN_SECONDS);
+    return $ids;
+}
