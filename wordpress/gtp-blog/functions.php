@@ -265,6 +265,10 @@ function gtp_sitemap_skip_paths() {
     $paths = array_flip(array_map(function ($p) { return trailingslashit(strtolower($p)); }, $paths));
     return $paths;
 }
+/* 19 Dec 2026: Rank Math served a cached sitemap from before 1.0.9 (still listed a post drafted on 18 Dec and every
+   redirected URL), so the filters below never reached Google. Build the sitemaps fresh on each request instead
+   (about 140 URLs, cheap); LiteSpeed still caches the response. */
+add_filter('rank_math/sitemap/enable_caching', '__return_false');
 add_filter('rank_math/sitemap/entry', function ($url, $type, $object) {
     if (empty($url['loc'])) return $url;
     $path = trailingslashit(strtolower((string) wp_parse_url($url['loc'], PHP_URL_PATH)));
