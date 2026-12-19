@@ -23,6 +23,8 @@ Redirect 301 /dairy-in-gabletop-pak/ /
 Redirect 301 /private-label-water/ /contract-manufacturing/
 # Duplicate water-box post merged into the original URL (owner, Dec 2026). Deploy only AFTER the stronger text is copied into post 5571 in WordPress.
 Redirect 301 /the-future-of-eco-friendly-hydration-with-water-in-a-sustainable-box/ /water-in-a-sustainable-box-the-future-of-eco-friendly-hydration/
+# Duplicate closures post (5755) folded into the one with more impressions and clearer structure (5757), 19 Dec 2026.
+Redirect 301 /gable-top-carton-closures-types-benefits-and-supply-capabilities/ /understanding-gable-top-carton-closures-types-benefits-and-supply-capabilities/
 # SEO URL rename 24 Nov 2026 (owner): white label hub and use-case pages
 Redirect 301 /white-labeling-services/ /white-label-carton-water/
 Redirect 301 /wedding-water/ /white-label-carton-water-for-weddings/
