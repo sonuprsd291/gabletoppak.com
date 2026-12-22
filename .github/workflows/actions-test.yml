@@ -1,0 +1,12 @@
+# Throwaway check that GitHub Actions can start a job. No secrets, no checkout, no deploy.
+name: Actions test
+on:
+  push:
+    branches: [claude/project-thread-0xw72c]
+permissions: {}
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "GitHub Actions is running"
