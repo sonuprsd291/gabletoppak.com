@@ -599,7 +599,11 @@
       const belowMoq = () => {
         // White label: 10,000 cartons minimum (owner, 28 Nov 2026). Contract: by business type.
         let need;
-        if (form.dataset.kind === 'white-label') need = 10000;
+        if (form.dataset.kind === 'white-label') {
+          // Weddings: no fixed minimum, most orders 5,000 to 10,000 cartons (owner, 22 Dec 2026)
+          if (form.elements.use && form.elements.use.value === 'Wedding') { if (moqBlock) moqBlock.hidden = true; return false; }
+          need = 10000;
+        }
         else if (moq && contract() && moqType && moqType.value) need = /^(Hotel|Restaurant)$/.test(moqType.value) ? 50000 : 100000;
         else return false;
         const vol = form.elements.volume ? form.elements.volume.value : '';
@@ -618,7 +622,7 @@
       };
       form.addEventListener('change', e => {
         if (e.target.name === 'service') syncMoq();
-        if (['business', 'volume', 'service'].includes(e.target.name) && moqBlock && !moqBlock.hidden) belowMoq();
+        if (['business', 'volume', 'service', 'use'].includes(e.target.name) && moqBlock && !moqBlock.hidden) belowMoq();
       });
       syncMoq();
       const valid = () => {
