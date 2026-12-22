@@ -47,7 +47,6 @@
   "/water-in-gabletop-pak/": {
     "primary": "paper water bottle",
     "secondary": [
-      "paper water bottle price",
       "paper water bottle brands",
       "gable top carton water",
       "carton water",
@@ -261,7 +260,8 @@
       "white label water",
       "carton bottle",
       "carton recycling",
-      "carton packaging questions"
+      "carton packaging questions",
+      "gable top carton caps"
     ],
     "links_to": [
       "/white-label-carton-water/",
@@ -297,10 +297,10 @@
     "min_words": 120
   },
   "/get-a-quote/": {
-    "primary": "gable top carton water quote",
+    "primary": "paper water bottle price",
     "secondary": [
-      "white label water quote",
-      "water bottle carton price"
+      "gable top carton water quote",
+      "white label water quote"
     ],
     "links_to": [
       "/white-label-carton-water/",
@@ -314,9 +314,9 @@
     "min_words": 120
   },
   "/white-label-carton-water-for-weddings/": {
-    "primary": "custom water bottles for weddings",
+    "primary": "wedding water bottles",
     "secondary": [
-      "wedding water bottles",
+      "custom water bottles for weddings",
       "personalised wedding water"
     ],
     "anchor": {
@@ -355,6 +355,7 @@
   "/white-label-carton-water-for-restaurants/": {
     "primary": "custom branded water bottles for restaurants",
     "secondary": [
+      "customised water bottles for restaurants",
       "restaurant water branding",
       "private label water for restaurants"
     ],
@@ -374,6 +375,7 @@
   "/white-label-carton-water-for-cafes/": {
     "primary": "branded water bottles for cafes",
     "secondary": [
+      "custom water bottles for cafes",
       "cafe water branding",
       "white label water for cafes"
     ],
@@ -650,11 +652,11 @@
     ]
   },
   "/white-label-carton-water-for-events/": {
-    "primary": "branded water for events",
+    "primary": "event water bottles",
     "secondary": [
+      "branded water for events",
       "marathon water",
-      "festival water",
-      "event water bottles"
+      "festival water"
     ],
     "anchor": {
       "/white-label-carton-water/": [
