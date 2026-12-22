@@ -170,8 +170,14 @@ function gtp_seo_override() {
     if (!is_singular('post')) return null;
     $o = [
         'what-is-a-gable-top-carton' => [
-            'title' => 'What Is a Gable Top Carton? The Complete Guide | Gable Top Pak',
-            'desc'  => 'What a gable top carton is, what it is made of, how it compares with PET, glass and Tetra Pak, the sizes available and how to put your own brand on one.',
+            // 22 Dec 2026: adds "meaning" and "layers" (Search Console: "gable top meaning", "gable top carton layers structure")
+            'title' => 'What Is a Gable Top Carton? Meaning, Layers & Uses | Gable Top Pak',
+            'desc'  => 'What is a gable top carton? Its meaning, the layers it is made of, how it is filled, how it compares with PET and Tetra Pak, and the sizes available.',
+        ],
+        // 22 Dec 2026: rewritten article; main keyword "gable top vs tetra pak" (position 1.8)
+        'what-is-the-difference-between-gable-top-and-tetra-pak' => [
+            'title' => 'Gable Top vs Tetra Pak: Key Differences Explained | Gable Top Pak',
+            'desc'  => 'Gable top vs Tetra Pak: how the two cartons differ in shape, layers, filling, shelf life, recycling and print area, and which one suits your product.',
         ],
         'water-in-a-sustainable-box-the-future-of-eco-friendly-hydration' => [
             'title' => 'Water in a Box: Eco-Friendly Paper Carton Water | Gable Top Pak',
@@ -204,12 +210,12 @@ foreach (['rank_math/frontend/description', 'rank_math/opengraph/facebook/og_des
 function gtp_post_service() {
     $t = strtolower(get_the_title());
     $map = [
-        '/(wedding|shaadi|marriage)/' => ['/white-label-carton-water-for-weddings/', 'Custom water bottles for weddings'],
+        '/(wedding|shaadi|marriage)/' => ['/white-label-carton-water-for-weddings/', 'Wedding water bottles'],
         '/(hotel|resort)/' => ['/white-label-carton-water-for-hotels/', 'Custom water bottles for hotels'],
         '/(restaurant)/' => ['/white-label-carton-water-for-restaurants/', 'Branded water for restaurants'],
         '/(cafe|caf\x{e9}|coffee)/u' => ['/white-label-carton-water-for-cafes/', 'Branded water for cafes'],
         '/(corporate|office|gift)/' => ['/white-label-carton-water-for-corporate/', 'Company logo water bottles'],
-        '/(event|marathon|festival|concert)/' => ['/white-label-carton-water-for-events/', 'Branded water for events'],
+        '/(event|marathon|festival|concert)/' => ['/white-label-carton-water-for-events/', 'Event water bottles'],
         '/(free water|advertis)/' => ['/free-water-campaign/', 'Free water advertising'],
         '/(private label|own brand|own water brand|oem)/' => ['/private-label-water/', 'Private label water manufacturer'],
         '/(sustainab|eco|plastic|biodegrad|recycl|green)/' => ['/sustainability/', 'Sustainable water packaging'],
@@ -335,9 +341,10 @@ function gtp_related_posts($id, $n = 3) {
 add_action('wp_head', function () { ob_start(); }, -10000);
 add_action('wp_head', function () {
 	$head = ob_get_clean();
-	echo preg_replace(
+	$clean = preg_replace(
 		'#<script[^>]*application/ld\+json[^>]*>(?:(?!</script>).)*?aggregateRating(?:(?!</script>).)*?</script>#is',
 		'',
 		$head
 	);
+	echo $clean === null ? $head : $clean; // a regex error must never blank the head
 }, 10000);
