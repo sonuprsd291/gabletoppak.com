@@ -193,14 +193,21 @@ function gtp_seo_override() {
             'title' => 'Aseptic Cartons vs Non-Aseptic Gable Top: Which to Choose? | Gable Top Pak',
             'desc'  => 'Aseptic vs non-aseptic cartons explained: how each is filled, the products each suits, and how to choose the right carton for your drink or brand.',
         ],
+        // 22 Dec 2026: rewritten articles, titles unchanged. The old descriptions promised dairy and a microplastics benefit
+        'gable-top-carton-manufacturers-in-india-the-future-of-sustainable-packaging-solutions' => [
+            'desc'  => 'Gable top carton manufacturers in India: what they do, how to compare them, and what to check on minimum order, printing and filling before you choose.',
+        ],
+        'reducing-microplastics-why-gable-top-cartons-are-better-than-plastic-water-bottles' => [
+            'desc'  => 'Is carton water free from microplastics? See what a lab study found in cartons, PET and glass bottles, and how to reduce microplastics in your water.',
+        ],
     ];
     return $o[get_post_field('post_name', get_queried_object_id())] ?? null;
 }
 foreach (['rank_math/frontend/title', 'rank_math/opengraph/facebook/og_title', 'rank_math/opengraph/twitter/title', 'pre_get_document_title'] as $hook) {
-    add_filter($hook, function ($v) { $o = gtp_seo_override(); return $o ? $o['title'] : $v; }, 99);
+    add_filter($hook, function ($v) { $o = gtp_seo_override(); return $o['title'] ?? $v; }, 99);
 }
 foreach (['rank_math/frontend/description', 'rank_math/opengraph/facebook/og_description', 'rank_math/opengraph/twitter/description'] as $hook) {
-    add_filter($hook, function ($v) { $o = gtp_seo_override(); return $o ? $o['desc'] : $v; }, 99);
+    add_filter($hook, function ($v) { $o = gtp_seo_override(); return $o['desc'] ?? $v; }, 99);
 }
 
 /*
