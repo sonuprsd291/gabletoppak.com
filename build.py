@@ -24,11 +24,11 @@ ORG = {
     "name": "Gable Top Pak", "alternateName": ["GableTopPak", "Gable TopPak", "GabletopPak", "Gable Top Packaging", "Gable Top Packaging Pvt. Ltd."],
     "url": BASE + "/", "logo": LOGO, "image": OG,
     "slogan": "The Goodness Canvas",
-    "description": "Gable Top Pak manufactures and co-packs paperboard gable top cartons for water, dairy, edible oil and liquid soap, including white-label water for hotels, restaurants, cafés and events.",
+    "description": "Gable Top Pak makes white-label and private-label water in paperboard gable top cartons: packaged drinking water, natural mineral water and alkaline water, printed with the buyer's brand and supplied filled, for hotels, restaurants, cafés, weddings, events, offices and water brands. It also fills edible oil, liquid soap and dry food for brands.",
     "email": "sales@gabletoppak.com",
     "telephone": "+91-93111-05047",
     "address": [
-        {"@type": "PostalAddress", "streetAddress": "Unit No. 582, Vegas Mall, Sector 14, Dwarka", "addressLocality": "New Delhi", "postalCode": "110078", "addressCountry": "IN"},
+        {"@type": "PostalAddress", "streetAddress": "Unit No. 582, Vegas Mall, Plot No. 6, Sector 14, Dwarka", "addressLocality": "New Delhi", "postalCode": "110078", "addressCountry": "IN"},
         {"@type": "PostalAddress", "streetAddress": "P O Box 932, Office C1-1F-SF5249", "addressLocality": "Ajman", "addressCountry": "AE"},
     ],
     "contactPoint": [
@@ -36,7 +36,7 @@ ORG = {
         {"@type": "ContactPoint", "contactType": "sales", "telephone": "+971-52-529-7007", "email": "sales@gabletoppak.com", "areaServed": "AE", "availableLanguage": ["en"]},
     ],
     "sameAs": ["https://www.instagram.com/gabletoppak/", "https://www.linkedin.com/company/gabletop-pak/"],
-    "knowsAbout": ["Gable top cartons", "Paperboard packaging", "White-label water", "Private-label water", "Co-packing", "Sustainable packaging", "Non-aseptic dairy cartons"],
+    "knowsAbout": ["Gable top cartons", "Paper water bottles", "White-label water", "Private-label water", "Packaged drinking water", "Natural mineral water", "Alkaline water", "Contract manufacturing", "Co-packing"],
 }
 WEBSITE = {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "Gable Top Pak", "publisher": {"@id": BASE + "/#org"}, "inLanguage": "en"}
 
