@@ -323,3 +323,21 @@ function gtp_related_posts($id, $n = 3) {
     set_transient($key, $ids, 12 * HOUR_IN_SECONDS);
     return $ids;
 }
+
+/*
+ * 22 Dec 2026: strip the made-up "4.9 from 9,074 reviews" rating.
+ * A code snippet stored in the database (not this theme) prints a Product +
+ * AggregateRating JSON-LD block in wp_head on every post and the 404 page.
+ * There are no real reviews behind it, so any JSON-LD block that carries
+ * aggregateRating is removed from the head output. Owner's rule: rating markup
+ * only from real, citable reviews.
+ */
+add_action('wp_head', function () { ob_start(); }, -10000);
+add_action('wp_head', function () {
+	$head = ob_get_clean();
+	echo preg_replace(
+		'#<script[^>]*application/ld\+json[^>]*>(?:(?!</script>).)*?aggregateRating(?:(?!</script>).)*?</script>#is',
+		'',
+		$head
+	);
+}, 10000);
