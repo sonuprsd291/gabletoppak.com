@@ -33,7 +33,8 @@ Redirect 301 /restaurant-water/ /white-label-carton-water-for-restaurants/
 Redirect 301 /cafe-water/ /white-label-carton-water-for-cafes/
 Redirect 301 /corporate-water/ /white-label-carton-water-for-corporate/
 Redirect 301 /events-water/ /white-label-carton-water-for-events/
-Redirect 301 /white-label-water-bottles-in-delhi-build-your-own-brand-easily/ /white-label-water-bottles-delhi/
+# 22 Dec 2026: the old Delhi post ranked only for generic white label terms (no Delhi searches), so it points to the white label hub, not the Delhi page
+Redirect 301 /white-label-water-bottles-in-delhi-build-your-own-brand-easily/ /white-label-carton-water/
 Redirect 301 /white-label-water-bottles-in-kerala-custom-branding-private-label-packaging/ /white-label-water-bottles-kerala/
 Redirect 301 /best-private-label-bottled-water-manufacturer-in-karnataka-for-growing-brands/ /white-label-water-bottles-bengaluru/
 # City pages renamed to keyword URLs (owner, 20 Nov 2026)
@@ -50,7 +51,7 @@ Redirect 301 /water-supplier-himachal-pradesh/ /white-label-water-bottles-himach
 # MetForm removed: its form page goes to the contact page
 Redirect 301 /metform-form/contact-form/ /contact/
 Redirect 301 /paper-boxes-and-gable-top-packaging-the-future-of-sustainable-water-packaging/ /paper-bottles-and-gable-top-packaging-the-future-of-sustainable-water-packaging/
-Redirect 301 /white-label-water-bottles-in-dehi-build-your-own-brand-easily/ /white-label-water-bottles-delhi/
+Redirect 301 /white-label-water-bottles-in-dehi-build-your-own-brand-easily/ /white-label-carton-water/
 ErrorDocument 404 /404.html
 
 <IfModule mod_expires.c>
