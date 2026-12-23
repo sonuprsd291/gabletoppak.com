@@ -17,6 +17,16 @@ SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 BASE = "https://gabletoppak.com"
 MODIFIED = "2026-11-16"
 OG = BASE + "/assets/img/og-gable-top-pak.jpg"
+# Preview image for the main water pages: one carton with our own name on it, so AI answers and
+# link previews do not show a mixed product range or another brand (owner, 23 Dec 2026).
+# The carton sits in the centre so square and portrait crops still show the name.
+OG_WATER = "/assets/img/og-launch-your-water-brand.jpg"
+OG_WATER_ALT = "White Gable Top Pak paper water carton with the words: You bring the brand. We fill the water."
+# Text shown only when a link is shared. The search title and description stay as set on each page.
+OG_WATER_TITLE = "Launch your own water brand | Gable Top Pak"
+OG_WATER_DESC = ("You bring the name and design. We print the cartons, fill them with mineral, drinking or alkaline water "
+                 "and deliver them ready to sell. Get a quote.")
+OG_WATER_PAGES = {"/", "/water-in-gabletop-pak/", "/white-label-carton-water/", "/contract-manufacturing/"}
 LOGO = BASE + "/assets/img/logo/gable-top-pak-logo-registered-white.png"
 
 ORG = {
@@ -58,12 +68,15 @@ def faq_html(items, heading=None):
 
 
 def schema_for(page, url):
-    graph = [ORG, WEBSITE]
+    og = page.get("og")
+    graph = [{**ORG, "image": BASE + og} if og else ORG, WEBSITE]
     crumbs = page.get("crumbs") or []
     webpage = {
         "@type": page.get("pageType", "WebPage"), "@id": url + "#webpage", "url": url, "name": page["title"],
         "description": page["desc"], "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#org"},
-        "inLanguage": "en", "dateModified": page.get("modified", MODIFIED), "primaryImageOfPage": BASE + page.get("image", "/assets/img/og-gable-top-pak.jpg"),
+        "inLanguage": "en", "dateModified": page.get("modified", MODIFIED), "primaryImageOfPage": {
+            "@type": "ImageObject", "url": BASE + og, "contentUrl": BASE + og, "width": 1200, "height": 630, "caption": page["og_alt"],
+        } if og else BASE + page.get("image", "/assets/img/og-gable-top-pak.jpg"),
         "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer", "h1"]},
     }
     if crumbs:
@@ -163,6 +176,9 @@ def with_enquire(page):
 def render(page, body):
     with_enquire(page)
     slug = page["slug"]
+    if slug in OG_WATER_PAGES:
+        page["og"], page["og_alt"] = OG_WATER, OG_WATER_ALT
+        page["og_title"], page["og_desc"] = OG_WATER_TITLE, OG_WATER_DESC
     url = BASE + slug
     shell = partial("shell")
     body = expand(body, page).replace("{{crumbs}}", crumbs_html(page))
@@ -170,7 +186,9 @@ def render(page, body):
     preload = "".join(f'<link rel="preload" as="image" href="{p}">' for p in page.get("preload", []))
     rep = {
         "{{title}}": html.escape(page["title"], quote=True), "{{desc}}": html.escape(page["desc"], quote=True), "{{url}}": url, "{{robots}}": robots,
-        "{{og}}": BASE + page["og"] if page.get("og") else OG, "{{schema}}": schema_for(page, url), "{{body_class}}": page.get("bodyClass", ""),
+        "{{og_title}}": html.escape(page.get("og_title", page["title"]), quote=True), "{{og_desc}}": html.escape(page.get("og_desc", page["desc"]), quote=True),
+        "{{og}}": BASE + page["og"] if page.get("og") else OG, "{{og_alt}}": f'\n<meta property="og:image:alt" content="{html.escape(page["og_alt"], quote=True)}">' if page.get("og_alt") else "",
+        "{{schema}}": schema_for(page, url), "{{body_class}}": page.get("bodyClass", ""),
         "{{preload}}": preload, "{{asset_v}}": asset_version(), "{{header}}": partial("header") if not page.get("bare") else partial("header-bare"),
         "{{footer}}": partial("footer") + partial("mobile-bar") if not page.get("bare") else partial("footer-bare"), "{{main}}": body, "{{theme}}": page.get("theme", "#0b0d0c"),
     }
