@@ -634,9 +634,8 @@ async function initSpinner(canvas) {
 async function initWater(canvas) {
   const sec = canvas.closest('[data-wport]');
   const PANELS = [
-    // Kevala Niru only in this section (owner, 4 Dec 2026)
     { lead: 'knVol', sat: ['knArt', 'knSah'] },
-    { lead: 'baMin', sat: ['knArt'] },
+    { lead: 'baMin', sat: ['baMin'] }, // one brand per slide (owner, 26 Dec 2026)
     { lead: 'akLav', sat: ['akPurple'] },
     { lead: 'akPh', sat: ['akVert', 'akPurple'] },
     { lead: 'knVol', sat: ['knArt'] },
