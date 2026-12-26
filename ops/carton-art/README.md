@@ -1,6 +1,5 @@
 # Branded water carton art
-
-Made-up example brands for the use-case pages (6 cartons).
+Made-up example brands for the use-case pages (14 cartons), plus `relabel.py`, which corrects the print on finished pictures.
 
 1. Copy the four font files from site/assets/fonts/ next to panels.html.
 2. `node shoot.js` renders each front and side panel (780 x 2106) from panels.html.

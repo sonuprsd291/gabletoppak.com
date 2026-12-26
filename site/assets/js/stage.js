@@ -22,12 +22,22 @@ const SKUS = {
   wedding:  { file: 'wedding-water-carton-v2.webp', W: 704, H: 1423, x0: 0, y0: 0, c: { LT: [14, 288], MT: [205, 277], RT: [690, 284], LB: [14, 1354], MB: [205, 1409], RB: [690, 1384] }, top: '#d8958a', name: 'Ananya & Rohan', kind: 'Wedding water' },
   hotel:    { file: 'hotel-water-carton-v2.webp', W: 703, H: 1451, x0: 0, y0: 0, c: { LT: [15, 288], MT: [213, 281], RT: [688, 294], LB: [15, 1390], MB: [213, 1438], RB: [688, 1407] }, top: '#ded6d7', name: 'Hotel Nº1', kind: 'Hotel water' },
   restaurant:{ file: 'restaurant-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#a33510', name: 'Tandoor House', kind: 'Restaurant water' },
-  cafe:     { file: 'cafe-water-carton-v2.webp', W: 708, H: 1398, x0: 0, y0: 0, c: { LT: [12, 290], MT: [163, 295], RT: [693, 303], LB: [12, 1329], MB: [163, 1385], RB: [693, 1351] }, top: '#c1c1c1', name: 'Café', kind: 'Cafe water' },
+  cafe:     { file: 'cafe-water-carton-3d.webp', W: 708, H: 1398, x0: 0, y0: 0, c: { LT: [12, 290], MT: [163, 295], RT: [693, 303], LB: [12, 1329], MB: [163, 1385], RB: [693, 1351] }, top: '#c1c1c1', name: 'Café', kind: 'Cafe water' },
   corporate: { file: 'corporate-water-carton-v2.webp', W: 714, H: 1419, x0: 0, y0: 0, c: { LT: [13, 296], MT: [196, 278], RT: [700, 284], LB: [13, 1358], MB: [196, 1406], RB: [700, 1380] }, top: '#8e96a4', name: 'Corporate', kind: 'Corporate water' },
   run:      { file: 'run-water-carton-v2.webp', W: 707, H: 1423, x0: 0, y0: 0, c: { LT: [13, 297], MT: [193, 273], RT: [694, 278], LB: [13, 1370], MB: [193, 1410], RB: [694, 1382] }, top: '#d1ccd0', name: 'Event & Sports', kind: 'Event water' },
   fest:     { file: 'fest-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#1d1033', name: 'Neon Fields', kind: 'Festival water' },
   spa:      { file: 'spa-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#5f8a74', name: 'The Palms Spa', kind: 'Alkaline water' },
   mira:     { file: 'private-label-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#0b5c72', name: 'Mira Springs', kind: 'Private label water' },
+  // Second and third designs for the use-case heroes, so each page shows cartons for one kind of business (26 Dec 2026)
+  mehendi: { file: 'mehendi-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#2f5b21', name: 'Mehendi & Sangeet', kind: 'Wedding water' },
+  welcome: { file: 'welcome-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#202c45', name: 'Udaipur', kind: 'Wedding water' },
+  banquet: { file: 'banquet-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#124a40', name: 'The Palms', kind: 'Hotel water' },
+  delivery: { file: 'delivery-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#1e1511', name: 'Tandoor House', kind: 'Restaurant water' },
+  chain: { file: 'chain-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#c5791a', name: 'Tandoor House', kind: 'Restaurant water' },
+  counter: { file: 'counter-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#4a3123', name: 'brew bay', kind: 'Cafe water' },
+  takeaway: { file: 'takeaway-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#4a3123', name: 'brew bay', kind: 'Cafe water' },
+  conference: { file: 'conference-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#172960', name: 'Summit 2027', kind: 'Conference water' },
+  csr: { file: 'csr-water-carton.webp', W: 704, H: 1580, x0: 38, y0: 42, top: '#172960', name: 'Summit Partners', kind: 'Corporate water' },
   savora:   { file: 'savora-shampoo-carton-v2.webp', W: 567, H: 1420, x0: 0, y0: 0, c: { LT: [12, 265], MT: [170, 246], RT: [553, 269], LB: [12, 1366], MB: [170, 1406], RB: [553, 1389] }, top: '#d5d0c8', name: 'Body Soap', kind: 'Body wash' },
   // Kevala Niru (owner, 4 Dec 2026): flat side + front panels laid side by side, so the faces map 1:1
   knArt:    { file: 'kevala-niru-artesian-3d.webp', W: 1280, H: 1400, x0: 0, y0: 0, c: { LT: [0, 0], MT: [640, 0], RT: [1280, 0], LB: [0, 1400], MB: [640, 1400], RB: [1280, 1400] }, top: '#eef1f3', name: 'Kevala Niru', kind: 'Artesian water' },
@@ -637,7 +647,7 @@ async function initWater(canvas) {
     { lead: 'knVol', sat: ['knArt', 'knSah'] },
     { lead: 'baMin', sat: ['baMin'] }, // one brand per slide (owner, 26 Dec 2026)
     { lead: 'akLav', sat: ['akPurple'] },
-    { lead: 'akPh', sat: ['akVert', 'akPurple'] },
+    { lead: 'akPh', sat: ['akVert', 'akPh'] },
     { lead: 'knVol', sat: ['knArt'] },
   ];
   const stage = new Stage(canvas, { dist: 11 });
