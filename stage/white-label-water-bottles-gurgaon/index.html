@@ -23,15 +23,16 @@
 <meta name="twitter:image" content="https://gabletoppak.com/assets/img/og-gable-top-pak.jpg">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-100-900.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-400-900-v2.woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/fonts.css?v=bf618d7b4a">
-<link rel="stylesheet" href="/assets/css/site.css?v=bf618d7b4a">
+<style>@font-face {font-family: 'Archivo';font-style: normal;font-weight: 400 900;font-stretch: 62% 100%;font-display: swap;src: url(/assets/fonts/Archivo-400-900-v2.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {font-family: 'DM Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/DMMono-400.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {font-family: 'DM Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/DMMono-500.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {font-family: 'Fraunces';font-style: italic;font-weight: 300;font-display: swap;src: url(/assets/fonts/Fraunces-300-v2.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
+<link rel="stylesheet" href="/assets/css/site.css?v=f0144602ce">
 <script>
 (function(){var d=document.documentElement,c='js';
 var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var g=false;try{var t=document.createElement('canvas');g=!!(window.WebGLRenderingContext&&(t.getContext('webgl2')||t.getContext('webgl')))}catch(e){}
+var g=!!window.WebGL2RenderingContext;
 var q=location.search,n=navigator;if(/[?&]nomotion/.test(q))m=true;if(/[?&]no3d/.test(q)||(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2))g=false;
+if(window.matchMedia&&matchMedia('(orientation: landscape) and (max-height: 480px)').matches)g=false;
 if(!m)c+=' motion';if(!m&&g)c+=' has-3d';d.className=c;
 setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 </script>
@@ -42,7 +43,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 <div class="wipe" aria-hidden="true"></div>
 <header class="nav" data-nav>
   <a class="nav__logo" href="/" aria-label="Gable Top Pak home">
-    <img src="/assets/img/logo/gable-top-pak-logo-registered-white.png" alt="Gable Top Pak" width="800" height="145">
+    <img src="/assets/img/logo/gable-top-pak-logo-white-400.webp" alt="Gable Top Pak" width="400" height="72">
   </a>
   <a class="nav__eco" href="/sustainability/" aria-label="Sustainability"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C10 3 4 8 4 15c0 2 .6 3.8 1.6 5.2C7 14 11 10 16 8c-4 3-7.4 7-8.6 12.6 1 .3 2 .4 3 .4C18 21 21 13 20 3Z" fill="currentColor"/></svg><span class="eco__words" aria-hidden="true"><span>Sustainability</span><span lang="hi">जल सेवा, वृक्ष सेवा</span><span lang="sa">वृक्षो रक्षति रक्षितः</span><span lang="sa">जलदानं महादानम्</span></span></a>
   <nav class="nav__links" aria-label="Main">
@@ -58,7 +59,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
     <div class="nav__drop">
       <button type="button" aria-expanded="false" aria-controls="mega-uses">White labeling <i aria-hidden="true"></i></button>
       <div class="mega mega--uses" id="mega-uses">
-        <a class="mega__main mega__hub" href="/white-label-carton-water/" style="--c:#dff36b"><em>Overview</em><img src="/assets/img/cartons/blank-gable-top-pak-logo-carton.webp" alt="" loading="lazy" width="704" height="1580"><b>White labeling</b><span>Your brand on our water: design, filling and delivery</span></a>
+        <a class="mega__main mega__hub" href="/white-label-carton-water/" style="--c:#dff36b"><em>Overview</em><img src="/assets/img/cartons/blank-gable-top-pak-logo-carton.webp" srcset="/assets/img/cartons/m/blank-gable-top-pak-logo-carton.webp 480w, /assets/img/cartons/blank-gable-top-pak-logo-carton.webp 704w" sizes="(max-width: 800px) 40vw, 400px" alt="" loading="lazy" width="704" height="1580"><b>White labeling</b><span>Your brand on our water: design, filling and delivery</span></a>
         <a href="/white-label-carton-water-for-weddings/" style="--c:#e8359b"><img src="/assets/img/cartons/m/wedding-water-carton-v2.webp" alt="" loading="lazy" width="480" height="970"><b>Weddings</b><span>Names, monogram, date</span></a>
         <a href="/white-label-carton-water-for-hotels/" style="--c:#0e9fd8"><img src="/assets/img/cartons/m/hotel-water-carton-v2.webp" alt="" loading="lazy" width="480" height="991"><b>Hotels</b><span>Rooms, banquets, spas</span></a>
         <a href="/white-label-carton-water-for-restaurants/" style="--c:#7a1209"><img src="/assets/img/cartons/m/restaurant-water-carton.webp" alt="" loading="lazy" width="480" height="1077"><b>Restaurants</b><span>Logo and menu QR</span></a>
@@ -163,7 +164,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
   </div>
   <div class="ahero__stage">
     <canvas data-stage="spinner" data-cartons="hotel,wedding,corporate" aria-hidden="true"></canvas>
-    <img class="ahero__fallback" src="/assets/img/cartons/hotel-water-carton-v2.webp" width="703" height="1451" alt="Gurgaon water in a gable top carton" fetchpriority="high">
+    <img class="ahero__fallback" src="/assets/img/cartons/hotel-water-carton-v2.webp" srcset="/assets/img/cartons/m/hotel-water-carton-v2.webp 480w, /assets/img/cartons/hotel-water-carton-v2.webp 703w" sizes="(max-width: 800px) 160px, 400px" width="703" height="1451" alt="Gurgaon water in a gable top carton" fetchpriority="high">
   </div>
 </section>
 
@@ -307,7 +308,8 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/js/config.js?v=bf618d7b4a" defer></script>
-<script src="/assets/js/main.js?v=bf618d7b4a" defer></script>
+<script src="/assets/js/config.js?v=f0144602ce" defer></script>
+<script src="/assets/js/main.js?v=f0144602ce" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/wp-*"}},{"not":{"href_matches":"/thank-you/*"}},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

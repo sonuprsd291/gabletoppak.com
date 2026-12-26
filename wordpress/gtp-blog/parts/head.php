@@ -7,12 +7,13 @@
 <meta name="theme-color" content="#f3efe6">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-100-900.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-400-900-v2.woff2" crossorigin>
 <script>
 (function(){var d=document.documentElement,c='js';
 var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var g=false;try{var t=document.createElement('canvas');g=!!(window.WebGLRenderingContext&&(t.getContext('webgl2')||t.getContext('webgl')))}catch(e){}
+var g=!!window.WebGL2RenderingContext;
 var q=location.search,n=navigator;if(/[?&]nomotion/.test(q))m=true;if(/[?&]no3d/.test(q)||(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2))g=false;
+if(window.matchMedia&&matchMedia('(orientation: landscape) and (max-height: 480px)').matches)g=false;
 if(!m)c+=' motion';if(!m&&g)c+=' has-3d';d.className=c;
 setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 </script>

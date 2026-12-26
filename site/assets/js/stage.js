@@ -131,7 +131,7 @@ function makeCarton(tex, top, uvFront, uvSide) {
 
 function skuCarton(key, tex) {
   const k = SKUS[key];
-  const uv = ([x, y]) => [(k.x0 + x) / k.W, 1 - (k.y0 + y) / k.H];
+  const uv = ([x, y]) => [(k.x0 + x) / k.W, (k.y0 + y) / k.H]; // from the top: prints load unflipped (loadTextures)
   const F = k.c || C; // client mockups (Nov 2026) carry their own measured face corners
   const g = makeCarton(tex, k.top, [F.MT, F.RT, F.RB, F.MB].map(uv), [F.LT, F.MT, F.MB, F.LB].map(uv));
   g.userData.key = key;
@@ -139,6 +139,9 @@ function skuCarton(key, tex) {
 }
 
 /* ---------- Stage: renderer + camera + loop ---------- */
+const PHONE = innerWidth < 800;
+let lastMove = performance.now();
+['scroll', 'pointermove', 'pointerdown'].forEach(e => addEventListener(e, () => { lastMove = performance.now(); }, { passive: true }));
 class Stage {
   constructor(canvas, { dist = 13, fov = 28, fallback = null } = {}) {
     this.canvas = canvas;
@@ -181,6 +184,9 @@ class Stage {
     const t = this.clock.getElapsedTime();
     this.sheen.position.x = Math.sin(t * 0.5) * 7;
     for (const f of this.ticks) f(t);
+    // Phones: 30 drawings a second are enough while nobody is scrolling or touching; full speed otherwise.
+    this.n = (this.n || 0) + 1;
+    if (PHONE && this.painted && this.n % 2 && performance.now() - lastMove > 400) return;
     this.renderer.render(this.scene, this.camera);
     if (!this.painted) {
       this.painted = true; performance.mark('gtp-first-3d-frame');
@@ -209,14 +215,19 @@ class Stage {
 }
 
 function loadTextures(stage, keys, onEach) {
-  const loader = new THREE.TextureLoader();
+  // Decode off the main thread where the browser can, so scrolling does not stall while prints arrive.
+  const bmp = typeof createImageBitmap === 'function' && new THREE.ImageBitmapLoader();
+  if (bmp) bmp.setOptions({ premultiplyAlpha: 'none' });
+  const plain = new THREE.TextureLoader();
+  const load = (url, ok, fail) => (bmp ? bmp.load(url, im => ok(new THREE.Texture(im)), undefined, () => plain.load(url, ok, undefined, fail)) : plain.load(url, ok, undefined, fail));
   const aniso = Math.min(4, stage.renderer.capabilities.getMaxAnisotropy());
   return Promise.all(keys.map(k => new Promise(res => {
-    loader.load(IMG + SKUS[k].file, t => {
+    load(IMG + SKUS[k].file, t => {
+      t.flipY = false; t.needsUpdate = true;
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; t.generateMipmaps = true;
       stage.renderer.initTexture(t); // upload as each arrives, not all in one long freeze at the first frame
       onEach && onEach(); res([k, t]);
-    }, undefined, () => { onEach && onEach(); res([k, null]); });
+    }, () => { onEach && onEach(); res([k, null]); });
   }))).then(pairs => Object.fromEntries(pairs));
 }
 
@@ -578,7 +589,7 @@ async function initHome(canvas) {
       }
     }
     if (callouts && (mobile || !sheets.visible)) callouts.style.opacity = 0;
-    document.documentElement.style.setProperty('--anat', S.anat.toFixed(3));
+    if (window.GTP) window.GTP.anat = +S.anat.toFixed(3);
   });
   tmpQ.identity();
   stage.start();
@@ -758,9 +769,9 @@ function drawFace(x, s, side) {
 
 async function initConfigurator(root) {
   const canvas = root.querySelector('canvas');
-  const stage = new Stage(canvas, { dist: 11 });
+  const stage = new Stage(canvas, { dist: 11, fallback: root.querySelector('.conf__fallback') });
   stage.observe(canvas);
-  const art = document.createElement('canvas'); art.width = ART * 2; art.height = ART * 2;
+  const art = document.createElement('canvas'); const K = PHONE ? 0.5 : 1; art.width = ART * 2 * K; art.height = ART * 2 * K;
   const ctx = art.getContext('2d');
   const tex = new THREE.CanvasTexture(art);
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = stage.renderer.capabilities.getMaxAnisotropy();
@@ -777,9 +788,12 @@ async function initConfigurator(root) {
     product: qs.get('product') || root.dataset.product || 'water',
     size: qs.get('size') || '500',
     logo: null,
+    ...((window.GTP && window.GTP.mock) || {}), // chosen while the 3D was still loading
   };
+  { const typed = root.querySelector('[name=brand]'); if (typed && typed.value) state.brand = typed.value; }
   const SCALE = { 250: 0.7, 300: 0.74, 330: 0.76, 500: 0.84, 600: 0.88, 750: 0.93, 1000: 1 };
   const paint = () => {
+    ctx.setTransform(K, 0, 0, K, 0, 0);
     ctx.save(); drawFace(ctx, state, false); ctx.restore();
     ctx.save(); ctx.translate(ART, 0); ctx.beginPath(); ctx.rect(0, 0, ART, ART * 2); ctx.clip(); drawFace(ctx, state, true); ctx.restore();
     tex.needsUpdate = true;
@@ -841,12 +855,8 @@ async function initConfigurator(root) {
   stage.start();
 }
 
-export function boot() {
-  const jobs = [];
-  const home = document.querySelector('canvas[data-stage="home"]');
-  if (home) jobs.push(initHome(home));
-  document.querySelectorAll('canvas[data-stage="spinner"]').forEach(c => jobs.push(initSpinner(c)));
-  document.querySelectorAll('canvas[data-stage="water"]').forEach(c => jobs.push(initWater(c)));
-  document.querySelectorAll('[data-configurator]').forEach(r => jobs.push(initConfigurator(r)));
-  return Promise.all(jobs);
+// main.js calls this once per canvas or configurator, when that one comes near the screen.
+export function boot(el) {
+  if (el.matches('[data-configurator]')) return initConfigurator(el);
+  return ({ home: initHome, spinner: initSpinner, water: initWater })[el.dataset.stage](el);
 }
