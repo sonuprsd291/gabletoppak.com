@@ -259,7 +259,7 @@ ALKALINE = {
     'range_title': 'Alkaline or naturally alkaline: choose your water',
     'range': [('Alkaline water',
                'Purified water with minerals added to lift the pH above neutral. A consistent pH, batch to batch.',
-               IMG + 'alkind-lavender-alkaline-water-carton.webp', 'Alkaline water carton', '#9b8fc4', ''),
+               IMG + 'alkaline-water-carton.webp', 'Alkaline water carton', '#9b8fc4', ''),
               ('Naturally alkaline water',
                'Alkaline at the source, from the minerals it gathers underground. Nothing added, nothing adjusted.',
                IMG + 'alkind-naturally-alkaline-water-carton.webp', 'Naturally alkaline water carton', '#2c2433', ''),

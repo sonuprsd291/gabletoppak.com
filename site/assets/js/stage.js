@@ -644,9 +644,9 @@ async function initSpinner(canvas) {
 async function initWater(canvas) {
   const sec = canvas.closest('[data-wport]');
   const PANELS = [
-    { lead: 'knVol', sat: ['knArt', 'knSah'] },
+    { lead: 'aqua', sat: ['aqua'] }, // purified water: a carton that says packaged drinking water (26 Dec 2026)
     { lead: 'baMin', sat: ['baMin'] }, // one brand per slide (owner, 26 Dec 2026)
-    { lead: 'akLav', sat: ['akPurple'] },
+    { lead: 'spa', sat: ['spa'] }, // minerals added, so not a naturally alkaline carton
     { lead: 'akPh', sat: ['akVert', 'akPh'] },
     { lead: 'knVol', sat: ['knArt'] },
   ];
