@@ -134,7 +134,7 @@ if __name__ == '__main__':
     t = (np.arange(r.shape[1]) / (r.shape[1] - 1))[None, :, None]
     left, right = a[280:356, 188:195, :3].mean(1, keepdims=True), a[280:356, 314:321, :3].mean(1, keepdims=True)
     a[280:356, 196:313, :3] = left * (1 - t) + right * t
-    save(a, CART + "cafe-water-carton-3d.webp", "RGBA", False)
+    save(a, CART + "cafe-water-carton-3d.webp", "RGBA")
 
     # Home hero still: the same three cartons stand in the group picture, so carry the new side panels across
     import sys; sys.stdout.reconfigure(line_buffering=True)
