@@ -23,15 +23,16 @@
 <meta name="twitter:image" content="https://gabletoppak.com/assets/img/og-gable-top-pak.jpg">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-100-900.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-400-900-v2.woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/fonts.css?v=bf618d7b4a">
-<link rel="stylesheet" href="/assets/css/site.css?v=bf618d7b4a">
+<style>@font-face {font-family: 'Archivo';font-style: normal;font-weight: 400 900;font-stretch: 62% 100%;font-display: swap;src: url(/assets/fonts/Archivo-400-900-v2.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {font-family: 'DM Mono';font-style: normal;font-weight: 400;font-display: swap;src: url(/assets/fonts/DMMono-400.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {font-family: 'DM Mono';font-style: normal;font-weight: 500;font-display: swap;src: url(/assets/fonts/DMMono-500.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {font-family: 'Fraunces';font-style: italic;font-weight: 300;font-display: swap;src: url(/assets/fonts/Fraunces-300-v2.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
+<link rel="stylesheet" href="/assets/css/site.css?v=f0144602ce">
 <script>
 (function(){var d=document.documentElement,c='js';
 var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var g=false;try{var t=document.createElement('canvas');g=!!(window.WebGLRenderingContext&&(t.getContext('webgl2')||t.getContext('webgl')))}catch(e){}
+var g=!!window.WebGL2RenderingContext;
 var q=location.search,n=navigator;if(/[?&]nomotion/.test(q))m=true;if(/[?&]no3d/.test(q)||(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2))g=false;
+if(window.matchMedia&&matchMedia('(orientation: landscape) and (max-height: 480px)').matches)g=false;
 if(!m)c+=' motion';if(!m&&g)c+=' has-3d';d.className=c;
 setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 </script>
@@ -42,7 +43,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 <div class="wipe" aria-hidden="true"></div>
 <header class="nav nav--bare" data-nav>
   <a class="nav__logo" href="/" aria-label="Gable Top Pak home">
-    <img src="/assets/img/logo/gable-top-pak-logo-registered-white.png" alt="Gable Top Pak" width="800" height="145">
+    <img src="/assets/img/logo/gable-top-pak-logo-white-400.webp" alt="Gable Top Pak" width="400" height="72">
   </a>
   <a class="nav__tel" href="tel:+919311105047">+91 93111 05047</a>
 </header>
@@ -261,7 +262,7 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
   <aside class="leadpage__side" aria-label="Live preview of your carton">
     <div class="conf__stage" data-cursor="Drag to spin">
       <canvas aria-label="3D preview of a gable top carton with your brand printed on it" role="img"></canvas>
-      <img class="conf__fallback" src="/assets/img/cartons/blank-gable-top-pak-logo-carton.webp" width="704" height="1580" alt="White gable top carton ready for your brand">
+      <img class="conf__fallback" src="/assets/img/cartons/blank-gable-top-pak-logo-carton.webp" srcset="/assets/img/cartons/m/blank-gable-top-pak-logo-carton.webp 480w, /assets/img/cartons/blank-gable-top-pak-logo-carton.webp 704w" sizes="(max-width: 800px) 160px, 400px" width="704" height="1580" alt="White gable top carton ready for your brand">
       <p class="conf__tag mono">Your carton, live</p>
     </div>
     <div class="leadpage__trust">
@@ -293,7 +294,8 @@ setTimeout(function(){if(!window.GTP)d.className='js'},4000)})();
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/js/config.js?v=bf618d7b4a" defer></script>
-<script src="/assets/js/main.js?v=bf618d7b4a" defer></script>
+<script src="/assets/js/config.js?v=f0144602ce" defer></script>
+<script src="/assets/js/main.js?v=f0144602ce" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/wp-*"}},{"not":{"href_matches":"/thank-you/*"}},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

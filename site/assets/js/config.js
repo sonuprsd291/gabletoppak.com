@@ -25,7 +25,15 @@ window.GTP_ADS_ID = 'AW-18567071674';
 // Derived: do not edit below this line
 (function (d) {
   window.dataLayer = window.dataLayer || [];
-  function load(src) { var s = d.createElement('script'); s.async = true; s.src = src; d.head.appendChild(s); }
+  function add(src) { var s = d.createElement('script'); s.async = true; s.src = src; d.head.appendChild(s); }
+  // Tags wait until the page has loaded and the browser is idle (or the visitor's first tap, scroll or key), so they never
+  // slow down the first view. Events fired earlier queue in dataLayer. The thank-you page counts leads: no waiting there.
+  var queue = [], go = /^\/thank-you\//.test(location.pathname);
+  function flush() { if (go) return; go = true; queue.splice(0).forEach(add); }
+  function load(src) { if (go) add(src); else queue.push(src); }
+  function idle() { if (window.requestIdleCallback) requestIdleCallback(flush, { timeout: 1500 }); else setTimeout(flush, 300); }
+  if (d.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+  ['pointerdown', 'scroll', 'keydown'].forEach(function (e) { addEventListener(e, flush, { once: true, passive: true }); });
   // Tags already on the page: WordPress blog pages load this file too, and may already print these tags from a plugin.
   function present(fragment) { return !!d.querySelector('script[src*="' + fragment + '"]'); }
   if (window.GTP_CRM_URL && !present('crm-track.js')) load(window.GTP_CRM_URL.replace(/\/+$/, '') + '/crm-track.js');

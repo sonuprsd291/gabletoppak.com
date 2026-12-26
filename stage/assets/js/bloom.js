@@ -83,7 +83,7 @@ async function init(section) {
 
   scene.add(new THREE.HemisphereLight(0xf3efe6, 0x0b0d0c, 1.3));
   const key = new THREE.DirectionalLight(0xfff4dc, 2.2); key.position.set(5, 10, 7); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 10, bottom: -4, near: 1, far: 30 });
+  key.shadow.mapSize.setScalar(small ? 1024 : 2048); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 10, bottom: -4, near: 1, far: 30 });
   key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02; scene.add(key);
   const rim = new THREE.DirectionalLight(0xdff24b, 1.3); rim.position.set(-6, 4, -7); scene.add(rim);
   const glow = new THREE.PointLight(0xdff24b, 0, 7, 2); glow.position.set(0, 0.6, 0); scene.add(glow);

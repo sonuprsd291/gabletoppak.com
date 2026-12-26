@@ -170,44 +170,47 @@
   /* ---------- 3D boot ---------- */
   function boot3D() {
     initTreeCalc();
-    // Homepage: one pak opens and grows ten trees (bloom.js, with the procedural carton in c3d.js)
-    if ($('[data-bloom]')) {
-      if (!has3D) $$('[data-bloom]').forEach(g => g.classList.add('grove--static'));
-      else {
-        const vb = ($('script[src*="/assets/js/main.js"]') || { src: '' }).src.split('?')[1];
-        import('./bloom.js' + (vb ? '?' + vb : '')).then(m => m.boot()).catch(err => {
-          console.error('Tree scene failed, showing the static version', err);
-          $$('[data-bloom]').forEach(g => g.classList.add('grove--static'));
-          if (window.ScrollTrigger) ScrollTrigger.refresh();
-        });
-      }
-    }
-    // Sustainability: Grow Billion Trees scroll scene (its own small Three.js scene, forest.js)
-    if ($('[data-grove]')) {
-      if (!has3D) $$('[data-grove]').forEach(g => g.classList.add('grove--static'));
-      else {
-        const vf = ($('script[src*="/assets/js/main.js"]') || { src: '' }).src.split('?')[1];
-        import('./forest.js' + (vf ? '?' + vf : '')).then(m => m.boot()).catch(err => {
-          console.error('Tree scene failed, showing the static version', err);
-          $$('[data-grove]').forEach(g => g.classList.add('grove--static'));
-          if (window.ScrollTrigger) ScrollTrigger.refresh();
-        });
-      }
-    }
-    if (!has3D) return;
-    if (!$('[data-stage],[data-configurator]')) return;
-    // stage.js gets the same version as main.js, so browsers never mix an old file with a new one.
     const v = ($('script[src*="/assets/js/main.js"]') || { src: '' }).src.split('?')[1];
-    // The 3D library is large: load it after the page has painted, so text and the hero image come first.
-    const go = () => {
-      import('./stage.js' + (v ? '?' + v : '')).then(m => m.boot()).catch(err => {
+    const file = name => import('./' + name + (v ? '?' + v : '')); // same version as main.js, so old and new files never mix
+    const idle = fn => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 800 }) : setTimeout(fn, 200));
+    // The page paints first. Then 3D starts: at once on computers; on phones at the first touch or scroll, or after 3.5 s,
+    // so the phone's processor is free while people read the headline. Still images hold the place until then.
+    const ready = new Promise(res => {
+      const loaded = () => {
+        if (innerWidth > 820) return idle(res);
+        const evs = ['pointerdown', 'scroll', 'keydown'];
+        const start = () => { evs.forEach(e => removeEventListener(e, start)); clearTimeout(timer); idle(res); };
+        const timer = setTimeout(start, 3500);
+        evs.forEach(e => addEventListener(e, start, { passive: true }));
+      };
+      if (d.readyState === 'complete') loaded(); else addEventListener('load', loaded, { once: true });
+    });
+    // Each scene loads when it is about 1.5 screens away, not all together at page load.
+    const near = (el, fn) => ready.then(() => {
+      if (!('IntersectionObserver' in window)) return fn();
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); idle(fn); } }, { rootMargin: '150% 0px' });
+      io.observe(el);
+    });
+    // Scroll-driven tree scenes: bloom.js on the homepage, forest.js on Sustainability
+    [['[data-bloom]', 'bloom.js'], ['[data-grove]', 'forest.js']].forEach(([sel, name]) => {
+      const els = $$(sel);
+      if (!els.length) return;
+      const still = () => { els.forEach(g => g.classList.add('grove--static')); if (window.ScrollTrigger) ScrollTrigger.refresh(); };
+      if (!has3D) return els.forEach(g => g.classList.add('grove--static'));
+      near(els[0], () => file(name).then(m => m.boot()).catch(err => { console.error('Tree scene failed, showing the static version', err); still(); }));
+    });
+    if (!has3D) return;
+    // Choices made on a mock-up before its 3D is ready are kept, and stage.js starts from them.
+    const early = window.GTP.mock = {};
+    d.addEventListener('gtp:mock-set', e => Object.assign(early, e.detail));
+    d.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-configurator] [data-set]'); if (b) early[b.dataset.set] = b.dataset.value; });
+    $$('canvas[data-stage],[data-configurator]').forEach(el => {
+      near(el.matches('canvas') ? el : $('canvas', el) || el, () => file('stage.js').then(m => m.boot(el)).catch(err => {
         console.error('3D stage failed, falling back to static imagery', err);
         root.classList.remove('has-3d');
         if (window.ScrollTrigger) ScrollTrigger.refresh();
-      });
-    };
-    const idle = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 800 }) : setTimeout(go, 200));
-    if (d.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+      }));
+    });
   }
 
   /* ---------- Tree calculator: 10 trees for every 1,000 paks (sustainability page) ---------- */
@@ -270,7 +273,7 @@
   function heroIn(delay = 0) {
     const lines = $$('[data-hero-line]');
     root.classList.add('hero-in');
-    if (!lines.length || !motion) return;
+    if (!lines.length || !motion || innerWidth <= 820) return; // phones: site.css moves the headline in without waiting for scripts
     lines.forEach(l => { const inner = l.innerHTML; l.innerHTML = `<span class="w" style="display:block"><span class="wi" style="display:block">${inner}</span></span>`; });
     gsap.from('[data-hero-line] .wi', { yPercent: 110, duration: 0.9, ease: 'expo.out', stagger: 0.08, delay });
     gsap.from('.hero__ui > *', { y: 20, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.05, delay: delay + 0.2 });
@@ -309,7 +312,7 @@
     $$('[data-reveal-group]').forEach(g => {
       gsap.to(g.children, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: g, start: 'top 88%', once: true } });
     });
-    $$('.ahero__copy .eyebrow, .ahero__copy .lede, .ahero__copy .hero__cta, .ahero__copy .crumbs, .phero .lede, .phero .eyebrow, .phero .hero__cta, .phero .crumbs').forEach((el, i) => {
+    if (innerWidth > 820) $$('.ahero__copy .eyebrow, .ahero__copy .lede, .ahero__copy .hero__cta, .ahero__copy .crumbs, .phero .lede, .phero .eyebrow, .phero .hero__cta, .phero .crumbs').forEach((el, i) => {
       gsap.from(el, { y: 22, opacity: 0, duration: 0.9, ease: 'power3.out', delay: 0.25 + i * 0.06 });
     });
     $$('.ahero__word').forEach(w => {
@@ -329,8 +332,11 @@
     $$('[data-marquee]').forEach(m => {
       const row = $('.marquee__row', m);
       const base = row.innerHTML; row.innerHTML = base.repeat(4);
-      let x = 0; const unit = () => row.scrollWidth / 4;
+      let x = 0, w = row.scrollWidth / 4, on = false; const unit = () => w;
+      new ResizeObserver(() => { w = row.scrollWidth / 4; }).observe(row);
+      new IntersectionObserver(([e]) => { on = e.isIntersecting; }, { rootMargin: '100px' }).observe(m);
       gsap.ticker.add(() => {
+        if (!on) return; // off screen: nothing to draw
         const v = lenis ? lenis.velocity : 0;
         x -= 0.9 + Math.abs(v) * 0.22;
         if (-x > unit()) x += unit();
@@ -412,16 +418,18 @@
       }
     }
 
-    /* anatomy list highlight follows --anat, written by the 3D stage */
+    /* anatomy list highlight follows GTP.anat, written by the 3D stage */
     const layers = $$('[data-layer]');
+    let lastAnat = -1;
     if (layers.length && has3D) gsap.ticker.add(() => {
-      const a = parseFloat(getComputedStyle(root).getPropertyValue('--anat')) || 0;
+      const a = window.GTP.anat || 0;
+      if (a === lastAnat) return; lastAnat = a;
       layers.forEach((l, i) => l.classList.toggle('is-on', a > 0.45 + i * 0.1 && a <= 0.55 + i * 0.1)); // matches the lift windows in stage.js
     });
 
     /* page wipe on internal navigation */
     const wipe = $('.wipe');
-    if (wipe) {
+    if (wipe && innerWidth > 820) { // phones open the next page straight away
       addEventListener('pageshow', () => gsap.set(wipe, { yPercent: 100 }));
       d.addEventListener('click', e => {
         const a = e.target.closest && e.target.closest('a[href]');
@@ -429,8 +437,8 @@
         const url = new URL(a.href, location.href);
         if (url.origin !== location.origin || url.hash || url.pathname === location.pathname) return;
         e.preventDefault();
-        gsap.to(wipe, { yPercent: -100 + 100, startAt: { yPercent: 100 }, duration: 0.5, ease: 'expo.inOut', onComplete: () => { location.href = a.href; } });
-        setTimeout(() => { location.href = a.href; }, 900);
+        gsap.to(wipe, { yPercent: -100 + 100, startAt: { yPercent: 100 }, duration: 0.3, ease: 'expo.inOut', onComplete: () => { location.href = a.href; } });
+        setTimeout(() => { location.href = a.href; }, 500);
       });
     }
 

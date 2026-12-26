@@ -59,7 +59,7 @@ def main():
 <meta name="theme-color" content="#f3efe6">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-100-900.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Archivo-400-900-v2.woff2" crossorigin>
 """ + head_script + """
 <?php wp_head(); ?>
 </head>

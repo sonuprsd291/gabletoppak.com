@@ -17,6 +17,14 @@ SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 BASE = "https://gabletoppak.com"
 MODIFIED = "2026-11-16"
 OG = BASE + "/assets/img/og-gable-top-pak.jpg"
+
+
+def fonts_css():
+    """fonts.css, inlined in the page head: one request less before the first paint."""
+    css = open(os.path.join(OUT, "assets", "css", "fonts.css"), encoding="utf8").read()
+    return re.sub(r"\s*\n\s*", "", css).replace("url(../fonts/", "url(/assets/fonts/")
+
+
 # Preview image for the main water pages: one carton with our own name on it, so AI answers and
 # link previews do not show a mixed product range or another brand (owner, 23 Dec 2026).
 # The carton sits in the centre so square and portrait crops still show the name.
@@ -148,7 +156,10 @@ def responsive(html_text):
         stem = path[:-5]
         sets = [(f"{stem}-{w}.webp", w) for w in (800, 1200) if os.path.exists(OUT + f"{stem}-{w}.webp")]
         small = path.replace("/img/cartons/", "/img/cartons/m/")
-        if not sets and "loading=\"lazy\"" in tag and os.path.exists(OUT + small):
+        if not sets and ("ahero__fallback" in tag or "conf__fallback" in tag) and os.path.exists(OUT + small):
+            # Phones get the same small file the 3D carton uses as its print, so it downloads once.
+            sets, sizes = [(small, 480)], "(max-width: 800px) 160px, 400px"
+        elif not sets and "loading=\"lazy\"" in tag and os.path.exists(OUT + small):
             sets, sizes = [(small, 480)], "(max-width: 800px) 40vw, 400px"
         elif not sets:
             return tag
@@ -189,7 +200,7 @@ def render(page, body):
         "{{og_title}}": html.escape(page.get("og_title", page["title"]), quote=True), "{{og_desc}}": html.escape(page.get("og_desc", page["desc"]), quote=True),
         "{{og}}": BASE + page["og"] if page.get("og") else OG, "{{og_alt}}": f'\n<meta property="og:image:alt" content="{html.escape(page["og_alt"], quote=True)}">' if page.get("og_alt") else "",
         "{{schema}}": schema_for(page, url), "{{body_class}}": page.get("bodyClass", ""),
-        "{{preload}}": preload, "{{asset_v}}": asset_version(), "{{header}}": partial("header") if not page.get("bare") else partial("header-bare"),
+        "{{preload}}": preload, "{{asset_v}}": asset_version(), "{{fonts_css}}": fonts_css(), "{{header}}": partial("header") if not page.get("bare") else partial("header-bare"),
         "{{footer}}": partial("footer") + partial("mobile-bar") if not page.get("bare") else partial("footer-bare"), "{{main}}": body, "{{theme}}": page.get("theme", "#0b0d0c"),
     }
     for k, v in rep.items():
