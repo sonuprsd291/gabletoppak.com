@@ -936,12 +936,12 @@ def use_case_entry(u):
         + _form_section(u.get("form", ""))
         + links_section("Branded water for other businesses", others, "more-uses")
     )
-    # Hero cartons: the client's new mockups only (19 Nov 2026). Restaurant has no mockup of its own, so it leads with the cafe one.
-    sku = {"/white-label-carton-water-for-weddings/": "wedding", "/white-label-carton-water-for-hotels/": "hotel", "/white-label-carton-water-for-restaurants/": "cafe", "/white-label-carton-water-for-cafes/": "cafe", "/white-label-carton-water-for-corporate/": "corporate", "/white-label-carton-water-for-events/": "run"}[u["slug"]]
+    # Hero cartons: each page shows cartons for its own kind of business only (owner, 26 Dec 2026).
+    sku = {"/white-label-carton-water-for-weddings/": "wedding", "/white-label-carton-water-for-hotels/": "hotel", "/white-label-carton-water-for-restaurants/": "restaurant", "/white-label-carton-water-for-cafes/": "cafe", "/white-label-carton-water-for-corporate/": "corporate", "/white-label-carton-water-for-events/": "run"}[u["slug"]]
     file = sku
-    sats = {"wedding": "hotel,cafe", "hotel": "wedding,corporate", "cafe": "hotel,wedding", "corporate": "hotel,run", "run": "corporate,cafe"}[sku]
+    sats = {"wedding": "mehendi,welcome", "hotel": "banquet,spa", "restaurant": "delivery,chain", "cafe": "counter,takeaway", "corporate": "conference,csr", "run": "fest,conference"}[sku]
     wl = WL.get(u["slug"], {})
-    return dict(u, faq=u["faq"], ink="#ffffff", cartons=f"{sku},{sats}", kicker=wl.get("eyebrow", u["kicker"]), image=f"{IMG}{file}-water-carton-v2.webp", stat=STAT, extra="", extra_html=extra)
+    return dict(u, faq=u["faq"], ink="#ffffff", cartons=f"{sku},{sats}", kicker=wl.get("eyebrow", u["kicker"]), image=ex(file, "", "")[0], stat=STAT, extra="", extra_html=extra)
 
 
 CERT_FAQ = ["Is your water BIS certified and FSSAI licensed?",
