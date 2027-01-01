@@ -11,6 +11,8 @@ $builder = get_post_meta(get_the_ID(), '_elementor_edit_mode', true) === 'builde
     <h1 class="bhero__h"><?php the_title(); ?></h1>
     <p class="bhero__meta mono">
       <time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(get_the_date('j M Y')); ?></time>
+      <?php if ($up = gtp_rewritten_on()) : ?><span aria-hidden="true">/</span> Updated <time datetime="<?php echo esc_attr($up); ?>"><?php echo esc_html(date('j M Y', strtotime($up))); ?></time>
+      <?php endif; ?>
       <span aria-hidden="true">/</span> <?php echo gtp_reading_time(); ?> min read
       <span aria-hidden="true">/</span> By the Gable Top Pak team
     </p>

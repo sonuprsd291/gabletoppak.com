@@ -200,6 +200,11 @@ function gtp_seo_override() {
         'reducing-microplastics-why-gable-top-cartons-are-better-than-plastic-water-bottles' => [
             'desc'  => 'Is carton water free from microplastics? See what a lab study found in cartons, PET and glass bottles, and how to reduce microplastics in your water.',
         ],
+        // 1 Jan 2027: new article, main keyword "how to start a water bottle business" (880)
+        'how-to-start-a-water-bottle-business-in-india-without-a-plant' => [
+            'title' => 'How to Start a Water Bottle Business in India Without a Plant',
+            'desc'  => 'Start a water bottle business in India without building a plant. Compare the routes, licences, costs to plan for and the steps to your first order.',
+        ],
     ];
     return $o[get_post_field('post_name', get_queried_object_id())] ?? null;
 }
@@ -208,6 +213,15 @@ foreach (['rank_math/frontend/title', 'rank_math/opengraph/facebook/og_title', '
 }
 foreach (['rank_math/frontend/description', 'rank_math/opengraph/facebook/og_description', 'rank_math/opengraph/twitter/description'] as $hook) {
     add_filter($hook, function ($v) { $o = gtp_seo_override(); return $o['desc'] ?? $v; }, 99);
+}
+
+/*
+ * "Updated" date beside the publish date, only for articles whose text was really rewritten. Small wording fixes do not count.
+ * Add a post here when it is rewritten: post ID => date.
+ */
+function gtp_rewritten_on() {
+    $d = array_fill_keys([3896, 5182, 5238, 5574, 5757, 6441, 6443, 6475, 6603, 6624, 6642], '2026-12-22') + [5522 => '2026-12-25'];
+    return $d[get_the_ID()] ?? '';
 }
 
 /*
