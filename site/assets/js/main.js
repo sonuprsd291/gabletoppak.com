@@ -472,12 +472,38 @@
       }
     };
     window.GTP.track = track;
+    // WhatsApp chats say which page and which source they came from, so sales can tell search enquiries apart.
+    // The source is set on the visit's first page and kept for that tab only.
+    let src = '';
+    try { src = sessionStorage.getItem('gtp-src') || ''; } catch (e) {}
+    if (!src) {
+      const q = new URLSearchParams(location.search), u = (q.get('utm_source') || '').slice(0, 30).replace(/[^\w .-]/g, '');
+      let ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+      src = q.get('gclid') || q.get('gbraid') || q.get('wbraid') ? 'Google ad'
+        : q.get('utm_campaign') === 'business-profile' ? 'Google Business Profile'
+        : u ? u + (q.get('utm_medium') === 'organic' ? '' : ' link')
+        : q.get('fbclid') ? 'Facebook or Instagram'
+        : /(^|\.)google\./.test(ref) ? 'Google search'
+        : /(^|\.)(bing|duckduckgo|yahoo|ecosia)\./.test(ref) ? 'Other search'
+        : /(chatgpt|openai|perplexity|gemini|copilot)/.test(ref) ? 'AI search'
+        : ref && !/(^|\.)gabletoppak\.com$/.test(ref) ? ref : 'direct visit';
+      try { sessionStorage.setItem('gtp-src', src); } catch (e) {}
+    }
+    const tagWhatsApp = e => {
+      const a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+      if (!a || a.dataset.srcTagged) return;
+      const u = new URL(a.href), t = u.searchParams.get('text') || "Hi Gable Top Pak, I'd like a quote for branded carton water.";
+      a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(t + '\n\n(Sent from ' + location.hostname.replace(/^www\./, '') + location.pathname + ', ' + src + ')');
+      a.dataset.srcTagged = '1';
+    };
+    d.addEventListener('click', tagWhatsApp, true);
+    d.addEventListener('auxclick', tagWhatsApp, true);
     const evId = p => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     d.addEventListener('click', e => {
       const a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
       const h = a.getAttribute('href'), page = location.pathname;
-      if (/wa\.me|api\.whatsapp\.com/.test(h)) track('whatsapp_click', { link_url: h, page, event_id: evId('wa') });
+      if (/wa\.me|api\.whatsapp\.com/.test(h)) track('whatsapp_click', { link_url: h.split('?')[0], page, enquiry_source: src, event_id: evId('wa') });
       else if (/^tel:/.test(h)) track('phone_click', { link_url: h, page, event_id: evId('tel') });
       else if (/^mailto:/.test(h)) track('email_click', { link_url: h, page, event_id: evId('mail') });
       else if (/^https?:\/\//.test(h) && a.hostname && a.hostname.replace(/^www\./, '') !== location.hostname.replace(/^www\./, '') && !/gabletoppak\.com$/.test(a.hostname))
